@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import type {QuestionFrame,Property} from './types';
 const norm=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').replace(/[’']/g,' ');
 const includes=(s:string,re:RegExp)=>re.test(s);

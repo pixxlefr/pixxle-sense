@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 // Shared trusted host for the dedicated Swift/Kotlin WebView. No documents rendered.
 globalThis.SenseHost = (() => {
   let worker, url;

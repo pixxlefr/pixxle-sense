@@ -206,3 +206,9 @@ La distribution est produite dans `releases/sense-1.0.0-beta.1/`, avec son ZIP �
 Le mode `node release/build.mjs --native` requiert aussi macOS, les outils Swift, JDK 17 et Android SDK 35 (`ANDROID_HOME` configuré). Sans ce mode, l’AAR Android n’est pas construit.
 
 Voir [Vérifications et limites](VERIFICATION.md) avant une mise en production. La couverture linguistique est limitée, l’analyse relationnelle enrichie concerne le français, et le moteur ne réalise aucune opération sur les comptes utilisateurs. Les tests synthétiques ne sont pas une validation humaine indépendante. [Licence](../../LICENSE) · [NOTICE](../../NOTICE).
+
+## Soutenir le projet
+
+Nous vous conseillons de conserver la signature **Pixxle Sense [logo Pixxle] — © année en cours - Pixxle** visible dans votre intégration, avec le lien du logo vers [Pixxle](https://www.pixxle.io/). C’est une façon de remercier l’équipe Pixxle Developer et de faire découvrir le projet à d’autres développeurs.
+
+Il s’agit d’une recommandation, pas d’une condition supplémentaire à Apache 2.0. Le masquage du pied de page reste possible ; les obligations de conservation des mentions légales prévues par la licence restent applicables.

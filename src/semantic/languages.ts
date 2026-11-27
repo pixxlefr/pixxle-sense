@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 /** Language adapters map surface forms to shared concepts, never to canned answers.
  * More adapters may be supplied by SDK hosts. Unmapped words remain constraints. */
 export type Intent = 'overview' | 'procedure' | 'reason' | 'delay' | 'cost' | 'quantity' | 'lookup';

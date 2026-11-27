@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 /** Offer only alternatives actually returned by retrieval; never invent options. */
 export function clarificationChoices(result){
  if(result.status!=='ambiguous'||!result.answer.includes('\n• '))return;

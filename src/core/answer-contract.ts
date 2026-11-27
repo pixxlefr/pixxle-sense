@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import type { QuestionFrame } from './types';
 
 export type AnswerContract = { obligations: Array<{ id: string; property: string; requiredTerms: string[] }>; requiresExplicitQuantity: boolean };

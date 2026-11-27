@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import {defaultLanguageAdapters} from '../../src/semantic/languages.ts';
 // General Spanish surface forms, shared by every corpus; no domain answers.
 export const chatLanguageAdapters=defaultLanguageAdapters.map(adapter=>adapter.id!=='es'?adapter:{...adapter,concepts:{...adapter.concepts,

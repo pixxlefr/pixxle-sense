@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import {readReportedEvent} from './reported-event';
 import {analyzeText, normalizeText, actions, questionConcepts} from './languages';
 import type {LanguageAdapter} from './languages';

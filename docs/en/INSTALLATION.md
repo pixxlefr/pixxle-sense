@@ -204,3 +204,9 @@ The result is `releases/sense-1.0.0-beta.1/` and its ZIP. Continue at step 3 fro
 `node release/build.mjs --native` additionally requires macOS, Swift tools, JDK 17 and Android SDK 35 with `ANDROID_HOME` configured. Without it, the Android AAR is not built.
 
 Read [Verification and limits](VERIFICATION.md) before production. Language coverage is limited, the richer relational analyzer currently applies to French, and no account operations are executed. Synthetic controls are not independent human validation. [License](../../LICENSE) · [NOTICE](../../NOTICE).
+
+## Support the project
+
+Please consider keeping **Pixxle Sense [Pixxle logo] — © current year - Pixxle** visible in your integration, with the logo linking to [Pixxle](https://www.pixxle.io/). It is a simple way to thank the Pixxle Developer team and help other developers discover the project.
+
+This is a recommendation, not an additional Apache 2.0 licence condition. Hiding the footer remains supported; the licence’s legal-notice preservation requirements still apply.

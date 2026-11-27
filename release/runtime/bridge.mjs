@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import {loadKnowledgePack,compileKnowledgePack} from '../../src/semantic/knowledge-pack.ts';
 import {loadSiteIndex} from '../../src/semantic/site-index.ts';
 import {createRelationalChatSession} from '../../experiments/relational-lab/chat-session.mjs';

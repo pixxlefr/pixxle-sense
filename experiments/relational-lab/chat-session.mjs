@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import {compileKnowledgePack} from '../../src/semantic/knowledge-pack.ts';
 import {chatLanguageAdapters} from './chat-languages.mjs';
 import {createConversation} from '../../src/semantic/conversation.ts';

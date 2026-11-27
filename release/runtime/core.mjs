@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 export {compileKnowledgePack,loadKnowledgePack} from '../../src/semantic/knowledge-pack.ts';
 export {loadSiteIndex} from '../../src/semantic/site-index.ts';
 export {compileContentCorpus,loadContentCorpus} from '../../src/indexing/content-corpus.ts';

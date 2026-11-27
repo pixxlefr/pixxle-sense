@@ -1,1 +1,6 @@
+<!--
+  Pixxle Sense by the Pixxle Developer team
+  Pixxle SAS - France
+  SPDX-License-Identifier: Apache-2.0
+-->
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="SENSE"><rect width="64" height="64" rx="14" fill="#7c3aed"/><path d="M45 19H27a9 9 0 0 0 0 18h10a5 5 0 0 1 0 10H19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>

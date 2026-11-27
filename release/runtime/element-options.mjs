@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 /** Declarative configuration is text, never executable code or HTML. */
 export function elementOptions(element) {
   const options={trigger:element.getAttribute('appearance')==='button'?'button':'search',responseMode:element.getAttribute('response-mode')==='instant'?'instant':'word'};

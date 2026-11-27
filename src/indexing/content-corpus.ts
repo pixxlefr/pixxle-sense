@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import {analyzeText,defaultLanguageAdapters,languageOf,normalizeText,words} from '../semantic/languages';
 import type {EvidenceSpan,SourceArticle} from '../semantic/types';
 import {validMedia} from '../semantic/media';

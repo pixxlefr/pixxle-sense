@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 /** A small compositional grammar, not a statistical language model.
  * Slots are matched independently: event verb, object and explicit coreference.
  * Unknown object qualifiers survive for downstream evidence matching.

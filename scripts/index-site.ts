@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import {mkdir,readFile,writeFile,rename} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {indexSites} from '../src/indexing/multi-crawl';

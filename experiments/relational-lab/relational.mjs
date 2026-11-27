@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 // Browser/Worker-safe prototype. No network, document labels, Node or LLM.
 const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 const words=text=>[...text.matchAll(/[\p{L}\p{N}]+/gu)].map(m=>({text:m[0],word:norm(m[0]),start:m.index,end:m.index+m[0].length}));

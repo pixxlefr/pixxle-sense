@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import { compileKnowledgePack } from '../semantic/knowledge-pack';
 import { createConversation } from '../semantic/conversation';
 import type { SourceArticle } from '../semantic/types';

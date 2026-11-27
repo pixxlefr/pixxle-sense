@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 /** Presentation only: never alter the documentary corpus or response engine. */
 export function brandingUrl(value, base) {
   if (typeof value !== 'string' || !value.trim() || /[\u0000-\u0020\u007f]/u.test(value)) return undefined;

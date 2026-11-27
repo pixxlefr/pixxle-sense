@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import {loadSiteIndex} from '../semantic/site-index';
 import {resolveSourceUrl} from '../semantic/media';
 /** Fetch public static data, not a question/answer API. No credentials or redirects. */

@@ -85,6 +85,12 @@ CI builds the web, portable core, standalone indexer and Worker bundles, then ru
 
 French, English and Spanish documentary adapters and interface labels are available. They use finite symbolic vocabularies; the richer relational analyzer currently applies to French. Some follow-up formulations remain unsupported. This is an experimental support engine, with no guarantee of general language understanding. It does not perform account operations on behalf of the user.
 
+## Support the project
+
+Please consider keeping **Pixxle Sense [Pixxle logo] — © current year - Pixxle** visible in your integration, with the logo linking to [Pixxle](https://www.pixxle.io/). It is a simple way to thank the Pixxle Developer team and help other developers discover the project.
+
+This is a recommendation, not an additional Apache 2.0 licence condition. Hiding the footer remains supported; the licence’s legal-notice preservation requirements still apply.
+
 ## Licence and publisher
 
 Original code and technical documentation: [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for content and trademark boundaries. Indexed website content and third-party media retain their own rights.

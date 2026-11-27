@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import type {Match,Proposition,QuestionFrame} from './types';
 export class EvidenceMatcher{
   match(frame:QuestionFrame,claims:Proposition[]):Match[]{return frame.properties.map(property=>{

@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import {appendResponseLinks as appendLinks,appendResponseMedia as appendMedia} from '../../src/web/rich-response';
 import type {SourceLink,SourceMedia} from '../../src/semantic/types';
 export {videoPlayerCss} from '../../src/web/rich-response';

@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import type { QuestionFrame } from './types';
 
 const STOP = new Set('alors au aux avec ce ces cette dans de des du elle en et est la le les leur lui mais me mon ne nos notre nous on ou par pas pour que qui sa se son sur un une vous votre'.split(' '));

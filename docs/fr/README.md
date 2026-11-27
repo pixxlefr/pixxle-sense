@@ -21,3 +21,9 @@ Télécharger la distribution complète ou l’extension WordPress depuis [GitHu
 L’indexation se fait avec Node.js 22 ou supérieur, sur un poste de travail ou un serveur. L’hébergement sert ensuite des fichiers statiques. Les réponses sont calculées sur le CPU du visiteur, dans un Worker pour le widget web ; cette bêta n’utilise pas le GPU. Les médias distants peuvent contacter leur fournisseur à l’affichage.
 
 Code et documentation technique : [Apache 2.0](../../LICENSE). Les contenus indexés, médias et marques conservent leurs droits respectifs ; voir [NOTICE](../../NOTICE).
+
+## Soutenir le projet
+
+Nous vous conseillons de conserver la signature **Pixxle Sense [logo Pixxle] — © année en cours - Pixxle** visible dans votre intégration, avec le lien du logo vers [Pixxle](https://www.pixxle.io/). C’est une façon de remercier l’équipe Pixxle Developer et de faire découvrir le projet à d’autres développeurs.
+
+Il s’agit d’une recommandation, pas d’une condition supplémentaire à Apache 2.0. Le masquage du pied de page reste possible ; les obligations de conservation des mentions légales prévues par la licence restent applicables.

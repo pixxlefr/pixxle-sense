@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import {namedPhrases} from './language';
 export type MemoryReferent={label:string;kind:'subject'|'entity'|'goal';turn:number;sourceIds:string[]};
 export type MemoryState={turn:number;subject?:string;entities:MemoryReferent[];goals:string[];lastSources:string[];pendingClarification?:string};

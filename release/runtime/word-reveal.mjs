@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 /** Visual reveal of already computed text. Never changes the answer or parses HTML. */
 export function startWordReveal(nodes, {delay=28, schedule=setTimeout, cancel=clearTimeout}={}) {
   const entries=nodes.map(node=>({node,text:node.data,words:node.data.match(/\s*\S+\s*|\s+$/gu)??[]}));

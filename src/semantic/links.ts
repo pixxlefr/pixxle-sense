@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import type {SourceArticle,SourceLink} from './types';
 import {resolveSourceUrl} from './media';
 export function validLink(link:SourceLink,article:SourceArticle):boolean {

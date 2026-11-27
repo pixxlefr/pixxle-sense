@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 export type IntentKind = 'greeting'|'discover'|'explain'|'procedure'|'troubleshoot'|'price'|'quantity'|'when'|'where'|'compare'|'general'|'follow_up';
 export type Subject = { id:string; label:string; confidence:number; sourceIds:string[] };
 export type IntentFrame = { original:string; normalized:string; intent:IntentKind; expectedResponse:'explanation'|'steps'|'fact'|'clarification'; detail:'simple'|'normal'|'detailed'; entities:string[]; anaphoric:boolean; negated:boolean; clauses:string[]; subjects:Subject[]; ambiguous:boolean };

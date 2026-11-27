@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import {protocol} from './protocol';
 import type {CorpusInput, BridgeResponse} from './protocol';
 import type {ConversationResult} from '../semantic/conversation';

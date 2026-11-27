@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 /** Portable, model-free representation shared by Reader, Conversation and SDKs. */
 export type KnowledgeValue = string | number | boolean;
 export type Qualifier = { kind: 'condition' | 'scope' | 'time' | 'polarity'; value: string };

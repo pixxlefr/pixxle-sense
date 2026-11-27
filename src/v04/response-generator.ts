@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import type {Match,QuestionFrame} from './types';
 export class ResponseGenerator{
   render(frame:QuestionFrame,matches:Match[]):string{const lines:string[]=[];for(const m of matches){const e=m.evidence[0];if(m.property==='workspace_limit'&&m.state==='contradicted'){lines.push(`Non. La documentation indique jusqu’à ${e?.value} espaces de travail.`);continue;}

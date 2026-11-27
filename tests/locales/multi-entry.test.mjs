@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';

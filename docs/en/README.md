@@ -21,3 +21,9 @@ Download the complete archive or the WordPress plugin from [GitHub Releases](htt
 The engine runs on the visitor’s CPU, in a Worker for the web widget and adapters. This beta does not use the GPU. Index preparation uses Node.js 22 or newer on a workstation or server; the published website only needs to serve static files. Remote media may contact their providers when displayed.
 
 Original code and technical documentation: [Apache 2.0](../../LICENSE). Indexed content, media and trademarks retain their respective rights; see [NOTICE](../../NOTICE).
+
+## Support the project
+
+Please consider keeping **Pixxle Sense [Pixxle logo] — © current year - Pixxle** visible in your integration, with the logo linking to [Pixxle](https://www.pixxle.io/). It is a simple way to thank the Pixxle Developer team and help other developers discover the project.
+
+This is a recommendation, not an additional Apache 2.0 licence condition. Hiding the footer remains supported; the licence’s legal-notice preservation requirements still apply.

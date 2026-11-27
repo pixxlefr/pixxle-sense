@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import type {IntentFrame} from './types';import {tokens} from './language';
 export type ContractItem={id:string;request:string;terms:string[]};
 export type AnswerContract={items:ContractItem[];mustCoverAll:boolean;requiresMultiple:boolean};

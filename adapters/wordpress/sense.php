@@ -1,4 +1,9 @@
 <?php
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 /**
  * Plugin Name: Pixxle Sense Local Assistant
  * Description: Chat documentaire local sans LLM, à intégrer avec le shortcode [sense_assistant].

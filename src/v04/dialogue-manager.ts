@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import type {ConversationState,Property,QuestionFrame} from './types';
 export class DialogueManager{
   private states=new Map<string,ConversationState>();

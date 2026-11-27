@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 const STOP=new Set('a ai au aux avec ce ceci cela ces cet cette comment dans de des du elle en est et eux il ils je l la le les leur lui ma mais me mes moi mon ne nos notre nous on ou par pas pour pourquoi quand que quel quelle quels quelles qui quoi sa se ses si son sur ta te tes ton tu un une vos votre vous y'.split(' '));
 export const normalize=(s:string)=>s.toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
 export const tokens=(s:string)=>normalize(s).split(/\s+/).filter(t=>t.length>2&&!STOP.has(t)).map(t=>t.replace(/(issements|issement|ations|ation|ements|ement|ments|ment|iques|ique|euses|euse|eurs|eur|ées|ée|es|s)$/,'')).filter(Boolean);

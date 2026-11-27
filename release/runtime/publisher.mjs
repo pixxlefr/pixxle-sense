@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import {pixxleArtwork} from './publisher-artwork.mjs';
 export const publisher={name:'Pixxle',url:'https://www.pixxle.io/'};
 /** Fixed local brand artwork; no fetched SVG, HTML interpolation or tracking. */

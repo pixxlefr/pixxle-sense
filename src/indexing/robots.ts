@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 /** Finite robots.txt rules: agent groups, longest match, Allow tie, * and $.
  * Conservative on fetch failures; robots.txt is not access authorization. */
 export function parseRobots(text:string,agent='senseindexer'){

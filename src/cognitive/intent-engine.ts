@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import type {IntentFrame,KnowledgePack,Subject} from './types';
 import {isAnaphoric,namedPhrases,normalize,splitClauses,tokens} from './language';
 

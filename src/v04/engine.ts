@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import {QuestionParser} from './question-parser';import {KnowledgeReader,type SourceDocument} from './knowledge-reader';import {EvidenceMatcher} from './evidence-matcher';import {ReasoningEngine} from './reasoning-engine';import {DialogueManager} from './dialogue-manager';import {ResponseGenerator} from './response-generator';import type {V04Result} from './types';
 export class SenseV04{
   private parser=new QuestionParser();private reader=new KnowledgeReader();private matcher=new EvidenceMatcher();private reasoner=new ReasoningEngine();private dialogue=new DialogueManager();private generator=new ResponseGenerator();

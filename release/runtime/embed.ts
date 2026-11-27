@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import {appendPublisherSignature} from './publisher.mjs';
 import {startWordReveal} from './word-reveal.mjs';
 import {normalizeBranding,brandingCss,designCss} from './branding.mjs';

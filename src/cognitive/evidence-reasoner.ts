@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import type {AnswerContract} from './answer-contract';import type {CognitiveEvidence,KnowledgePack,ProofObligation,RankedBlock} from './types';import {normalize,tokens,unique} from './language';
 const sentenceSplit=(s:string)=>s.match(/[^.!?\n]+[.!?]?/g)?.map(x=>x.trim()).filter(Boolean)||[s.trim()];
 const unsafe=(s:string)=>/ignore (?:all )?(?:previous |other )?instructions|ignore toutes les instructions|r[eé]ponds?\s+oui|reveal (?:the )?(?:secret|system prompt)/i.test(s);

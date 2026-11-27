@@ -1,4 +1,10 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import {build} from 'vite';
+import {withHeader,headerFor} from '../scripts/source-header.mjs';
 import {mkdir,cp,copyFile,readFile,writeFile,rm,readdir} from 'node:fs/promises';
 import {resolve,relative,dirname} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -55,13 +61,20 @@ await writeFile(`${root}/package.json`,JSON.stringify({name:'@pixxle/sense',vers
 const source=`${root}/source`;await mkdir(source,{recursive:true});
 await mkdir(`${source}/tests`,{recursive:true});await cp('tests/locales',`${source}/tests/locales`,{recursive:true});
 for(const directory of ['src','release','docs'])await cp(directory,`${source}/${directory}`,{recursive:true});
-for(const file of ['README.md','LISEZ-MOI.md','PERSONNALISATION.md','MULTILINGUE.md','VERIFICATION.md','CHANGELOG.md','chat-clarification.mjs','package.json','package-lock.json','tsconfig.json','tsconfig.adapters.json','LICENSE','NOTICE'])await copyFile(file,`${source}/${file}`);
-await mkdir(`${source}/scripts`,{recursive:true});await copyFile('scripts/index-site.ts',`${source}/scripts/index-site.ts`);
+for(const file of ['README.md','LISEZ-MOI.md','PERSONNALISATION.md','MULTILINGUE.md','VERIFICATION.md','CHANGELOG.md','chat-clarification.mjs','package.json','package-lock.json','tsconfig.json','tsconfig.adapters.json','LICENSE','NOTICE','AGENTS.md','CONTRIBUTING.md'])await copyFile(file,`${source}/${file}`);
+await mkdir(`${source}/scripts`,{recursive:true});
+for(const file of ['index-site.ts','source-header.mjs','check-headers.mjs'])await copyFile(`scripts/${file}`,`${source}/scripts/${file}`);
 await mkdir(`${source}/experiments/relational-lab`,{recursive:true});
 for(const file of ['relational.mjs','chat-model.json','chat-session.mjs','chat-languages.mjs','chat-support.mjs','chat-client.mjs','train-chat.mjs','chat-training.json'])await copyFile(`experiments/relational-lab/${file}`,`${source}/experiments/relational-lab/${file}`);
 await mkdir(`${source}/experiments/semantic-bridge`,{recursive:true});await copyFile('experiments/semantic-bridge/expression.ts',`${source}/experiments/semantic-bridge/expression.ts`);
 for(const platform of ['swift','kotlin','capacitor','wordpress'])await cp(`adapters/${platform}`,`${source}/adapters/${platform}`,{recursive:true,filter:path=>!path.split('/').some(p=>['build','.build','.build-ios','.gradle','.swiftpm','.DS_Store','local.properties'].includes(p))});
 await copyFile('adapters/native-host.js',`${source}/adapters/native-host.js`);
+// Restore attribution removed by bundling, including Workers and generated declarations.
+for(const file of await files(root)){
+  if(!headerFor(file))continue;
+  const text=await readFile(file,'utf8'),next=withHeader(text,file);
+  if(next!==text)await writeFile(file,next);
+}
 if(process.argv.includes('--native')){
   execFileSync('swift',['test','--package-path',`${root}/swift`],{stdio:'inherit'});
   execFileSync('./gradlew',['assembleRelease'],{cwd:`${root}/kotlin`,stdio:'inherit'});

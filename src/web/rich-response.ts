@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import type { SourceLink, SourceMedia } from '../semantic/types';
 import { resolveSourceUrl, videoPlayerUrl } from '../semantic/media';
 

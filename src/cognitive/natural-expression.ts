@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import type {DiscoursePlan,PersonalityProfile} from './types';
 export class NaturalExpression{
   constructor(private profile:PersonalityProfile={tone:'friendly',language:'fr',style:'natural',verbosity:'adaptive',conversation:'reserved'}){}

@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import {buildContract} from './answer-contract';
 import {ConversationMemory} from './conversation-memory';
 import {DiscoursePlanner} from './discourse-planner';

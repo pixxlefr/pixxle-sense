@@ -153,3 +153,9 @@ Replace the logo path with its actual media-library URL. Each shortcode configur
 By default, the footer displays **Pixxle Sense [Pixxle logo] — © current year - Pixxle**. The copyright is bold, and the device clock supplies the year when the widget opens. Only the Pixxle logo links to `https://www.pixxle.io/`, in a new tab without sending the referrer. The vector logo is bundled locally, follows the theme color and does not contact Pixxle when displayed. Its original SVG accompanies the release.
 
 The header’s `logo` / `logoUrl` customizes the site identity; it does not replace the publisher signature. `brand` and `brand-url` customize adjacent text. `branding="false"` or `showBranding: false` hides the whole footer; an empty brand retains the previous hiding behavior. This does not remove the distribution’s LICENSE and NOTICE files. Logo and trademark rights are distinct from the code license; see [NOTICE](../../NOTICE).
+
+## Support the project
+
+Please consider keeping **Pixxle Sense [Pixxle logo] — © current year - Pixxle** visible in your integration, with the logo linking to [Pixxle](https://www.pixxle.io/). It is a simple way to thank the Pixxle Developer team and help other developers discover the project.
+
+This is a recommendation, not an additional Apache 2.0 licence condition. Hiding the footer remains supported; the licence’s legal-notice preservation requirements still apply.

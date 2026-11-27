@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import type { KnowledgeFact } from '../../src/semantic/types';
 export type ExpressionContext = 'first_contact' | 'follow_up' | 'brief';
 export type ProcedurePlan = { fact: KnowledgeFact; context: ExpressionContext };

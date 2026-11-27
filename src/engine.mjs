@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 /* SENSE LAB 0.1: extractive, deterministic, document-grounded conversational baseline.
    No LLM, pretrained weights, embeddings or remote API.
    This is an experiment, not a general-purpose NLU system. */

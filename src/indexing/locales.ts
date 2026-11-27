@@ -1,3 +1,8 @@
+/*!
+ * Pixxle Sense by the Pixxle Developer team
+ * Pixxle SAS - France
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import {createHash} from 'node:crypto';
 import {compileKnowledgePack} from '../semantic/knowledge-pack';
 import {compileContentCorpus} from './content-corpus';

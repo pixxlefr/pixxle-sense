@@ -177,3 +177,9 @@ Par défaut, le pied du chat affiche « Pixxle Sense », le logo officiel fourni
 ### Format de la signature
 
 La signature par défaut est « Pixxle Sense [logo Pixxle] — © année en cours - Pixxle ». Seul le logo pointe vers https://www.pixxle.io/. Le copyright est en gras et l’année est calculée à l’ouverture du widget avec l’horloge de l’appareil.
+
+## Soutenir le projet
+
+Nous vous conseillons de conserver la signature **Pixxle Sense [logo Pixxle] — © année en cours - Pixxle** visible dans votre intégration, avec le lien du logo vers [Pixxle](https://www.pixxle.io/). C’est une façon de remercier l’équipe Pixxle Developer et de faire découvrir le projet à d’autres développeurs.
+
+Il s’agit d’une recommandation, pas d’une condition supplémentaire à Apache 2.0. Le masquage du pied de page reste possible ; les obligations de conservation des mentions légales prévues par la licence restent applicables.
