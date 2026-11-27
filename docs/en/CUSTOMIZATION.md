@@ -1,6 +1,6 @@
 # Customize the Pixxle Sense chat
 
-[Documentation](README.md) · [Français](../../PERSONNALISATION.md)
+[Documentation](README.md) · [Français](../fr/CUSTOMIZATION.md)
 
 Presentation options do not change the corpus or answer engine. Existing integrations remain compatible.
 

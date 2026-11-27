@@ -40,22 +40,22 @@ await writeFile(`${wp}/sense.php`,(await readFile('adapters/wordpress/sense.php'
 await copyFile('adapters/wordpress/assets/bootstrap.js',`${wp}/assets/bootstrap.js`);
 await copyFile('adapters/wordpress/README.md',`${wp}/README.md`);
 for(const directory of ['', 'web','core','capacitor','native','indexer','wordpress/sense-local'])for(const file of ['LICENSE','NOTICE'])await copyFile(file,`${root}/${directory}/${file}`);
-await copyFile('release/INSTALLATION.md',`${root}/LISEZ-MOI.md`);
-await copyFile('release/CHANGELOG.md',`${root}/CHANGELOG.md`);
-try{await copyFile('release/VERIFICATION.md',`${root}/VERIFICATION.md`);}catch(error){if(error.code!=='ENOENT')throw error;}
+await copyFile('LISEZ-MOI.md',`${root}/LISEZ-MOI.md`);
+await copyFile('CHANGELOG.md',`${root}/CHANGELOG.md`);
+try{await copyFile('VERIFICATION.md',`${root}/VERIFICATION.md`);}catch(error){if(error.code!=='ENOENT')throw error;}
 await copyFile('release/demo.html',`${root}/index.html`);
 await copyFile('release/runtime/pixxle-logo.svg',`${root}/pixxle-logo.svg`);
 await copyFile('release/demo-logo.svg',`${root}/demo-logo.svg`);
-await copyFile('release/PERSONNALISATION.md',`${root}/PERSONNALISATION.md`);
-await copyFile('release/MULTILINGUE.md',`${root}/MULTILINGUE.md`);
+await copyFile('PERSONNALISATION.md',`${root}/PERSONNALISATION.md`);
+await copyFile('MULTILINGUE.md',`${root}/MULTILINGUE.md`);
 await cp('docs',`${root}/docs`,{recursive:true});
-await writeFile(`${root}/README.md`,'# Pixxle Sense\n\n[English documentation](docs/en/README.md) · [Documentation française](LISEZ-MOI.md)\n');
+await writeFile(`${root}/README.md`,'# Pixxle Sense\n\n[English documentation](docs/en/README.md) · [Documentation française](docs/fr/README.md)\n');
 await writeFile(`${root}/package.json`,JSON.stringify({name:'@pixxle/sense',version,type:'module',license:'Apache-2.0',description:'Pixxle Sense — moteur documentaire local sans LLM',exports:{'.':'./core/sense-core.js','./web':'./web/sense-embed.js','./capacitor':'./capacitor/sense-capacitor.js'},engines:{node:'>=22'}},null,2)+'\n');
 // Rebuildable source, without website captures, reserved annotations or private files.
 const source=`${root}/source`;await mkdir(source,{recursive:true});
 await mkdir(`${source}/tests`,{recursive:true});await cp('tests/locales',`${source}/tests/locales`,{recursive:true});
 for(const directory of ['src','release','docs'])await cp(directory,`${source}/${directory}`,{recursive:true});
-for(const file of ['LISEZ-MOI.md','PERSONNALISATION.md','MULTILINGUE.md','VERIFICATION.md','CHANGELOG.md','chat-clarification.mjs','package.json','package-lock.json','tsconfig.json','tsconfig.adapters.json','LICENSE','NOTICE'])await copyFile(file,`${source}/${file}`);
+for(const file of ['README.md','LISEZ-MOI.md','PERSONNALISATION.md','MULTILINGUE.md','VERIFICATION.md','CHANGELOG.md','chat-clarification.mjs','package.json','package-lock.json','tsconfig.json','tsconfig.adapters.json','LICENSE','NOTICE'])await copyFile(file,`${source}/${file}`);
 await mkdir(`${source}/scripts`,{recursive:true});await copyFile('scripts/index-site.ts',`${source}/scripts/index-site.ts`);
 await mkdir(`${source}/experiments/relational-lab`,{recursive:true});
 for(const file of ['relational.mjs','chat-model.json','chat-session.mjs','chat-languages.mjs','chat-support.mjs','chat-client.mjs','train-chat.mjs','chat-training.json'])await copyFile(`experiments/relational-lab/${file}`,`${source}/experiments/relational-lab/${file}`);

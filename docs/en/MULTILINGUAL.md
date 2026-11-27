@@ -1,6 +1,6 @@
 # Languages and translated content — 1.0.0-beta.1
 
-[Documentation](README.md) · [Français](../../MULTILINGUE.md)
+[Documentation](README.md) · [Français](../fr/MULTILINGUAL.md)
 
 Pixxle Sense separates documents by language without an LLM, translation service or answer API. The widget interface is available in French, English and Spanish. Documentary adapters remain limited; the richer relational analyzer applies to French. This beta does not demonstrate general multilingual understanding.
 

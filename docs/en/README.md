@@ -1,6 +1,6 @@
 # Pixxle Sense documentation
 
-**English** · [Français](../../LISEZ-MOI.md)
+**English** · [Français](../fr/README.md)
 
 Pixxle introduces SENSE, a project built by the Pixxle Developer team for developers who want to bring local conversational assistance to their websites and applications, grounded in their own content, without an LLM or an external answer API.
 

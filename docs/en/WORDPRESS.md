@@ -1,6 +1,6 @@
 # WordPress and Elementor
 
-[Documentation](README.md) · [French installation guide](../../LISEZ-MOI.md)
+[Documentation](README.md) · [Français](../fr/WORDPRESS.md)
 
 Pixxle Sense runs on the visitor’s CPU in a Web Worker. WordPress serves its files; PHP does not compute answers. Declared prerequisites are WordPress 6.5+, PHP 7.4+ and a modern browser supporting ES2022 modules and Workers.
 

@@ -1,6 +1,6 @@
 # Capacitor
 
-[Documentation](README.md) · [French installation guide](../../LISEZ-MOI.md)
+[Documentation](README.md) · [Français](../fr/CAPACITOR.md)
 
 The JavaScript/TypeScript adapter needs no additional Capacitor plugin. It runs in the application’s existing WebView with a dedicated Worker. The host provides its Ionic, Angular, React, Vue or other interface.
 

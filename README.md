@@ -1,6 +1,6 @@
 # Pixxle Sense
 
-**English** · [Documentation française](LISEZ-MOI.md)
+[English documentation](docs/en/README.md) · [Documentation française](docs/fr/README.md)
 
 Pixxle introduces **SENSE**, a project built by the **Pixxle Developer** team for developers who want to bring local conversational assistance to their websites and applications, grounded in their own content, without an LLM or an external answer API.
 
@@ -18,7 +18,7 @@ Download the complete **1.0.0-beta.1** archive from [GitHub Releases](https://gi
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8080`. The included demo uses fictional documentation. Files must be served over HTTP(S) for Workers to load.
+Open `http://127.0.0.1:8080`. The included demo uses fictional documentation. Files must be served over HTTP(S) for Workers to load. For exact download, folder, indexing and deployment steps, follow the [English guide](docs/en/INSTALLATION.md) or [guide français](docs/fr/INSTALLATION.md).
 
 ## Index and embed your documentation
 
@@ -47,17 +47,24 @@ Upload the generated `sense-index/` directory and the release’s complete `web/
 
 Serve the JSON and script assets from the same origin. Use `appearance="button"` for a button launcher. Both launchers open the conversation modal. The browser downloads the selected corpus and computes answers locally; remote media can contact their providers when displayed.
 
-## Integrations and guides
+## Documentation / Documentation
 
-[English documentation hub](docs/en/README.md)
+Choose your language. Both guides cover the same public beta, including installation, indexing and the first conversation.
 
-- [Installation, WordPress, Swift, Kotlin and Capacitor](docs/en/INSTALLATION.md)
-- [Branding, themes and HTML/PHP integration](docs/en/CUSTOMIZATION.md)
-- [Multiple URLs, languages and publisher-provided translations](docs/en/MULTILINGUAL.md)
-- [Verification results and known limits](docs/en/VERIFICATION.md)
-- [WordPress and Elementor](docs/en/WORDPRESS.md)
-- [Swift](docs/en/SWIFT.md), [Kotlin](docs/en/KOTLIN.md) and [Capacitor](docs/en/CAPACITOR.md)
-- [Changelog](docs/en/CHANGELOG.md)
+Choisissez votre langue. Les deux documentations expliquent pas à pas l’installation, l’indexation et la première conversation.
+
+| Guide | English | Français |
+| --- | --- | --- |
+| Documentation home / Accueil | [English](docs/en/README.md) | [Français](docs/fr/README.md) |
+| Installation and getting started / Installation et démarrage | [Step by step](docs/en/INSTALLATION.md) | [Pas à pas](docs/fr/INSTALLATION.md) |
+| WordPress and Elementor | [English](docs/en/WORDPRESS.md) | [Français](docs/fr/WORDPRESS.md) |
+| Customization / Personnalisation | [English](docs/en/CUSTOMIZATION.md) | [Français](docs/fr/CUSTOMIZATION.md) |
+| Multilingual indexing / Indexation multilingue | [English](docs/en/MULTILINGUAL.md) | [Français](docs/fr/MULTILINGUAL.md) |
+| Swift: iOS and macOS | [English](docs/en/SWIFT.md) | [Français](docs/fr/SWIFT.md) |
+| Kotlin: Android | [English](docs/en/KOTLIN.md) | [Français](docs/fr/KOTLIN.md) |
+| Capacitor | [English](docs/en/CAPACITOR.md) | [Français](docs/fr/CAPACITOR.md) |
+| Verification and limits / Vérifications et limites | [English](docs/en/VERIFICATION.md) | [Français](docs/fr/VERIFICATION.md) |
+| Changelog | [English](docs/en/CHANGELOG.md) | [Français](docs/fr/CHANGELOG.md) |
 
 The WordPress plugin ZIP is attached to the release. Native adapters provide a local engine bridge; the host application provides its own interface.
 

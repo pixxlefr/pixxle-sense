@@ -1,6 +1,6 @@
 # Swift — iOS and macOS
 
-[Documentation](README.md) · [French installation guide](../../LISEZ-MOI.md)
+[Documentation](README.md) · [Français](../fr/SWIFT.md)
 
 SenseKit is a local Swift package without external Swift package dependencies. Minimum targets are **iOS 16.4** and **macOS 13.3**. The engine needs JavaScript features including regular-expression lookbehind, supported from WebKit 16.4.
 

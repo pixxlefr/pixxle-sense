@@ -1,77 +1,175 @@
-# Installation — Pixxle Sense 1.0.0-beta.1
+# Installation and getting started — Pixxle Sense 1.0.0-beta.1
 
-[Documentation](README.md) · [Français](../../LISEZ-MOI.md)
+[Documentation](README.md) · [Français](../fr/INSTALLATION.md)
 
-No Pixxle Sense account, CDN, LLM or answer server is required. The visitor’s CPU computes answers locally. The GPU is not used in this beta. Images, videos and outbound links may contact their providers when displayed or opened.
+## 1. Understand the two phases
 
-## Try the release
+1. **Prepare your content**: the indexer reads public website pages and produces JSON files. Run it on your workstation or a server with Node.js 22 or newer.
+2. **Publish the chat**: your host serves the widget and the JSON directory as static files. The visitor’s browser loads the selected corpus and computes answers on its CPU. Node.js is not needed on that host when you upload files prepared elsewhere.
 
-Download and extract the complete ZIP from [GitHub Releases](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.1). In its extracted folder, run:
+No Pixxle Sense account, API key or answer server is required. This beta does not use the GPU. Remote images and videos may contact their providers when displayed.
+
+## 2. Download the correct archive
+
+1. Open [release 1.0.0-beta.1](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.1).
+2. Under **Assets**, download **`sense-1.0.0-beta.1.zip`**, the complete distribution. The automatic “Source code” links contain sources to build, rather than ready-to-embed bundles.
+3. Extract the ZIP. Open the folder containing `index.html`, `web/`, `indexer/` and `core/` directly.
+4. Open a terminal **in that folder**. All commands below start there unless stated otherwise. To change directories, type `cd ` followed by the folder’s path; quote paths containing spaces.
+
+The examples use macOS/Linux shell syntax. On Windows PowerShell, use single-line `node` commands; the `\` line-continuation syntax used in other guides belongs to macOS/Linux shells.
+
+## 3. Run the local demo
+
+1. Check Python 3: `python3 --version` on macOS/Linux, or `py -3 --version` on Windows.
+2. Start the server in the extracted distribution folder:
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8080` in a modern browser. The demo uses fictional documentation shown on the page. Use HTTP(S): opening `index.html` with `file://` will not correctly load Workers.
+On Windows:
 
-## Embed on a website
+```powershell
+py -3 -m http.server 8080 --bind 127.0.0.1
+```
 
-Copy the **entire `web/` directory**, including `assets/`, to your site, for example as `/sense/`. Add:
+3. Leave the terminal running and open `http://127.0.0.1:8080/`.
+4. Ask about the fictional documentation shown in the demo. This checks the widget; it has not indexed your website yet.
+5. Press **Ctrl+C** in the terminal to stop the server. To keep it running while indexing, open another terminal in the same folder.
+
+Do not double-click `index.html`: modules and Workers need HTTP(S), not `file://`. If port 8080 is busy, use 8081 in both the command and browser address.
+
+## 4. Create your website index
+
+1. Install Node.js 22 or newer and verify:
+
+```sh
+node --version
+```
+
+Expect `v22.x.x` or newer. The release indexer is already bundled: running it does not require `npm install`.
+
+2. Choose a public entry page linking to your documentation. Replace the URL and allowed path in this example:
+
+```sh
+node indexer/sense-index.mjs https://example.com/help --include-path /help --out ./sense-index
+```
+
+The starting URL must pass the filters. `https://example.com` is excluded by `--include-path /help`; start at `https://example.com/help`. If documentation occupies the entire site, start from its root and omit `--include-path`.
+
+For the public Pixxle Help site:
+
+```sh
+node indexer/sense-index.mjs https://help.pixxle.io --out ./sense-index
+```
+
+3. Wait for completion. Check processed pages, languages, warnings and totals. The default crawl budget is limited: use `node indexer/sense-index.mjs --help` to adjust options such as `--max-pages`.
+4. Inspect the generated folder beside `indexer/`:
+
+```text
+sense-index/
+  languages.json      # available languages and index paths
+  fr/index.json       # only if French content exists
+  en/index.json       # only if English content exists
+  index.json          # default-language corpus
+  capture.json        # complete capture for rebuilding
+  manifest.json       # statistics and metadata
+```
+
+Languages depend on the content and its metadata. The indexer does not translate French to create English. See [Multilingual indexing](MULTILINGUAL.md).
+
+The indexer reads public HTML without executing page JavaScript or signing in. Robots rules, filters and budgets can limit the capture. JavaScript-only documentation may need an HTML export. Review captured content before publication: visitors can download the published index.
+
+## 5. Test your index locally
+
+1. Create **`test-sense.html`** in the extracted distribution folder:
+
+```html
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pixxle Sense test</title></head>
+<body>
+  <h1>Test my documentation assistant</h1>
+  <script type="module" src="./web/sense-element.js"></script>
+  <sense-assistant index="./sense-index/languages.json" lang="auto"
+    appearance="search" response-mode="word">
+  </sense-assistant>
+</body>
+</html>
+```
+
+2. Start the HTTP server from step 3 if needed.
+3. Open `http://127.0.0.1:8080/test-sense.html`.
+4. Ask a question explicitly answered in a captured page. The search opens a modal conversation. Check the answer, evidence, source links and available media. Use the language actually present in your corpus; `auto` falls back to the manifest default when English is unavailable.
+5. If multiple languages exist, change the chat language and test the corresponding content. Switching language resets the conversation.
+
+## 6. Deploy to an HTML or PHP website
+
+1. Use your deployment tool, SFTP or hosting file manager to copy **all contents of `web/`**, including subdirectories, into the public `/sense/` directory on your website.
+2. Upload the **whole `sense-index/` directory** as public `/sense-index/` on the same origin. Preserve language subdirectories.
+3. Confirm this layout:
+
+```text
+public-root/
+  sense/
+    sense-element.js
+    sense-embed.js
+    assets/             # generated Worker and supporting files
+  sense-index/
+    languages.json
+    en/index.json       # languages actually generated
+    index.json
+    capture.json
+    manifest.json
+```
+
+4. Add the script once to your HTML or PHP-generated HTML, then place the element where the search should appear:
 
 ```html
 <script type="module" src="/sense/sense-element.js"></script>
-<sense-assistant appearance="search" response-mode="word"
-  title="How can we help?" lang="en" root="main">
+<sense-assistant index="/sense-index/languages.json" lang="auto"
+  appearance="search" response-mode="word">
 </sense-assistant>
 ```
 
-Without `index`, the widget reads accessible documentation from the current page. `root` must select the actual content. It does not automatically know every page on the website. The selected language must match the content: this is not a translation feature.
+5. For a site installed in a subdirectory, adapt **both URLs**, for example `/my-site/sense/sense-element.js` and `/my-site/sense-index/languages.json`.
+6. Visit `https://your-site/sense-index/languages.json` and `https://your-site/sense/sense-element.js`. Expect JSON and JavaScript, not a sign-in page or 404.
+7. Open your chat page and repeat your control questions.
 
-For site-wide documentation, create an index as described below, then use `index="/sense-index/languages.json"` and `lang="auto"` or an available explicit language.
+Serve scripts, Workers and JSON with appropriate MIME types from the same origin (scheme, hostname and port). Your CSP must allow local modules, `worker-src 'self'` and enabled media providers. See [Customization](CUSTOMIZATION.md) for button launchers, word-by-word display, themes and connecting an existing search form.
 
-Use `appearance="button"` and `button-label="Open help"` for a button launcher. Both launchers open a rounded modal with a close button and a 20 px margin. `response-mode="word"` animates the answer; `instant` displays it immediately. The element works in HTML and PHP-generated HTML. See [Customization](CUSTOMIZATION.md).
+To use only the current page instead, omit `index` and supply `root="main"` or the actual documentation selector. This does not index other pages.
 
-Serve JavaScript and JSON with appropriate MIME types. Your CSP must allow local modules, `worker-src 'self'` and any external media providers you enable. Apply your nonce policy to inline scripts where needed.
+## 7. Update your content
 
-## Index your documentation
+1. After changing documentation, rerun the crawl command from step 4.
+2. Review warnings, totals and answers.
+3. Replace the complete published `sense-index/` directory and clear caches serving stale JSON. Publish consistently to avoid mixing captures.
+4. Reload the chat and test a question about the changed content.
 
-Use Node.js 22 or newer on your workstation **or on a server**. Node.js is not required on the website host if you upload the generated static files.
-
-From the extracted release folder:
-
-```sh
-node indexer/sense-index.mjs https://example.com/help \
-  --include-path /help --out ./sense-index
-```
-
-The starting URL must pass the path filters. A homepage such as `https://example.com` is excluded by `--include-path /help`; start from `https://example.com/help` instead.
-
-Upload the **whole generated `sense-index/` directory** to the same origin as the widget. Regenerate and replace the index when documentation changes. Run `node indexer/sense-index.mjs --help` for filters, selectors and budgets.
-
-The indexer crawls public HTML and eligible links/sitemaps without cookies. It does not run page JavaScript. Documentation rendered only by JavaScript may require a static HTML export. Review page counts, warnings, evidence and content before publishing.
-
-To rebuild from an existing complete capture without another network crawl:
+No automatic schedule is included. You can run the indexer on a server and schedule it using your deployment tools. To rebuild an existing capture offline:
 
 ```sh
-node indexer/sense-index.mjs --from-index previous/capture.json \
-  --out ./sense-index
+node indexer/sense-index.mjs --from-index ./sense-index/capture.json --out ./sense-index
 ```
 
-The index contains text, sources, procedures, bounded prerequisites, durations, links and media. It is checked for consistency on load; this does not replace editorial review. See [Multilingual indexing](MULTILINGUAL.md) for multiple URLs and translations.
+This does not reread the website or detect live changes. Supply `--import-content` files again if you use imports.
 
-## WordPress, mobile and native apps
+## 8. Troubleshooting
 
-- [WordPress / Elementor](WORDPRESS.md): install the dedicated plugin ZIP and add a shortcode. The plugin does not provide an automatic admin crawler.
-- [Swift / iOS / macOS](SWIFT.md): local `SenseKit` package; iOS 16.4+ and macOS 13.3+.
-- [Kotlin / Android](KOTLIN.md): bundled AAR or local source build; Android API 26+ and a recent System WebView.
-- [Capacitor](CAPACITOR.md): bundle the complete JavaScript adapter and its Worker assets.
-- **Windows / other JavaScript hosts**: embed `core/sense-core.js` in an application Worker. There is no dedicated .NET/WinUI adapter in this beta.
-
-Adapters accept `{index: indexJSON}`, `{pack: packJSON}` or `{articles: articles}`. Prefer `index` to retain the enriched content corpus. They return structured responses; the host application supplies the interface and media rendering.
+| Symptom | Check |
+| --- | --- |
+| `node: command not found` | Install Node.js 22+ and reopen your terminal. |
+| Missing `indexer/sense-index.mjs` | Change to the extracted distribution folder; build the automatic source ZIP before using its outputs. |
+| `Start URL is excluded by path filters` | Match the starting URL and `--include-path`, or remove the filter for a full-site crawl. |
+| Empty index or missing pages | Check URL, robots, HTML without JavaScript, selector, filters and budgets. |
+| No chat or Worker error | Use HTTP(S), copy all of `web/`, and inspect browser network errors and CSP. |
+| Wrong or missing language | Check `html lang`, `hreflang`, `languages.json` and the content available in that language. |
+| Missing or imprecise answer | Review captured passages and evidence; successful indexing does not guarantee understanding of every formulation. |
 
 ## Headless API
 
-From the extracted release:
+For a custom interface, load the complete JSON index for the selected language and preserve one conversation between questions. This example assumes `indexJSON` is already parsed and that the JavaScript file is at the distribution root:
 
 ```js
 import {loadSiteIndex, createConversation} from './core/sense-core.js';
@@ -82,35 +180,27 @@ console.log(response.answer, response.evidence, response.links, response.media);
 chat.reset();
 ```
 
-Use an English corpus for this example. The API is synchronous: place it in a Worker when needed to keep the interface responsive. Preserve the conversation instance between questions.
+Use an English corpus for this question. The API is synchronous: place it in a Worker to keep your interface responsive.
 
-## Build from source
+## Other integrations and source builds
 
-From a clone of the GitHub repository:
+- [WordPress and Elementor: step-by-step plugin installation](WORDPRESS.md).
+- [Swift](SWIFT.md), [Kotlin](KOTLIN.md), [Capacitor](CAPACITOR.md): the host application supplies its own interface.
+- Windows: embed the JavaScript core in an application Worker; no dedicated .NET/WinUI adapter is included.
+
+To build from the GitHub repository, install Git, Node.js 22+ and npm, then:
 
 ```sh
+git clone https://github.com/pixxlefr/pixxle-sense.git
+cd pixxle-sense
 npm ci
 npm run typecheck
 npm run build
 npm test
 ```
 
-The result is `releases/sense-1.0.0-beta.1/` and its ZIP. In the original release ZIP, rebuildable files are under `source/`: run `npm ci` and `node release/build.mjs` there. The original release source manifest retains historical laboratory metadata; the release root `package.json` and `MANIFEST.json` identify the distributed version.
+The result is `releases/sense-1.0.0-beta.1/` and its ZIP. Continue at step 3 from that generated directory. For the rebuildable source included in the complete release, enter `source/`, run `npm ci`, then `node release/build.mjs`.
 
-To include the Android AAR and run Swift tests on a Mac with Apple tools, JDK 17 and Android SDK 35:
+`node release/build.mjs --native` additionally requires macOS, Swift tools, JDK 17 and Android SDK 35 with `ANDROID_HOME` configured. Without it, the Android AAR is not built.
 
-```sh
-ANDROID_HOME=/path/to/Android/sdk node release/build.mjs --native
-```
-
-Without `--native`, Kotlin source and engine assets are included, but the AAR is not built.
-
-## Scope and rights
-
-The enriched relational analyzer is experimental and currently applies to French. English and Spanish use finite symbolic documentary adapters. The engine may request clarification or find no answer. It does not read the live state of an account, perform business operations or turn a minimum delay into a publication promise. Indexing does not invent rules missing from the source.
-
-Review [Verification and known limits](VERIFICATION.md) and test your actual website, WordPress configuration and devices before production use. Synthetic controls are not independent human validation.
-
-Code, technical documentation and the fictional demo are covered by Apache 2.0; see [LICENSE](../../LICENSE) and [NOTICE](../../NOTICE). Development models use included synthetic data. Real Pixxle Help captures and third-party media are excluded from the community archive. Each integrator provides its own corpus and retains the associated rights.
-
-The public product name is **Pixxle Sense**. Existing identifiers such as `sense-assistant`, `sense_assistant`, `@pixxle/sense` and `SenseKit` remain compatible.
+Read [Verification and limits](VERIFICATION.md) before production. Language coverage is limited, the richer relational analyzer currently applies to French, and no account operations are executed. Synthetic controls are not independent human validation. [License](../../LICENSE) · [NOTICE](../../NOTICE).

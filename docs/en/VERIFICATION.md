@@ -1,6 +1,6 @@
 # Verification and known limits — 1.0.0-beta.1
 
-[Documentation](README.md) · [French report](../../VERIFICATION.md)
+[Documentation](README.md) · [Français](../fr/VERIFICATION.md)
 
 This is the first public distribution beta, derived from internal development beta 15. Public numbering restarts at 1. The checks below describe beta preparation on **27 November 2026**; they are bounded technical evidence, not a guarantee for every integration or question.
 

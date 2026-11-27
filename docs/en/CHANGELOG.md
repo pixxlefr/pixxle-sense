@@ -1,6 +1,6 @@
 # Pixxle Sense 1.0.0-beta.1
 
-[Documentation](README.md) · [Français](../../CHANGELOG.md)
+[Documentation](README.md) · [Français](../fr/CHANGELOG.md)
 
 First public beta of Pixxle Sense, presented by the Pixxle Developer team under the Apache License, Version 2.0.
 

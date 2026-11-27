@@ -1,0 +1,21 @@
+# Pixxle Sense 1.0.0-beta.1
+
+[Documentation](README.md) · [English](../en/CHANGELOG.md)
+
+Première bêta publique de Pixxle Sense, proposée par l’équipe Pixxle Developer sous licence Apache 2.0.
+
+## Fonctionnalités
+
+- Réponses documentaires avec sources, calculées localement sur le CPU de l’utilisateur, sans LLM ni API de réponse externe.
+- Indexeur de sites avec plusieurs URL de départ, découverte des liens `hreflang` et index séparés par langue.
+- Interface et recherche documentaire en français, anglais et espagnol, à partir des contenus disponibles dans chaque langue.
+- Chat intégrable en HTML/PHP, barre de recherche ou bouton ouvrant une conversation en modal.
+- Thèmes, couleurs et identité personnalisables ; affichage immédiat ou mot à mot.
+- Réponses structurées avec liens, images, vidéos et choix de clarification selon les sources disponibles.
+- Plugin WordPress et adaptateurs Swift, Kotlin et Capacitor.
+
+## Limites de la bêta
+
+La couverture linguistique reste limitée ; l’analyse relationnelle enrichie concerne actuellement le français. Certaines relances conversationnelles restent non prises en charge. Le moteur ne traduit pas automatiquement les contenus et n’effectue pas d’opérations sur les comptes utilisateurs.
+
+Les contrôles techniques ne constituent pas une validation humaine indépendante. Consultez le rapport de vérification pour le détail des tests et les limites connues.

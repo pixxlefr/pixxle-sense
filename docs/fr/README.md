@@ -1,0 +1,23 @@
+# Documentation Pixxle Sense
+
+**Français** · [English](../en/README.md) · [Présentation du projet](../../README.md)
+
+Pixxle présente **SENSE**, un projet de l’équipe **Pixxle Developer** destiné aux développeurs qui souhaitent intégrer une assistance conversationnelle locale dans leurs sites et applications, à partir de leurs propres contenus, sans LLM ni API de réponse externe.
+
+Ces guides concernent **1.0.0-beta.1** :
+
+- [Installation et démarrage pas à pas](INSTALLATION.md) : essayer la démonstration, créer un index, installer le chat et vérifier le résultat.
+- [Personnalisation](CUSTOMIZATION.md) : barre de recherche, bouton, modal, mot à mot, thèmes, couleurs et identité.
+- [Indexation multilingue](MULTILINGUAL.md) : plusieurs URL, `hreflang`, langues et traductions fournies par l’éditeur.
+- [WordPress et Elementor](WORDPRESS.md) : extension, index et shortcode.
+- [Swift : iOS et macOS](SWIFT.md).
+- [Kotlin : Android](KOTLIN.md).
+- [Capacitor](CAPACITOR.md).
+- [Vérifications et limites connues](VERIFICATION.md).
+- [Changelog](CHANGELOG.md).
+
+Télécharger la distribution complète ou l’extension WordPress depuis [GitHub Releases](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.1). Les dossiers `web/`, `indexer/`, `swift/`, `kotlin/` et `capacitor/` mentionnés dans les instructions sont ceux de **l’archive de distribution décompressée**, pas ceux de la racine du dépôt source.
+
+L’indexation se fait avec Node.js 22 ou supérieur, sur un poste de travail ou un serveur. L’hébergement sert ensuite des fichiers statiques. Les réponses sont calculées sur le CPU du visiteur, dans un Worker pour le widget web ; cette bêta n’utilise pas le GPU. Les médias distants peuvent contacter leur fournisseur à l’affichage.
+
+Code et documentation technique : [Apache 2.0](../../LICENSE). Les contenus indexés, médias et marques conservent leurs droits respectifs ; voir [NOTICE](../../NOTICE).

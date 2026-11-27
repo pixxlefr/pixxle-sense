@@ -1,6 +1,6 @@
 # Kotlin — Android
 
-[Documentation](README.md) · [French installation guide](../../LISEZ-MOI.md)
+[Documentation](README.md) · [Français](../fr/KOTLIN.md)
 
 The Android library uses a dedicated WebView and a local Worker, standard Android APIs and the Kotlin runtime. No AI library is required. Minimum packaging target is **Android API 26**; a **recent Android System WebView** is also required. An Android API level alone does not establish JavaScript compatibility.
 
