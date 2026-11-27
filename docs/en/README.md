@@ -1,0 +1,23 @@
+# Pixxle Sense documentation
+
+**English** · [Français](../../LISEZ-MOI.md)
+
+Pixxle introduces SENSE, a project built by the Pixxle Developer team for developers who want to bring local conversational assistance to their websites and applications, grounded in their own content, without an LLM or an external answer API.
+
+These guides cover **1.0.0-beta.1**:
+
+- [Installation and quick start](INSTALLATION.md): standalone demo, website integration, indexing and headless API.
+- [Customization](CUSTOMIZATION.md): search/button launchers, modal, word-by-word display, themes, colors and branding.
+- [Multilingual indexing](MULTILINGUAL.md): multiple starting URLs, `hreflang`, language selection and imported translations.
+- [WordPress and Elementor](WORDPRESS.md).
+- [Swift: iOS and macOS](SWIFT.md).
+- [Kotlin: Android](KOTLIN.md).
+- [Capacitor](CAPACITOR.md).
+- [Verification and known limits](VERIFICATION.md).
+- [Changelog](CHANGELOG.md).
+
+Download the complete archive or the WordPress plugin from [GitHub Releases](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.1). Instructions that use `web/`, `indexer/`, `swift/`, `kotlin/` or `capacitor/` refer to the **extracted release archive**, not the source repository root.
+
+The engine runs on the visitor’s CPU, in a Worker for the web widget and adapters. This beta does not use the GPU. Index preparation uses Node.js 22 or newer on a workstation or server; the published website only needs to serve static files. Remote media may contact their providers when displayed.
+
+Original code and technical documentation: [Apache 2.0](../../LICENSE). Indexed content, media and trademarks retain their respective rights; see [NOTICE](../../NOTICE).

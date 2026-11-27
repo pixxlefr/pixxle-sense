@@ -1,5 +1,7 @@
 # Langues et contenus traduits — 1.0.0-beta.1
 
+[English documentation](docs/en/MULTILINGUAL.md) · **Français**
+
 Pixxle Sense sépare les documents par langue, sans LLM, service de traduction ou API de réponses. L’interface proposée ici est en français, anglais et espagnol. Les adaptateurs documentaires existants restent limités ; l’analyse relationnelle enrichie s’applique au français. Cette livraison ne démontre pas une compréhension générale multilingue.
 
 ## Site avec pages françaises et anglaises

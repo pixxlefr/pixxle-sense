@@ -1,5 +1,7 @@
 # Vérification de Pixxle Sense 1.0.0-beta.1 — 27 novembre 2026
 
+[English documentation](docs/en/VERIFICATION.md) · **Français**
+
 Première bêta de distribution, issue de la bêta de développement 15. La numérotation publique repart à 1.
 
 Cette livraison comprend plusieurs URL de départ sur une même origine et une capture complète pour les reconstructions hors réseau. Elle conserve les corpus séparés par langue, l’import de traductions fournies par l’éditeur, un sélecteur de langue et l’interface française/anglaise/espagnole. La session anglaise évite les normalisations relationnelles réservées au français. Il ne s’agit pas d’un traducteur automatique.

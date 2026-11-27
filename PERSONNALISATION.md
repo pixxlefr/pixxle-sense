@@ -1,5 +1,7 @@
 # Personnaliser le chat Pixxle Sense
 
+[English documentation](docs/en/CUSTOMIZATION.md) · **Français**
+
 Ces options modifient uniquement la présentation. Elles ne changent ni le corpus ni le moteur. Les intégrations existantes continuent de fonctionner sans option supplémentaire.
 
 ## Balise HTML ou PHP : recherche ou bouton

@@ -1,5 +1,7 @@
 # Pixxle Sense · V1 bêta — 1.0.0-beta.1
 
+[English documentation](docs/en/INSTALLATION.md) · **Français**
+
 Distribution locale prête à intégrer. Aucun compte Pixxle Sense, CDN, modèle LLM ou
 serveur de réponses n’est nécessaire. Les questions sont traitées sur le CPU
 du visiteur, dans un Worker pour le widget et les adaptateurs. Le GPU n’est pas

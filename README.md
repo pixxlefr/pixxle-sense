@@ -1,5 +1,7 @@
 # Pixxle Sense
 
+**English** · [Documentation française](LISEZ-MOI.md)
+
 Pixxle introduces **SENSE**, a project built by the **Pixxle Developer** team for developers who want to bring local conversational assistance to their websites and applications, grounded in their own content, without an LLM or an external answer API.
 
 **Local answers from your website content, without an LLM or an external answer API.**
@@ -47,11 +49,15 @@ Serve the JSON and script assets from the same origin. Use `appearance="button"`
 
 ## Integrations and guides
 
-- [Installation, WordPress, Swift, Kotlin and Capacitor](LISEZ-MOI.md)
-- [Branding, themes and HTML/PHP integration](PERSONNALISATION.md)
-- [Multiple URLs, languages and publisher-provided translations](MULTILINGUE.md)
-- [Verification results and known limits](VERIFICATION.md)
-- [Changelog](CHANGELOG.md)
+[English documentation hub](docs/en/README.md)
+
+- [Installation, WordPress, Swift, Kotlin and Capacitor](docs/en/INSTALLATION.md)
+- [Branding, themes and HTML/PHP integration](docs/en/CUSTOMIZATION.md)
+- [Multiple URLs, languages and publisher-provided translations](docs/en/MULTILINGUAL.md)
+- [Verification results and known limits](docs/en/VERIFICATION.md)
+- [WordPress and Elementor](docs/en/WORDPRESS.md)
+- [Swift](docs/en/SWIFT.md), [Kotlin](docs/en/KOTLIN.md) and [Capacitor](docs/en/CAPACITOR.md)
+- [Changelog](docs/en/CHANGELOG.md)
 
 The WordPress plugin ZIP is attached to the release. Native adapters provide a local engine bridge; the host application provides its own interface.
 
@@ -64,7 +70,7 @@ npm run build
 npm test
 ```
 
-The release is generated in `releases/sense-1.0.0-beta.1/`, with a complete ZIP beside it. Build tools are development dependencies; they are not required by the visitor’s browser. For native compilation, see [the installation guide](LISEZ-MOI.md).
+The release is generated in `releases/sense-1.0.0-beta.1/`, with a complete ZIP beside it. Build tools are development dependencies; they are not required by the visitor’s browser. For native compilation, see [the installation guide](docs/en/INSTALLATION.md).
 
 CI builds the web, portable core, standalone indexer and Worker bundles, then runs synthetic control cases for multilingual indexing, conversation, imports and widget configuration. These tests are not independent human validation. Historical research captures, reserved test annotations and private development archives are not included.
 

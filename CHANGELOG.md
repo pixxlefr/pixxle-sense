@@ -1,5 +1,7 @@
 # Pixxle Sense 1.0.0-beta.1 — distribution communautaire
 
+[English documentation](docs/en/CHANGELOG.md) · **Français**
+
 Première bêta destinée à la distribution, issue de la bêta de développement 15. La numérotation publique repart à 1 ; les archives de développement 2 à 15 sont conservées séparément. Contrôles avant distribution :
 
 - Découverte des traductions via les liens `hreflang` de l’en-tête ; normalisation des langues régionales et repli sur un `hreflang` autoréférent si `html lang` manque.
