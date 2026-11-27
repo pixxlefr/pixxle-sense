@@ -1,6 +1,6 @@
 # Pixxle Sense
 
-Pixxle vous présente **SENSE**, un projet construit par l’équipe **Pixxle Developer** pour les développeurs qui souhaitent intégrer à leurs sites et applications une assistance conversationnelle locale fondée sur leurs contenus, sans LLM ni API de réponse externe.
+Pixxle introduces **SENSE**, a project built by the **Pixxle Developer** team for developers who want to bring local conversational assistance to their websites and applications, grounded in their own content, without an LLM or an external answer API.
 
 **Local answers from your website content, without an LLM or an external answer API.**
 
