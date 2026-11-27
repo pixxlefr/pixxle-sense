@@ -1,0 +1,11 @@
+import {createWorkerConversation} from '../../src/web/worker-client.ts';
+// Preserve the shared SDK protocol; only the experimental host supplies this
+// optional precompiled corpus on initialization. Requests stay local.
+export function createCorpusChat(worker,articles,subject,contentCorpus){
+ const transport={
+  addEventListener:(...args)=>worker.addEventListener(...args),
+  terminate:()=>worker.terminate(),
+  postMessage:message=>worker.postMessage(message.type==='init'?{...message,contentCorpus}:message)
+ };
+ return createWorkerConversation(transport,articles,subject);
+}

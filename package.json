@@ -1,0 +1,27 @@
+{
+  "name": "@pixxle/sense-source",
+  "version": "1.0.0-beta.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node release/build.mjs",
+    "build:native": "node release/build.mjs --native",
+    "test": "node --import tsx --test tests/locales/*.test.mjs && node --test release/runtime/publisher.test.mjs release/runtime/branding.test.mjs release/runtime/word-reveal.test.mjs release/runtime/element-options.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  },
+  "license": "Apache-2.0",
+  "description": "Pixxle Sense — local documentary answer engine without LLM",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pixxlefr/pixxle-sense.git"
+  }
+}

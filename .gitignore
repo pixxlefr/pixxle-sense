@@ -1,0 +1,12 @@
+node_modules/
+releases/
+dist/
+.DS_Store
+**/.DS_Store
+**/.build/
+**/.gradle/
+**/build/
+**/local.properties
+.env
+.env.*
+sense-index/
