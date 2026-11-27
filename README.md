@@ -1,5 +1,7 @@
 # Pixxle Sense
 
+Pixxle vous présente **SENSE**, un projet construit par l’équipe **Pixxle Developer** pour les développeurs qui souhaitent intégrer à leurs sites et applications une assistance conversationnelle locale fondée sur leurs contenus, sans LLM ni API de réponse externe.
+
 **Local answers from your website content, without an LLM or an external answer API.**
 
 Pixxle Sense indexes public documentation and provides source-backed answers, procedures, links, images and videos through an embeddable conversation interface. Answers run on the visitor’s CPU, in a browser Worker. This beta does not use the GPU.
