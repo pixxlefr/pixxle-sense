@@ -51,7 +51,7 @@ await copyFile('CHANGELOG.md',`${root}/CHANGELOG.md`);
 try{await copyFile('VERIFICATION.md',`${root}/VERIFICATION.md`);}catch(error){if(error.code!=='ENOENT')throw error;}
 await copyFile('release/demo.html',`${root}/index.html`);
 await copyFile('release/runtime/pixxle-logo.svg',`${root}/pixxle-logo.svg`);
-await copyFile('release/demo-logo.svg',`${root}/demo-logo.svg`);
+await copyFile('release/sense-logo.png',`${root}/sense-logo.png`);
 await copyFile('PERSONNALISATION.md',`${root}/PERSONNALISATION.md`);
 await copyFile('MULTILINGUE.md',`${root}/MULTILINGUE.md`);
 await cp('docs',`${root}/docs`,{recursive:true});

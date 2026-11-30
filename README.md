@@ -1,5 +1,7 @@
 # Pixxle Sense
 
+<img src="release/sense-logo.png" width="96" height="96" alt="Pixxle Sense">
+
 [English documentation](docs/en/README.md) · [Documentation française](docs/fr/README.md)
 
 Pixxle introduces **SENSE**, a project built by the **Pixxle Developer** team for developers who want to bring local conversational assistance to their websites and applications, grounded in their own content, without an LLM or an external answer API.
