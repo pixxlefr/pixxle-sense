@@ -159,3 +159,5 @@ The header’s `logo` / `logoUrl` customizes the site identity; it does not repl
 Please consider keeping **Pixxle Sense [Pixxle logo] — © current year - Pixxle** visible in your integration, with the logo linking to [Pixxle](https://www.pixxle.io/). It is a simple way to thank the Pixxle Developer team and help other developers discover the project.
 
 This is a recommendation, not an additional Apache 2.0 licence condition. Hiding the footer remains supported; the licence’s legal-notice preservation requirements still apply.
+
+The widget also resets inherited site styles (font, alignment, line height and text transformations), so its interface keeps its own appearance. Use SENSE customization attributes to change the theme, colors or logo; a font applied to the site or directly to `<sense-assistant>` does not change the internal widget font.

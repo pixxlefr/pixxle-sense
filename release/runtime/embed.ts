@@ -42,7 +42,11 @@ export async function mountSiteAssistant(options:SiteAssistantOptions={}) {
   host.style.setProperty('--sense-accent-text',branding.accentText);
   const shadow=host.attachShadow({mode:'open'});
   const style=doc.createElement('style');style.textContent=answerLayoutCss+videoPlayerCss+clarificationCss+`
-    :host{display:block;color-scheme:dark;font:14px system-ui,sans-serif;color:#ebeff7}*{box-sizing:border-box}
+    :host{all:initial;display:block;color-scheme:dark;font:14px/1.5 system-ui,sans-serif;color:#ebeff7;direction:ltr;writing-mode:horizontal-tb}
+    /* The light-DOM host can still receive site CSS. Reset inherited values on
+       the internal roots too; these elements cannot be selected by site CSS. */
+    .shell,.sense-search,.sense-launch-button,.sense-search-status,.sense-resume{font:14px/1.5 system-ui,sans-serif;color:var(--sense-text,#ebeff7);text-align:start;text-indent:0;text-transform:none;letter-spacing:normal;word-spacing:normal;white-space:normal;direction:ltr;writing-mode:horizontal-tb;text-shadow:none;-webkit-text-fill-color:currentColor}
+    *{box-sizing:border-box}
     .shell{background:#0c1019;border:1px solid #313e55;border-radius:16px;overflow:hidden;max-width:720px;margin:20px auto}
     header{padding:18px;background:#151c29}h2{font-size:18px;margin:0 0 6px}small{color:#a1afc5;line-height:1.5}
     .thread{height:400px;overflow:auto;padding:16px}.message{white-space:pre-wrap;line-height:1.6;background:#151c29;border:1px solid #313e55;padding:13px;margin:12px 0;border-radius:12px}.user{background:#284b4b;margin-left:15%}

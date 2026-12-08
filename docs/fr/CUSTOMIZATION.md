@@ -183,3 +183,5 @@ La signature par défaut est « Pixxle Sense [logo Pixxle] — © année en cour
 Nous vous conseillons de conserver la signature **Pixxle Sense [logo Pixxle] — © année en cours - Pixxle** visible dans votre intégration, avec le lien du logo vers [Pixxle](https://www.pixxle.io/). C’est une façon de remercier l’équipe Pixxle Developer et de faire découvrir le projet à d’autres développeurs.
 
 Il s’agit d’une recommandation, pas d’une condition supplémentaire à Apache 2.0. Le masquage du pied de page reste possible ; les obligations de conservation des mentions légales prévues par la licence restent applicables.
+
+Le widget réinitialise aussi les styles hérités du site (police, alignement, interligne et transformations du texte). Son interface conserve ainsi sa propre apparence. Utilisez les attributs de personnalisation de SENSE pour changer le thème, les couleurs ou le logo ; une police appliquée sur le site ou directement sur `<sense-assistant>` ne modifie pas la police interne du widget.
