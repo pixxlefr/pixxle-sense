@@ -6,6 +6,7 @@
 import {appendPublisherSignature} from './publisher.mjs';
 import {startWordReveal} from './word-reveal.mjs';
 import {normalizeBranding,brandingCss,designCss} from './branding.mjs';
+import {conversationLayoutCss} from './conversation-layout.mjs';
 import {clarificationChoices,appendClarification,disableClarifications,clarificationCss} from '../../chat-clarification.mjs';
 import { collectSiteContext } from '../../src/web/site-context';
 import type { SiteContextOptions } from '../../src/web/site-context';
@@ -138,7 +139,7 @@ export async function mountSiteAssistant(options:SiteAssistantOptions={}) {
     @media(max-width:600px){.sense-search{flex-wrap:wrap;border-radius:16px}.sense-search input{flex-basis:100%}.sense-search button{width:100%}.sense-dialog{inset:20px;width:calc(100vw - 40px);height:calc(100dvh - 40px);border-radius:20px}.sense-dialog .shell{height:100%;display:flex;flex-direction:column}.sense-dialog .thread{height:auto;flex:1;min-height:0}.sense-conversation .thread{padding:16px}.sense-conversation .actions{gap:6px}}
     @media(prefers-reduced-motion:reduce){.sense-conversation .thread{scroll-behavior:auto}}
   `;
-  style.textContent+=designCss;
+  style.textContent+=designCss+conversationLayoutCss;
   const open=()=>{if(destroyed)return;if(shell.hidden){const focused=shadow.activeElement??doc.activeElement;returnFocus=focused instanceof HTMLElement?focused:searchInput;}shell.hidden=false;if(dialog&&!dialog.open)dialog.showModal();input.focus();};
   const hide=()=>{animation?.finish();if(dialog?.open)dialog.close();shell.hidden=searchMode;(returnFocus?.isConnected?returnFocus:searchInput).focus();};
   close.addEventListener('click',hide);launchButton.addEventListener('click',open);resume.addEventListener('click',open);
