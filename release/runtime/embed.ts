@@ -22,7 +22,7 @@ export type SiteAssistantOptions = SiteContextOptions & {
   language?:string;container?:HTMLElement;title?:string;subject?:string;indexUrl?:string;
   subtitle?:string;logoUrl?:string;logoAlt?:string;welcomeMessage?:string;placeholder?:string;
   brandingText?:string;brandingUrl?:string;showBranding?:boolean;accentColor?:string;theme?:'dark'|'light';
-  design?:'modern'|'glass';backgroundColor?:string;textColor?:string;
+  design?:'modern'|'glass';backgroundColor?:string;textColor?:string;fontFamily?:string;
   presentation?:'chat'|'search';display?:'inline'|'dialog';
   trigger?:'search'|'button';buttonLabel?:string;responseMode?:'instant'|'word';
 };
@@ -38,14 +38,15 @@ export async function mountSiteAssistant(options:SiteAssistantOptions={}) {
   host.dataset.senseTheme=branding.theme;host.dataset.senseDesign=branding.design;
   if(branding.backgroundColor)host.style.setProperty('--sense-bg',branding.backgroundColor);
   if(branding.textColor){host.style.setProperty('--sense-text',branding.textColor);host.style.setProperty('--sense-muted',branding.textColor);}
+  host.style.setProperty('--sense-font-family',branding.fontFamily);
   host.style.setProperty('--sense-accent',branding.accentColor);
   host.style.setProperty('--sense-accent-text',branding.accentText);
   const shadow=host.attachShadow({mode:'open'});
   const style=doc.createElement('style');style.textContent=answerLayoutCss+videoPlayerCss+clarificationCss+`
-    :host{all:initial;display:block;color-scheme:dark;font:14px/1.5 system-ui,sans-serif;color:#ebeff7;direction:ltr;writing-mode:horizontal-tb}
+    :host{all:initial;display:block;color-scheme:dark;font:14px/1.5 var(--sense-font-family,system-ui,sans-serif);color:#ebeff7;direction:ltr;writing-mode:horizontal-tb}
     /* The light-DOM host can still receive site CSS. Reset inherited values on
        the internal roots too; these elements cannot be selected by site CSS. */
-    .shell,.sense-search,.sense-launch-button,.sense-search-status,.sense-resume{font:14px/1.5 system-ui,sans-serif;color:var(--sense-text,#ebeff7);text-align:start;text-indent:0;text-transform:none;letter-spacing:normal;word-spacing:normal;white-space:normal;direction:ltr;writing-mode:horizontal-tb;text-shadow:none;-webkit-text-fill-color:currentColor}
+    .shell,.sense-search,.sense-launch-button,.sense-search-status,.sense-resume{font:14px/1.5 var(--sense-font-family,system-ui,sans-serif);color:var(--sense-text,#ebeff7);text-align:start;text-indent:0;text-transform:none;letter-spacing:normal;word-spacing:normal;white-space:normal;direction:ltr;writing-mode:horizontal-tb;text-shadow:none;-webkit-text-fill-color:currentColor}
     *{box-sizing:border-box}
     .shell{background:#0c1019;border:1px solid #313e55;border-radius:16px;overflow:hidden;max-width:720px;margin:20px auto}
     header{padding:18px;background:#151c29}h2{font-size:18px;margin:0 0 6px}small{color:#a1afc5;line-height:1.5}

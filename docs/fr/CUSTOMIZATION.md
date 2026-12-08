@@ -33,7 +33,7 @@ Chaque entrée ouvre une conversation dans un modal à **20 px des quatre bords*
 
 La balise utilise `response-mode="word"` par défaut. `response-mode="instant"` affiche immédiatement toute la réponse. Le visiteur peut modifier ce choix dans le modal ; « Afficher tout » termine l’animation en cours. Les préférences système de réduction des animations sont respectées. Le mot à mot anime le texte déjà calculé ; il ne change pas le moteur ni les preuves. Liens, sources et médias ne sont pas animés.
 
-Sans `index`, utiliser `root="#documentation"` pour lire seulement une zone de la page courante. Un index reste nécessaire pour répondre sur l’ensemble du site. Les attributs visuels sont `title`, `subtitle`, `logo`, `logo-alt`, `welcome`, `placeholder`, `accent`, `theme`, `brand`, `brand-url` et `branding`. Les attributs sont des textes, jamais du code.
+Sans `index`, utiliser `root="#documentation"` pour lire seulement une zone de la page courante. Un index reste nécessaire pour répondre sur l’ensemble du site. Les attributs visuels sont `title`, `subtitle`, `logo`, `logo-alt`, `welcome`, `placeholder`, `accent`, `font-family`, `theme`, `brand`, `brand-url` et `branding`. Les attributs sont des textes, jamais du code.
 
 PHP peut générer ces mêmes balises. Échapper les valeurs dynamiques placées dans les attributs avec `htmlspecialchars($valeur, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')`. Aucun calcul de réponse n’a lieu en PHP : le navigateur charge l’index et exécute le Worker local. Servir le script, ses fichiers `assets/` et l’index en HTTP(S), avec des types MIME adaptés ; autoriser les modules locaux et `worker-src 'self'` dans la CSP.
 
@@ -83,6 +83,7 @@ Remplacer le chemin du logo par l’URL réelle du fichier dans la médiathèque
 | `welcome` | `welcomeMessage` | Posez une question sur le contenu de ce site. |
 | `placeholder` | `placeholder` | Posez votre question… |
 | `accent` | `accentColor` | #53ddae |
+| `font_family` | `fontFamily` | system-ui, sans-serif |
 | `theme` | `theme` | dark ; accepte light ou dark |
 | `brand` | `brandingText` | Pixxle Sense, avec signature Pixxle |
 | `brand_url` | `brandingUrl` | Aucun lien |
@@ -185,3 +186,23 @@ Nous vous conseillons de conserver la signature **Pixxle Sense [logo Pixxle] —
 Il s’agit d’une recommandation, pas d’une condition supplémentaire à Apache 2.0. Le masquage du pied de page reste possible ; les obligations de conservation des mentions légales prévues par la licence restent applicables.
 
 Le widget réinitialise aussi les styles hérités du site (police, alignement, interligne et transformations du texte). Son interface conserve ainsi sa propre apparence. Utilisez les attributs de personnalisation de SENSE pour changer le thème, les couleurs ou le logo ; une police appliquée sur le site ou directement sur `<sense-assistant>` ne modifie pas la police interne du widget.
+
+## Police personnalisée
+
+La police se choisit explicitement avec `font-family` en HTML, `font_family` dans le shortcode WordPress ou `fontFamily` en JavaScript. Cela conserve l’isolation des autres styles du site. Par défaut : `system-ui, sans-serif`.
+
+Pour Pixxle Help, ajoutez cet attribut à votre balise existante :
+
+```html
+<sense-assistant font-family="Nunito, sans-serif" index="/sense-index/languages.json"></sense-assistant>
+```
+
+WordPress :
+
+```text
+[sense_assistant font_family="Nunito, sans-serif" index="/sense-index/languages.json"]
+```
+
+JavaScript : `fontFamily: 'Nunito, sans-serif'` dans les options de `mountSiteAssistant`.
+
+Nunito doit déjà être chargée par le site via sa feuille de style ou une déclaration `@font-face` au niveau de la page. SENSE ne télécharge aucune police automatiquement. Si elle est absente, le navigateur utilise `sans-serif`. Vous pouvez héberger vos fichiers de police sur votre propre serveur ; aucun service externe n’est nécessaire. Le réglage s’applique aux réponses, titres, champs et boutons ; il ne modifie pas les textes intégrés aux images et lecteurs vidéo externes.

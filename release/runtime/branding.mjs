@@ -13,12 +13,21 @@ export function brandingUrl(value, base) {
 }
 const color=value=>typeof value==='string'&&/^#[\da-f]{3}(?:[\da-f]{3})?$/i.test(value)?value:undefined;
 const text=(value,fallback)=>typeof value==='string'?value.trim():fallback;
+/** Accept a font-family list only, without CSS functions or declarations. */
+export function normalizeFontFamily(value) {
+  const fallback='system-ui, sans-serif';
+  if(typeof value!=='string'||value.length>300)return fallback;
+  const families=value.split(',').map(part=>part.trim());
+  if(families.some(part=>/^(inherit|initial|unset|revert|revert-layer)$/i.test(part))||!families.length||families.some(part=>! /^(?:[\p{L}\p{N}_-][\p{L}\p{N}_ -]*|"[\p{L}\p{N}_ -]+"|'[\p{L}\p{N}_ -]+')$/u.test(part)))return fallback;
+  return families.join(', ');
+}
 export function normalizeBranding(options={},base) {
   const accent=typeof options.accentColor==='string'&&/^#[\da-f]{3}(?:[\da-f]{3})?$/i.test(options.accentColor)?options.accentColor:'#53ddae';
   const hex=accent.slice(1).length===3?accent.slice(1).split('').map(c=>c+c).join(''):accent.slice(1);
   const rgb=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
   const luminance=.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
   return {
+    fontFamily:normalizeFontFamily(options.fontFamily),
     title:text(options.title,'Pixxle Sense · Aide sur cette page')||'Pixxle Sense · Aide sur cette page',
     subtitle:text(options.subtitle,''),logoUrl:brandingUrl(options.logoUrl,base),logoAlt:text(options.logoAlt,''),
     welcomeMessage:text(options.welcomeMessage,'Posez une question sur le contenu de ce site.'),

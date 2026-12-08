@@ -161,3 +161,23 @@ Please consider keeping **Pixxle Sense [Pixxle logo] — © current year - Pixxl
 This is a recommendation, not an additional Apache 2.0 licence condition. Hiding the footer remains supported; the licence’s legal-notice preservation requirements still apply.
 
 The widget also resets inherited site styles (font, alignment, line height and text transformations), so its interface keeps its own appearance. Use SENSE customization attributes to change the theme, colors or logo; a font applied to the site or directly to `<sense-assistant>` does not change the internal widget font.
+
+## Custom font
+
+Select the font explicitly with `font-family` in HTML, `font_family` in the WordPress shortcode or `fontFamily` in JavaScript. Other site styles remain isolated. The default is `system-ui, sans-serif`.
+
+For Pixxle Help, add this attribute to your existing element:
+
+```html
+<sense-assistant font-family="Nunito, sans-serif" index="/sense-index/languages.json"></sense-assistant>
+```
+
+WordPress:
+
+```text
+[sense_assistant font_family="Nunito, sans-serif" index="/sense-index/languages.json"]
+```
+
+JavaScript: pass `fontFamily: 'Nunito, sans-serif'` to `mountSiteAssistant`.
+
+The site must already load Nunito through its stylesheet or a page-level `@font-face` declaration. SENSE never downloads fonts automatically. If Nunito is unavailable, the browser falls back to `sans-serif`. You can host the font files on your own server; no external service is required. The setting applies to responses, headings, fields and buttons; it does not change text inside images or external video players.
