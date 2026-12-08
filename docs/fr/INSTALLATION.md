@@ -65,6 +65,14 @@ Pour Pixxle Help, avec accès aux pages publiques de l’ensemble du site :
 node indexer/sense-index.mjs https://help.pixxle.io --out ./sense-index
 ```
 
+**Limite par défaut : 50 pages tentées au total**, toutes langues et URL de départ confondues. Par exemple, 49 pages françaises et 1 page anglaise épuisent ce budget. Pour un site de plus de 50 pages, augmentez-le explicitement :
+
+```sh
+node indexer/sense-index.mjs https://help.pixxle.io/par-service --max-pages 200 --out ./sense-index
+```
+
+Cette commande reconstruit l’index dans le même dossier. `--max-pages 200` est un plafond, pas une garantie de découvrir 200 pages. La profondeur par défaut est de 4 niveaux (`--max-depth`) ; les règles robots, les exclusions et les budgets de téléchargement restent appliqués.
+
 3. Attendez la fin. Le terminal liste les pages traitées, les langues, les avertissements et les statistiques. Vérifiez que les pages attendues figurent dans la capture ; le budget par défaut est limité. Consultez `node indexer/sense-index.mjs --help` pour ajuster notamment `--max-pages`.
 4. Vérifiez le dossier créé à côté de `indexer/` :
 
