@@ -1,3 +1,9 @@
+# Pixxle Sense 1.0.0-beta.3
+
+- Procedure selection using the main heading’s action and document context.
+- Explicit category indexes with `--scope`, crawl failure reports and missing-index diagnostics.
+- [Beta 3 installation and migration](BETA3.md).
+
 # Pixxle Sense 1.0.0-beta.2
 
 - Validation clarification with three radio choices and filtering of related-article summaries to avoid false rule conflicts.

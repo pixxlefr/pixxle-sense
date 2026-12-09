@@ -1,8 +1,8 @@
-# Vérifications et limites — 1.0.0-beta.2
+# Vérifications et limites — 1.0.0-beta.3
 
 [Documentation](README.md) · [English](../en/VERIFICATION.md)
 
-Bêta 2 préparée le 9 décembre 2026. Les vérifications et leurs limites sont détaillées ci-dessous.
+Bêta 3 préparée le 9 décembre 2026. Les vérifications et leurs limites sont détaillées ci-dessous.
 
 ## Contrôles reproductibles
 
@@ -20,12 +20,12 @@ Un contrôle historique nécessite l’archive privée de l’expérience 1 ; il
 
 Une capture réelle de Pixxle Help est utilisée localement pour les vérifications exploratoires. Elle n’est pas incluse dans la distribution communautaire. Ces tests de développement ne constituent pas une validation humaine indépendante.
 
-Le chat local a été vérifié dans le navigateur sur le corpus réel : procédure de création de compte, lecteur YouTube français et relance vers les deux boutiques. La parité entre extraction DOM et HTML a également été vérifiée. Le lecteur a chargé ; la lecture complète de la vidéo n’a pas été testée. Les 55 contrôles automatisés donnent 54 réussites et un contrôle historique ignoré.
+La suite automatisée comporte 62 contrôles : 61 réussites et un contrôle historique ignoré. La capture réelle du 9 décembre contient 151 pages françaises et 104 anglaises ; les index Places contiennent respectivement 30 et 29 pages. Le crawl signale cinq pages indisponibles (deux HTTP 500, deux HTTP 404 et une redirection externe).
+
+Les essais locaux avec le build bêta 3 vérifient les recherches de lieux FR/EN dans le chat, les liens sources, le changement de langue, les choix de validation et le diagnostic d’index absent. Les tests synthétiques couvrent aussi l’espagnol ; aucun corpus espagnol réel n’a été validé. Ce sont des contrôles de développement, pas une mesure indépendante de généralisation. Les formulations hors des constructions prises en charge peuvent encore recevoir un refus.
 
 ## Vérifications distinctes
 
 Le build produit les modules web, le plugin WordPress, les ressources Worker et les sources des adaptateurs Swift/Kotlin/Capacitor. Les tests de Worker natif ne constituent pas une compilation native ni un essai sur appareil. Swift, Android, lecture complète des vidéos, CSP et caches doivent être vérifiés sur leurs cibles respectives. Cette version ne contient pas d’AAR précompilé nouvellement validé.
 
-Pixxle Help en production a été retesté le 9 décembre 2026 avec les modules corrigés (151 pages FR, 104 pages EN). Les parcours FR/EN testés passent : choix de validation, relances, changement de sujet, procédures de compte, lecteurs vidéo dans la bonne langue, liens des boutiques et refus hors domaine. L’espagnol n’était pas disponible dans le sélecteur de production. Certains libellés configurés et la légende vidéo restent français en mode anglais. La lecture complète et l’affichage mobile n’ont pas été vérifiés. Les détails et limites d’extraction figurent dans [le guide bêta 2](BETA2.md).
-
-Le correctif a été testé localement avec l’index FR effectivement publié : demande de validation, sélection radio et réponse sourcée. Sept contrôles supplémentaires couvrent les cartes associées, les trois choix FR/EN/ES, la conservation des vraies contradictions et le changement de sujet. Ces fichiers corrigés ont ensuite été vérifiés en production.
+Les vérifications antérieures en production concernaient la bêta 2. La bêta 3 a été testée localement avec une nouvelle capture réelle ; elle n’a pas encore été déployée sur Pixxle Help. Après téléversement, vérifier les manifestes, leurs cibles, les caches et le chat réel. Voir [le guide bêta 3](BETA3.md).

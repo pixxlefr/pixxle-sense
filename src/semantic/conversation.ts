@@ -35,7 +35,7 @@ export type ConversationResult = {
   };
 };
 export type ConversationOptions = { subject?: string; languageAdapters?: readonly LanguageAdapter[] };
-type IndexedPassage = { fact: Passage; terms: string[]; titleTerms: string[]; language: LanguageAdapter };
+type IndexedPassage = { fact: Passage; terms: string[]; titleTerms: string[]; documentTerms: string[]; rootTerms: string[]; language: LanguageAdapter };
 type Frame = { source: string; topics: string[]; focus: string[]; operation?:string };
 const topicTerms = (terms: string[]) => terms.filter(t=>!actions.has(t) && !questionConcepts.has(t));
 const supportsIntent = (passage: IndexedPassage, intent: Intent) => {
@@ -72,6 +72,18 @@ export class SemanticConversation {
       const resolved=article.url&&resolveSourceUrl(article.url);
       if(resolved){const url=new URL(resolved);url.hash='';this.documents.set(article.id,url.href);}
     }
+    // A guide can name its product in the source path and its requested facet
+    // in a sibling section. This context only admits procedure candidates whose
+    // root heading names the requested action; it never becomes answer evidence.
+    const documentTerms=new Map<string,Set<string>>();
+    for(const article of pack.articles.filter(a=>!isRelatedSummary(a))){
+      const key=this.documents.get(article.id)??article.id;
+      const terms=documentTerms.get(key)??new Set<string>();
+      const resolved=this.documents.get(article.id);
+      const path=resolved?new URL(resolved).pathname.replace(/[-_/]/g,' '):'';
+      for(const term of analyzeText(article.text+' '+path,this.adapters,this.adapters.find(a=>a.id===article.language)??this.adapters[0]).concepts)terms.add(term);
+      documentTerms.set(key,terms);
+    }
     this.passages = pack.articles.filter(a=>!isRelatedSummary(a)).flatMap(article => {
       const subject = article.text.match(/^# (.+)/m)?.[1] ?? article.id;
       return [...article.text.matchAll(/[^\n]+/g)].flatMap(match => {
@@ -82,13 +94,15 @@ export class SemanticConversation {
         return [{ fact:{ subject, relation:'documented_passage' as const, object:quote,
           evidence:{source:article.id,start,end:start+quote.length,quote},extractor:'verbatim-passage/1' as const },
           terms:analyzeText(quote,this.adapters,language).concepts,
-          titleTerms:analyzeText(subject,this.adapters,language).concepts, language }];
+          titleTerms:analyzeText(subject,this.adapters,language).concepts,
+          documentTerms:[...(documentTerms.get(this.documents.get(article.id)??article.id)??[])],
+          rootTerms:analyzeText(article.headingPath?.[0]??subject.split(' — ')[0],this.adapters,language).concepts, language }];
       });
     });
     this.supportReasoner=new SupportSituationReasoner(this.passages.map(p=>({title:p.fact.subject,evidence:p.fact.evidence,terms:[...p.terms,...p.titleTerms],titleTerms:analyzeText(p.fact.subject.split(' — ').at(-1)!,this.adapters,p.language).concepts})));
     // One local inverted index per session. Query intersections avoid rescanning
     // every document, while final intent and exact-evidence checks stay unchanged.
-    for(const passage of this.passages)for(const term of new Set([...passage.terms,...passage.titleTerms])){
+    for(const passage of this.passages)for(const term of new Set([...passage.terms,...passage.titleTerms,...passage.documentTerms])){
       if(!this.postings.has(term))this.postings.set(term,new Set());
       this.postings.get(term)!.add(passage);
     }
@@ -300,16 +314,17 @@ export class SemanticConversation {
       }
       if (!supportsIntent(passage,analysis.intent)) return [];
       if(exclusions.some(clause=>!words(passage.fact.evidence.quote).join(' ').includes(clause)))return [];
-      const available=new Set([...passage.terms,...passage.titleTerms]);
+      const rootAction=analysis.intent==='procedure'&&requestedActions.some(t=>passage.rootTerms.includes(t));
+      const available=new Set([...passage.terms,...passage.titleTerms,...(rootAction?passage.documentTerms:[])]);
       const matchedTerms=terms.filter(t=>available.has(t));
       // Preserve every unknown term, including Unicode words and technical names.
       if (matchedTerms.length!==terms.length) return [];
       const bodyMatches=terms.filter(t=>passage.terms.includes(t)).length;
-      return [{passage,fact:passage.fact,score:1+bodyMatches*.1+
+      return [{passage,fact:passage.fact,score:1+bodyMatches*.1+(rootAction?2:0)+
         (localFacet ? terms.filter(t=>analyzeText(passage.fact.subject.split(' — ').at(-1)!,this.adapters,passage.language).concepts.includes(t)).reduce((score,t)=>score+.3/Math.log(2+(this.postings.get(t)?.size??0)),0) : 0)+
         (analysis.intent==='procedure' ? terms.filter(t=>actions.has(t)&&analyzeText(passage.fact.subject.split(' — ').at(-1)!,this.adapters,passage.language).concepts.includes(t)).length*.3 : 0)+terms.filter(t=>passage.titleTerms.includes(t)).length*.05
         +(analysis.intent==='reason'&&/pourquoi|\bwhy\b|por que/.test(normalizeText(passage.fact.subject.split(' — ').at(-1)!))?.4:0)
-        +(analysis.intent==='procedure' && /(?:^|\s)1\.\s*\p{L}.*(?:\s)2\.\s*\p{L}/u.test(passage.fact.evidence.quote) ? .02 : 0),matchedTerms}];
+        +(analysis.intent==='procedure' && /(?:^|\s)1\.\s*\p{L}.*(?:\s)2\.\s*\p{L}/u.test(passage.fact.evidence.quote) ? .2 : 0),matchedTerms}];
     }).sort((a,b)=>b.score-a.score);
     if (!ranked.length) {
       // An unanswered new topic cannot leave the old article as its referent.

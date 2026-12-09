@@ -167,7 +167,13 @@ export async function mountSiteAssistant(options:SiteAssistantOptions={}) {
       post(context.pack.articles.length?(options.welcomeMessage??ui.welcome):ui.empty);
       searchStatus.textContent=context.pack.articles.length?ui.ready(loaded):ui.empty;
       send.disabled=!context.pack.articles.length;searchSend.disabled=send.disabled;launchButton.disabled=send.disabled;
-    }catch{if(current===revision&&!destroyed){bot?.destroy();bot=undefined;context=undefined as any;stats.textContent=ui.failed;searchStatus.textContent=stats.textContent;}}
+    }catch(error){if(current===revision&&!destroyed){bot?.destroy();bot=undefined;context=undefined as any;stats.textContent=ui.failed;searchStatus.textContent=stats.textContent;
+      const detail=error as {code?:string;status?:number;indexPath?:string};
+      if(detail.code==='index_unavailable'){
+        const label=host.lang==='en'?'Index unavailable':host.lang==='es'?'Índice no disponible':'Index indisponible';
+        searchStatus.textContent=`${label}${detail.status?` (HTTP ${detail.status})`:''} : ${detail.indexPath}`;post(searchStatus.textContent);
+      }
+    }}
     finally{if(current===revision&&!destroyed){refresh.disabled=false;reset.disabled=false;languageSelect.disabled=false;}}
   }
   async function submitQuestion(question:string){

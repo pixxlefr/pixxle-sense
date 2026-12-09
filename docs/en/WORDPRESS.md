@@ -1,6 +1,6 @@
 # WordPress and Elementor
 
-> Beta 2: [download the release](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.2). See [the beta 2 migration guide](BETA2.md).
+> Beta 3: [download the release](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.3). See [the beta 3 migration guide](BETA3.md).
 
 
 [Documentation](README.md) · [Français](../fr/WORDPRESS.md)
@@ -9,7 +9,7 @@ Pixxle Sense runs on the visitor’s CPU in a Web Worker. WordPress serves its f
 
 ## Install the plugin
 
-1. Use the **`sense-local-1.0.0-beta.2.zip`** under `wordpress/` in the complete beta 2 archive. It is also available under **Assets** on the [beta 2 release](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.2).
+1. Use the **`sense-local-1.0.0-beta.3.zip`** under `wordpress/` in the complete beta 2 archive. It is also available under **Assets** on the [beta 3 release](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.3).
 2. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**, choose that dedicated ZIP, install it and activate it. Do not upload the complete distribution ZIP as a plugin.
 3. Add a **Shortcode** block or Elementor **Shortcode** widget to a published page.
 

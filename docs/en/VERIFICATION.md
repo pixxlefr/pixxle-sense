@@ -1,8 +1,8 @@
-# Verification and known limits — 1.0.0-beta.2
+# Verification and known limits — 1.0.0-beta.3
 
 [Documentation](README.md) · [Français](../fr/VERIFICATION.md)
 
-Beta 2 prepared on 9 December 2026. Verification results and boundaries are described below.
+Beta 3 prepared on 9 December 2026. Verification results and boundaries are described below.
 
 ## Reproducible checks
 
@@ -20,12 +20,12 @@ One historical check requires the private experiment-1 archive; it is explicitly
 
 A real Pixxle Help capture is used locally for exploratory verification and is excluded from the community distribution. Development tests do not constitute independent human validation.
 
-The local chat was checked in the browser against the real corpus: account creation procedure, French YouTube player and follow-up with both store links. DOM and static HTML extraction parity was also checked. The player loaded; complete video playback was not tested. Of 55 automated checks, 54 pass and one historical check is skipped.
+The automated suite contains 62 checks: 61 pass and one historical check is skipped. The December 9 real capture contains 151 French and 104 English pages; the Places indexes contain 30 and 29 pages respectively. The crawl reports five unavailable pages (two HTTP 500, two HTTP 404 and one external redirect).
+
+Local beta 3 build checks cover FR/EN place searches in the chat, source links, language changes, validation choices and missing-index diagnostics. Synthetic tests also cover Spanish; no real Spanish corpus was validated. These are development checks, not an independent generalization measurement. Unsupported sentence constructions may still result in a refusal.
 
 ## Separate verification boundaries
 
 The build produces web modules, the WordPress plugin, Worker assets and Swift/Kotlin/Capacitor adapter sources. Native Worker tests are not native compilation or device tests. Swift, Android, complete video playback, CSP and caches require checks on their respective targets. This release does not include a newly validated precompiled AAR.
 
-Production Pixxle Help was retested on 9 December 2026 with the corrected modules (151 FR pages, 104 EN pages). Validation choices, contextual follow-ups, topic changes, account procedures, language-matched video players, store links and out-of-domain refusal passed the tested FR/EN paths. Spanish was not available in the production language selector. Some configured labels and the video caption remain French in English mode. Full playback and mobile rendering were not verified. See [the beta 2 guide](BETA2.md) for extraction scope and limitations.
-
-The fix was tested locally with the published FR index: validation prompt, radio selection and sourced reply. Seven additional checks cover related cards, all three choices in FR/EN/ES, genuine conflicting rules and topic changes. These corrected files were subsequently checked in production.
+Earlier production checks concerned beta 2. Beta 3 was tested locally with a fresh real capture; it has not yet been deployed to Pixxle Help. After upload, verify manifests, their targets, caches and the live chat. See [the beta 3 guide](BETA3.md).

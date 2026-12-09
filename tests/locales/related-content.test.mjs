@@ -54,3 +54,10 @@ test('validation choices for a numeric rule ask for the actual clock without loo
   assert.equal(next.diagnostics.reasoning.outcome,outcomes[i]);assert.equal(next.status,i===0?'ambiguous':'answered');assert.equal(next.clarification,undefined);
  }
 });
+
+ test('English essential validation prerequisite is recognized without inventing a deadline',()=>{
+ const articles=[source('guide','Add a business','For your business to appear on the map, it is essential to create and validate your profile.','en')];
+ const bot=createConversation(compileKnowledgePack(articles,'en'));
+ const result=bot.ask(cases[1][3]); assert.equal(result.status,'ambiguous');assert.equal(result.clarification.choices.length,3);
+ const next=bot.ask(result.clarification.choices[1].question);assert.equal(next.status,'answered');assert.doesNotMatch(next.answer,/24|48|72/);
+});

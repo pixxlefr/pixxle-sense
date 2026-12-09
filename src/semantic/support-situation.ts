@@ -114,7 +114,7 @@ function compileRule(passage:SupportPassage):Rule {
   });
   return {passage,operation,maximumHours,hasDuration:durations.length>0,
     calendarUncertain:businessCalendar.test(n),validationClock,
-    validationRequired:/\b(?:valid\w*|approv\w*)\b/.test(n)&&/\b(?:indispensable|necessaire|required|must|devez|doit|necesario|debe)\b/.test(n),
+    validationRequired:/\b(?:valid\w*|approv\w*)\b/.test(n)&&/\b(?:indispensable|necessaire|required|essential|must|devez|doit|necesario|debe)\b/.test(n),
     conditional:unknownClock||/\b(?:si|lorsque|quand|if|when|unless|sauf|cuando|excepto)\b/.test(n)};
 }
 

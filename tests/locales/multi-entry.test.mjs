@@ -12,7 +12,7 @@ import {join,resolve} from 'node:path';
 import {spawn} from 'node:child_process';
 import {indexSites} from '../../src/indexing/multi-crawl.ts';
 import {localizedIndexes} from '../../src/indexing/locales.ts';
-const cli=resolve('releases/sense-1.0.0-beta.2/indexer/sense-index.mjs');
+const cli=resolve('releases/sense-1.0.0-beta.3/indexer/sense-index.mjs');
 const execute=args=>new Promise(resolve=>{const child=spawn(process.execPath,[cli,...args]);let text='';child.stdout.on('data',b=>text+=b);child.stderr.on('data',b=>text+=b);child.on('close',code=>resolve({code,text}));});
 async function site(run){
  const hits=[];const server=createServer((req,res)=>{hits.push(req.url);if(req.url==='/robots.txt'){res.writeHead(200,{'content-type':'text/plain'});res.end('User-agent: *\nDisallow: /private\n');return;}

@@ -1,3 +1,9 @@
+# Pixxle Sense 1.0.0-beta.3
+
+- Sélection des procédures à partir de l’action du titre principal et du contexte du document.
+- Index de rubrique explicites avec `--scope`, rapport d’erreurs du crawl et diagnostic des index absents.
+- [Installation et migration bêta 3](BETA3.md).
+
 # Pixxle Sense 1.0.0-beta.2
 
 - Clarification de validation avec trois choix radio et filtrage des résumés d’articles associés pour éviter les faux conflits de règles.

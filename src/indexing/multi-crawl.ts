@@ -134,6 +134,8 @@ export async function indexSites(starts:string[],options:CrawlOptions={}):Promis
     }catch(error){page.error=error instanceof Error?error.message:'Page unavailable';}
     pages.push(page);options.onPage?.(page);
   }
+  const failures=pages.filter(p=>p.status==='error');
+  if(failures.length)warnings.push(`${failures.length} page(s) unavailable; inspect crawl-report.json or capture.json for URLs and errors`);
   if(queue.length>pages.length)warnings.push('Discovery/page/depth bounds may leave pages unindexed');
   if(pages.some(p=>p.truncated))warnings.push('Some pages exceeded the text limit; see page.truncated');
   const unique=[...new Map(articles.map(a=>[a.id,a])).values()];

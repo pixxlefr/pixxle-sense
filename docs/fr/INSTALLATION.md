@@ -1,6 +1,6 @@
-# Installation et démarrage — Pixxle Sense 1.0.0-beta.2
+# Installation et démarrage — Pixxle Sense 1.0.0-beta.3
 
-> Bêta 2 : [télécharger la distribution](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.2). Voir [la migration bêta 2](BETA2.md).
+> Bêta 3 : [télécharger la distribution](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.3). Voir [la migration bêta 3](BETA3.md).
 
 
 [Documentation](README.md) · [English](../en/INSTALLATION.md)
@@ -16,8 +16,8 @@ Il n’y a pas de compte Pixxle Sense, de clé API ou de serveur de réponses à
 
 ## 2. Télécharger la bonne archive
 
-1. Ouvrez la [release bêta 2](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.2) et téléchargez l’archive dans **Assets**, ou compilez les sources (dernière section de ce guide).
-2. Utilisez **`sense-1.0.0-beta.2.zip`**, la distribution complète. Les liens automatiques « Source code » correspondent au dépôt à compiler, pas à la distribution prête à intégrer.
+1. Ouvrez la [release bêta 3](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.3) et téléchargez l’archive dans **Assets**, ou compilez les sources (dernière section de ce guide).
+2. Utilisez **`sense-1.0.0-beta.3.zip`**, la distribution complète. Les liens automatiques « Source code » correspondent au dépôt à compiler, pas à la distribution prête à intégrer.
 3. Décompressez le ZIP et ouvrez le dossier qui contient directement `index.html`, `web/`, `indexer/` et `core/`.
 4. Ouvrez un terminal **dans ce dossier**. Toutes les commandes suivantes, sauf indication contraire, partent de là. Si nécessaire, tapez `cd `, puis faites glisser le dossier dans le terminal et validez.
 
@@ -212,7 +212,7 @@ npm run build
 npm test
 ```
 
-La distribution est produite dans `releases/sense-1.0.0-beta.2/`, avec son ZIP à côté. Reprenez l’étape 3 depuis ce dossier. Pour reconstruire depuis les sources incluses dans le ZIP complet, placez-vous dans son dossier `source/` et exécutez `npm ci`, puis `node release/build.mjs`.
+La distribution est produite dans `releases/sense-1.0.0-beta.3/`, avec son ZIP à côté. Reprenez l’étape 3 depuis ce dossier. Pour reconstruire depuis les sources incluses dans le ZIP complet, placez-vous dans son dossier `source/` et exécutez `npm ci`, puis `node release/build.mjs`.
 
 Le mode `node release/build.mjs --native` requiert aussi macOS, les outils Swift, JDK 17 et Android SDK 35 (`ANDROID_HOME` configuré). Sans ce mode, l’AAR Android n’est pas construit.
 
@@ -223,3 +223,7 @@ Voir [Vérifications et limites](VERIFICATION.md) avant une mise en production. 
 Nous vous conseillons de conserver la signature **Pixxle Sense [logo Pixxle] — © année en cours - Pixxle** visible dans votre intégration, avec le lien du logo vers [Pixxle](https://www.pixxle.io/). C’est une façon de remercier l’équipe Pixxle Developer et de faire découvrir le projet à d’autres développeurs.
 
 Il s’agit d’une recommandation, pas d’une condition supplémentaire à Apache 2.0. Le masquage du pied de page reste possible ; les obligations de conservation des mentions légales prévues par la licence restent applicables.
+
+## Index par rubrique et erreurs de crawl
+
+La bêta 3 peut générer plusieurs index avec `--scope nom=/chemin`. Le fichier `crawl-report.json` liste les erreurs et les index générés. Voir [les commandes complètes](BETA3.md), notamment le cas Pixxle Help / Places. Téléversez aussi le dossier `apps/` ; il ne sera pas créé sur le serveur par le widget.

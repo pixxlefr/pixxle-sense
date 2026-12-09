@@ -12,7 +12,7 @@ import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-const root=resolve('releases/sense-1.0.0-beta.2');
+const root=resolve('releases/sense-1.0.0-beta.3');
 const articles=[{id:'new',language:'fr',url:'https://help.example/dossier',text:'# Créer ou revendiquer un dossier\nPour que votre dossier apparaisse sur la carte, il est indispensable de créer et valider votre dossier.'}];
 const question='J’ai créé mon dossier lundi, mais il n’apparaît toujours pas sur la carte.';
 function check(result){
@@ -72,12 +72,12 @@ test('indexer is standalone and can enrich a saved capture offline',async()=>{
 test('release manifest matches all listed files, native assets and WordPress zip',async()=>{
   const manifest=JSON.parse(await readFile(`${root}/MANIFEST.json`,'utf8'));
   for(const f of manifest.files){const bytes=await readFile(`${root}/${f.path}`);assert.equal(bytes.length,f.bytes,f.path);assert.equal(createHash('sha256').update(bytes).digest('hex'),f.sha256,f.path);}
-  assert.ok(manifest.files.some(f=>f.path==='wordpress/sense-local-1.0.0-beta.2.zip'));
+  assert.ok(manifest.files.some(f=>f.path==='wordpress/sense-local-1.0.0-beta.3.zip'));
   assert.ok(!manifest.files.some(f=>/\.build|local\.properties|data\/sealed|public\/site-index|collection\.json/.test(f.path)));
   const native=await readFile(`${root}/native/sense-worker.js`);
   for(const file of ['swift/Sources/SenseKit/Resources/sense-worker.js','kotlin/src/main/assets/sense/sense-worker.js'])assert.deepEqual(await readFile(`${root}/${file}`),native);
   if(manifest.files.some(f=>f.path==='kotlin/sense-android-release.aar'))assert.deepEqual(execFileSync('unzip',['-p',`${root}/kotlin/sense-android-release.aar`,'assets/sense/sense-worker.js']),native);
-  execFileSync('unzip',['-tq',`${root}/wordpress/sense-local-1.0.0-beta.2.zip`]);
+  execFileSync('unzip',['-tq',`${root}/wordpress/sense-local-1.0.0-beta.3.zip`]);
   execFileSync('unzip',['-tq',`${root}.zip`]);
 });
 test('experience 1 frozen files remain byte-identical',{skip:existsSync('experiments/comprehension-lab/results/freeze.json')?false:'Private historical archive is not included in the public repository'},async()=>{

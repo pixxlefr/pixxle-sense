@@ -1,13 +1,13 @@
 # Pixxle Sense documentation
 
-> Beta 2: [download the release](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.2). See [the beta 2 migration guide](BETA2.md).
+> Beta 3: [download the release](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.3). See [the beta 3 migration guide](BETA3.md).
 
 
 **English** · [Français](../fr/README.md)
 
 Pixxle introduces SENSE, a project built by the Pixxle Developer team for developers who want to bring local conversational assistance to their websites and applications, grounded in their own content, without an LLM or an external answer API.
 
-These guides cover **1.0.0-beta.2**:
+These guides cover **1.0.0-beta.3**:
 
 - [Installation and quick start](INSTALLATION.md): standalone demo, website integration, indexing and headless API.
 - [Customization](CUSTOMIZATION.md): search/button launchers, modal, word-by-word display, themes, colors and branding.
@@ -31,4 +31,4 @@ Please consider keeping **Pixxle Sense [Pixxle logo] — © current year - Pixxl
 
 This is a recommendation, not an additional Apache 2.0 licence condition. Hiding the footer remains supported; the licence’s legal-notice preservation requirements still apply.
 
-[Beta 2: improvements and migration](BETA2.md)
+[Beta 3: improvements and migration](BETA3.md)

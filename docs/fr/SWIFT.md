@@ -40,7 +40,7 @@ Les appels sont isolés au `MainActor`, le calcul se fait dans un Worker. Le pon
 
 ## Depuis les sources et vérification
 
-Depuis le dépôt : `npm ci`, puis `node release/build.mjs`. Utilisez ensuite `releases/sense-1.0.0-beta.2/swift/` comme package local.
+Depuis le dépôt : `npm ci`, puis `node release/build.mjs`. Utilisez ensuite `releases/sense-1.0.0-beta.3/swift/` comme package local.
 
 Depuis la distribution, sur un Mac équipé des outils Swift :
 
