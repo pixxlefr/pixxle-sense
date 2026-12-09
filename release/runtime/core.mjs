@@ -18,6 +18,6 @@ export function createConversation(pack,options={}) {
     if(!response.ok)throw new Error(response.error);
     return response.value;
   };
-  send({type:'init',articles:validated.articles,subject:options.subject,contentCorpus:options.contentCorpus});
+  send({type:'init',articles:validated.articles,subject:options.subject,contentCorpus:options.contentCorpus,pageUrl:options.pageUrl});
   return {ask:question=>send({type:'ask',question}),reset:()=>send({type:'reset'})};
 }

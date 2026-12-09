@@ -12,7 +12,7 @@ import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-const root=resolve('releases/sense-1.0.0-beta.3');
+const root=resolve('releases/sense-1.0.0-beta.4');
 const articles=[{id:'new',language:'fr',url:'https://help.example/dossier',text:'# Créer ou revendiquer un dossier\nPour que votre dossier apparaisse sur la carte, il est indispensable de créer et valider votre dossier.'}];
 const question='J’ai créé mon dossier lundi, mais il n’apparaît toujours pas sur la carte.';
 function check(result){
@@ -56,6 +56,27 @@ test('native Worker has no network or DOM dependency and accepts an enriched ind
   assert.equal(call(4,'init',{corpus:{index:{...index,contentCorpus:{...index.contentCorpus,statements:[]}}}}).ok,false);
   assert.equal(call(5,'ask',{question}).error.code,'NOT_INITIALIZED');
 });
+test('shipped core, web and native Workers preserve optional page preference and cross-section access',async()=>{
+  const rows=[
+    {id:'apps',url:'https://help.example/apps/account',language:'fr',text:'# Créer un compte\n1. Ouvrez Réglages. 2. Créez votre compte.'},
+    {id:'software',url:'https://help.example/software/account',language:'fr',text:'# Créer un compte\n1. Ouvrez Profil. 2. Créez votre compte.'},
+    {id:'shared',url:'https://help.example/shared/delete',language:'fr',text:'# Supprimer un compte\n1. Ouvrez Sécurité. 2. Supprimez votre compte.'},
+  ];
+  const pageUrl='https://help.example/apps/new',q='Comment créer un compte ?';
+  const core=await import(`${root}/core/sense-core.js`),chat=core.createConversation(core.compileKnowledgePack(rows),{pageUrl});
+  assert.equal(chat.ask(q).evidence[0].fact.evidence.source,'apps');
+  assert.equal(chat.ask('Comment supprimer un compte ?').evidence[0].fact.evidence.source,'shared');
+  const assets=await readdir(`${root}/web/assets`),web=await worker(`${root}/web/assets/${assets.find(n=>n.startsWith('engine.worker-'))}`);
+  assert.equal(web({id:1,type:'init',articles:rows,pageUrl}).ok,true);
+  assert.equal(web({id:2,type:'ask',question:q}).value.evidence[0].fact.evidence.source,'apps');
+  web({id:3,type:'reset'});
+  assert.equal(web({id:4,type:'ask',question:q,pageUrl:'https://help.example/software/new'}).value.evidence[0].fact.evidence.source,'software');
+  const native=await worker(`${root}/native/sense-worker.js`);
+  const call=(id,type,rest={})=>native(JSON.stringify({protocol:'sense-bridge/1',id,type,...rest}));
+  assert.equal(call(1,'init',{corpus:{articles:rows},pageUrl}).ok,true);
+  assert.equal(call(2,'ask',{question:q}).value.evidence[0].fact.evidence.source,'apps');
+  assert.equal(call(3,'ask',{question:'Comment supprimer un compte ?'}).value.evidence[0].fact.evidence.source,'shared');
+});
 test('indexer is standalone and can enrich a saved capture offline',async()=>{
   const directory=await mkdtemp(`${tmpdir()}/sense-release-`);
   try{
@@ -72,12 +93,12 @@ test('indexer is standalone and can enrich a saved capture offline',async()=>{
 test('release manifest matches all listed files, native assets and WordPress zip',async()=>{
   const manifest=JSON.parse(await readFile(`${root}/MANIFEST.json`,'utf8'));
   for(const f of manifest.files){const bytes=await readFile(`${root}/${f.path}`);assert.equal(bytes.length,f.bytes,f.path);assert.equal(createHash('sha256').update(bytes).digest('hex'),f.sha256,f.path);}
-  assert.ok(manifest.files.some(f=>f.path==='wordpress/sense-local-1.0.0-beta.3.zip'));
+  assert.ok(manifest.files.some(f=>f.path==='wordpress/sense-local-1.0.0-beta.4.zip'));
   assert.ok(!manifest.files.some(f=>/\.build|local\.properties|data\/sealed|public\/site-index|collection\.json/.test(f.path)));
   const native=await readFile(`${root}/native/sense-worker.js`);
   for(const file of ['swift/Sources/SenseKit/Resources/sense-worker.js','kotlin/src/main/assets/sense/sense-worker.js'])assert.deepEqual(await readFile(`${root}/${file}`),native);
   if(manifest.files.some(f=>f.path==='kotlin/sense-android-release.aar'))assert.deepEqual(execFileSync('unzip',['-p',`${root}/kotlin/sense-android-release.aar`,'assets/sense/sense-worker.js']),native);
-  execFileSync('unzip',['-tq',`${root}/wordpress/sense-local-1.0.0-beta.3.zip`]);
+  execFileSync('unzip',['-tq',`${root}/wordpress/sense-local-1.0.0-beta.4.zip`]);
   execFileSync('unzip',['-tq',`${root}.zip`]);
 });
 test('experience 1 frozen files remain byte-identical',{skip:existsSync('experiments/comprehension-lab/results/freeze.json')?false:'Private historical archive is not included in the public repository'},async()=>{

@@ -3,6 +3,8 @@
  * Pixxle SAS - France
  * SPDX-License-Identifier: Apache-2.0
  */
+import type {SiteStructure} from '../indexing/site-structure';
+import {compileSiteStructure,contextualSources} from '../indexing/site-structure';
 import {isRelatedSummary} from './related-content';
 import { resolveSourceUrl } from './media';
 import {conversationalQuery, correctQueryTypos, exclusionClauses} from './query-understanding';
@@ -26,6 +28,7 @@ export type ConversationResult = {
     language: string; supportedLanguages: string[]; contextSource?: string;
     inheritedTerms: string[]; resolution: 'explicit' | 'follow_up' | 'conditional' | 'confirmation' | 'clarification' | 'unsupported_language';
     sectionExpansion?: 'source-heading/1';
+    pageContext?:{pageUrl:string;preferredSources:number;mode:'preference-only'};
     dialogue?: { anchor: string[]; focus: string[] };
     corrections?: Array<{from:string;to:string}>;
     normalizedQuestion?:string;
@@ -34,7 +37,7 @@ export type ConversationResult = {
     rejection?:'question_too_long'|'multiple_actions';
   };
 };
-export type ConversationOptions = { subject?: string; languageAdapters?: readonly LanguageAdapter[] };
+export type ConversationOptions = { subject?: string; pageUrl?:string; languageAdapters?: readonly LanguageAdapter[] };
 type IndexedPassage = { fact: Passage; terms: string[]; titleTerms: string[]; documentTerms: string[]; rootTerms: string[]; language: LanguageAdapter };
 type Frame = { source: string; topics: string[]; focus: string[]; operation?:string };
 const topicTerms = (terms: string[]) => terms.filter(t=>!actions.has(t) && !questionConcepts.has(t));
@@ -52,6 +55,9 @@ const supportsIntent = (passage: IndexedPassage, intent: Intent) => {
  * source spans. Language adapters are finite vocabularies, not universal NLP. */
 export class SemanticConversation {
   private active?: Frame;
+  private preferredSources=new Set<string>();
+  private structure?:SiteStructure;
+  private pageUrl?:string;
   private definitionTopic?: string;
   private pending?: { passage: IndexedPassage; evidence: ConversationEvidence; topics: string[]; focus: string[] };
   private choices?: { terms: string[]; intent: Intent; passages: IndexedPassage[] };
@@ -99,6 +105,7 @@ export class SemanticConversation {
           rootTerms:analyzeText(article.headingPath?.[0]??subject.split(' — ')[0],this.adapters,language).concepts, language }];
       });
     });
+    this.setPageContext(options.pageUrl);
     this.supportReasoner=new SupportSituationReasoner(this.passages.map(p=>({title:p.fact.subject,evidence:p.fact.evidence,terms:[...p.terms,...p.titleTerms],titleTerms:analyzeText(p.fact.subject.split(' — ').at(-1)!,this.adapters,p.language).concepts})));
     // One local inverted index per session. Query intersections avoid rescanning
     // every document, while final intent and exact-evidence checks stay unchanged.
@@ -114,6 +121,12 @@ export class SemanticConversation {
     this.lastLanguage = this.adapters.find(a=>a.id===this.pack.language)?.id ?? this.adapters[0].id;
   }
 
+  /** Update a local preference without removing any source from the corpus. */
+  setPageContext(pageUrl?:string){
+    this.pageUrl=pageUrl;
+    if(pageUrl)this.structure??=compileSiteStructure(this.pack.articles);
+    this.preferredSources=pageUrl?contextualSources(this.structure!,pageUrl):new Set();
+  }
   /** Optional per-turn language is for SDK hosts; the UI uses automatic detection. */
   ask(question: string, options: {language?: string} = {}): ConversationResult {
     const requested = options.language?.toLowerCase().split('-')[0];
@@ -332,6 +345,13 @@ export class SemanticConversation {
       return result('not_found',analysis.intent==='reason'?language.messages.reasonMissing:language.messages.missing);
     }
     let best=ranked.filter(e=>Math.abs(e.score-ranked[0].score)<.01);
+    // Context breaks an otherwise equal document match; stronger textual evidence
+    // and all source/intent/condition checks above remain decisive.
+    if(this.pageUrl){
+      diagnostics.pageContext={pageUrl:this.pageUrl,preferredSources:this.preferredSources.size,mode:'preference-only'};
+      const preferred=best.filter(e=>this.preferredSources.has(e.fact.evidence.source));
+      if(preferred.length)best=preferred;
+    }
     const sourceArticle=this.pack.articles.find(a=>a.id===best[0].fact.evidence.source);
     const localHeading=sourceArticle?.headingPath?.at(-1);
     const proceduralSection=analysis.intent==='procedure'&&localHeading&&sourceArticle!.text.length<=12000

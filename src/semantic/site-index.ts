@@ -3,12 +3,14 @@
  * Pixxle SAS - France
  * SPDX-License-Identifier: Apache-2.0
  */
+import {compileSiteStructure} from '../indexing/site-structure';
+import type {SiteStructure} from '../indexing/site-structure';
 import {loadKnowledgePack} from './knowledge-pack';
 import type {KnowledgePack} from './types';
 import {resolveSourceUrl} from './media';
 export type IndexedPage={url:string;status:'indexed'|'empty'|'noindex'|'blocked'|'error'|'duplicate';title?:string;sha256?:string;etag?:string;lastModified?:string;links:string[];articleIds:string[];reused?:boolean;truncated?:boolean;error?:string};
 export type SiteIndex={
-  format:'sense-site-index/1';createdAt:string;startUrl:string;configuration:string;
+  structure?:SiteStructure;format:'sense-site-index/1';createdAt:string;startUrl:string;configuration:string;
   pack:KnowledgePack;pages:IndexedPage[];
   stats:{pages:number;sections:number;characters:number;media:number;reused:number};
   limits:{maxPages:number;maxDepth:number;maxBytesPerPage:number;maxTotalBytes:number;maxCharacters:number};
@@ -31,5 +33,6 @@ export function loadSiteIndex(value:unknown):SiteIndex{
       ||!Array.isArray(page.links)||!page.links.every(l=>typeof l==='string')
       ||!Array.isArray(page.articleIds)||!page.articleIds.every(id=>ids.has(id)))throw new Error('Invalid indexed page');
   }
-  return {...index,pack};
+  // Rebuild optional structure from validated source articles, including legacy indexes.
+  return {...index,pack,structure:compileSiteStructure(pack.articles)};
 }

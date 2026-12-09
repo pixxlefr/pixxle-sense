@@ -1,6 +1,6 @@
 # Pixxle Sense
 
-> Public beta 3. [Migration and validation](docs/en/BETA3.md) · [Migration et vérification](docs/fr/BETA3.md). [Download the release](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.3).
+> Public beta 4. [Migration and validation](docs/en/BETA4.md) · [Migration et vérification](docs/fr/BETA4.md). [Download the release](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.4).
 
 
 <img src="release/sense-logo.png" width="96" height="96" alt="Pixxle Sense">
@@ -17,7 +17,7 @@ Pixxle Sense indexes public documentation and provides source-backed answers, pr
 
 ## Try the beta
 
-Download **sense-1.0.0-beta.3.zip** from the [beta 3 release](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.3), or run `npm ci` and `npm run build` from source to create it. Extract the archive, then serve its folder:
+Download **sense-1.0.0-beta.4.zip** from the [beta 4 release](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.4), or run `npm ci` and `npm run build` from source to create it. Extract the archive, then serve its folder:
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1
@@ -82,7 +82,7 @@ npm run build
 npm test
 ```
 
-The release is generated in `releases/sense-1.0.0-beta.3/`, with a complete ZIP beside it. Build tools are development dependencies; they are not required by the visitor’s browser. For native compilation, see [the installation guide](docs/en/INSTALLATION.md).
+The release is generated in `releases/sense-1.0.0-beta.4/`, with a complete ZIP beside it. Build tools are development dependencies; they are not required by the visitor’s browser. For native compilation, see [the installation guide](docs/en/INSTALLATION.md).
 
 CI builds the web, portable core, standalone indexer and Worker bundles, then runs synthetic control cases for multilingual indexing, conversation, imports and widget configuration. These tests are not independent human validation. Historical research captures, reserved test annotations and private development archives are not included.
 

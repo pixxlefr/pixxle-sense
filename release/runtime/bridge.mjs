@@ -24,8 +24,9 @@ export function createBridgeSession(){
         if(r.subject!==undefined&&typeof r.subject!=='string')throw fail('INVALID_REQUEST','Subject must be a string.');
         const index=Object.hasOwn(c,'index')?loadSiteIndex(c.index):undefined;
         const pack=index?.pack??(Object.hasOwn(c,'pack')?loadKnowledgePack(c.pack):loadKnowledgePack(compileKnowledgePack(c.articles)));
+        if(r.pageUrl!==undefined&&typeof r.pageUrl!=='string')throw fail('INVALID_REQUEST','Page URL must be a string.');
         const next=createRelationalChatSession();
-        result=next({id,type:'init',articles:pack.articles,subject:r.subject,contentCorpus:index?.contentCorpus});
+        result=next({id,type:'init',articles:pack.articles,subject:r.subject,contentCorpus:index?.contentCorpus,pageUrl:r.pageUrl});
         if(result.ok)session=next;
       }else if(r.type==='ask'||r.type==='reset'){
         if(!session)throw fail('NOT_INITIALIZED','Initialize the local corpus first.');

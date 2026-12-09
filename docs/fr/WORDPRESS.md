@@ -1,6 +1,6 @@
 # WordPress et Elementor — installation pas à pas
 
-> Bêta 3 : [télécharger la distribution](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.3). Voir [la migration bêta 3](BETA3.md).
+> Bêta 4 : [télécharger la distribution](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.4). Voir [la migration bêta 4](BETA4.md).
 
 
 [Documentation](README.md) · [English](../en/WORDPRESS.md)
@@ -9,7 +9,7 @@ WordPress sert les fichiers du chat ; les réponses sont calculées dans le navi
 
 ## 1. Installer l’extension
 
-1. Utilisez le ZIP **`sense-local-1.0.0-beta.3.zip`** fourni dans `wordpress/` de l’archive complète bêta 2. Il est aussi disponible dans les **Assets** de la [release bêta 3](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.3).
+1. Utilisez le ZIP **`sense-local-1.0.0-beta.4.zip`** fourni dans `wordpress/` de l’archive complète bêta 4. Il est aussi disponible dans les **Assets** de la [release bêta 4](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.4).
 2. Dans WordPress, ouvrez **Extensions → Ajouter une extension → Téléverser une extension**.
 3. Choisissez ce ZIP, cliquez sur **Installer**, puis **Activer**. N’installez pas le ZIP général comme extension.
 4. Créez ou modifiez une page. Ajoutez un bloc **Code court** dans Gutenberg ou un widget **Code court / Shortcode** dans Elementor.

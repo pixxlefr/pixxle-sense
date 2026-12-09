@@ -157,7 +157,7 @@ export async function mountSiteAssistant(options:SiteAssistantOptions={}) {
     send.disabled=true;searchSend.disabled=true;launchButton.disabled=true;refresh.disabled=true;reset.disabled=true;stats.textContent=ui.reading;searchStatus.textContent=ui.loading;
     try{
       const next=options.indexUrl ? await fetchLocalizedIndex(options.indexUrl,doc.URL,selectedLanguage,automaticLanguage) : await collectSiteContext({...options,document:doc});if(destroyed||current!==revision)return;
-      const workerBot=createWorkerConversation(new Worker(new URL('../../src/web/engine.worker.ts',import.meta.url),{type:'module'}),next.pack.articles,options.subject??doc.title,next.contentCorpus);
+      const workerBot=createWorkerConversation(new Worker(new URL('../../src/web/engine.worker.ts',import.meta.url),{type:'module'}),next.pack.articles,options.subject??doc.title,next.contentCorpus,()=>doc.URL);
       bot=workerBot;await workerBot.ready;if(destroyed||current!==revision)return;context=next;
       const selection=(next as any).languageSelection;applyLanguage(selection?.language??normalizeLocale(next.pack.language)??'fr',selection?.languages);
       thread.replaceChildren();

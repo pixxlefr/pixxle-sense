@@ -23,10 +23,12 @@ export function createRelationalChatSession(){
     contentCorpus=request.contentCorpus?loadContentCorpus(request.contentCorpus,request.articles):compileContentCorpus(request.articles);
     corpusOrigin=request.contentCorpus?'published-index':'local-compatibility-build';
     recovery=createPrerequisiteRecovery(pack,contentCorpus);
-    bot=createConversation(pack,{subject:request.subject,languageAdapters:chatLanguageAdapters});value={coverage:pack.coverage,facts:pack.facts,contentCoverage:contentCorpus.stats,corpusOrigin};
+    bot=createConversation(pack,{subject:request.subject,pageUrl:request.pageUrl,languageAdapters:chatLanguageAdapters});value={coverage:pack.coverage,facts:pack.facts,contentCoverage:contentCorpus.stats,corpusOrigin};
    }else{
     if(!bot)throw Error('Local engine is not initialized.');
     if(request.type==='ask'){
+     if(request.pageUrl!==undefined&&typeof request.pageUrl!=='string')throw Error('Page URL must be text.');
+     if(typeof request.pageUrl==='string')bot.setPageContext(request.pageUrl);
      if(typeof request.question!=='string')throw Error('Question must be text.');
      // Preserve the core's length/reset contract and language handling. The
      // experimental French analyzer never reads or modifies test annotations.

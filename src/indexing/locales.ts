@@ -6,6 +6,7 @@
 import {createHash} from 'node:crypto';
 import {compileKnowledgePack} from '../semantic/knowledge-pack';
 import {compileContentCorpus} from './content-corpus';
+import {compileSiteStructure} from './site-structure';
 import {loadSiteIndex} from '../semantic/site-index';
 import type {SiteIndex} from '../semantic/site-index';
 import type {SourceArticle} from '../semantic/types';
@@ -56,7 +57,7 @@ export function localizedIndexes(source:SiteIndex,articles:SourceArticle[],reque
    if(page)page.articleIds.push(row.id);
    else pages.push({url:row.url!,title:row.text.match(/^# (.+)/m)?.[1],status:'indexed',links:[],articleIds:[row.id]});
   }
-  const index={...source,pack:compileKnowledgePack(rows,language),pages,contentCorpus:compileContentCorpus(rows),stats:{pages:new Set(pages.map(p=>p.url)).size,sections:rows.length,characters:rows.reduce((n,a)=>n+a.text.length,0),media:rows.reduce((n,a)=>n+(a.media?.length||0),0),reused:pages.filter(p=>p.reused).length}};
+  const index={...source,pack:compileKnowledgePack(rows,language),pages,structure:compileSiteStructure(rows),contentCorpus:compileContentCorpus(rows),stats:{pages:new Set(pages.map(p=>p.url)).size,sections:rows.length,characters:rows.reduce((n,a)=>n+a.text.length,0),media:rows.reduce((n,a)=>n+(a.media?.length||0),0),reused:pages.filter(p=>p.reused).length}};
   loadSiteIndex(index);indexes.set(language,index);
  }
  return {defaultLanguage:fallback,indexes};

@@ -1,3 +1,10 @@
+# Pixxle Sense 1.0.0-beta.4
+
+- General multilingual index with URL branches and content-link relationships.
+- Automatic current-page preference for equally relevant answers; cross-section sources remain searchable.
+- Compatible legacy indexes, explicit scopes, media, links, clarification choices and existing adapters.
+- [Beta 4 installation and migration](BETA4.md).
+
 # Pixxle Sense 1.0.0-beta.3
 
 - Procedure selection using the main heading’s action and document context.
