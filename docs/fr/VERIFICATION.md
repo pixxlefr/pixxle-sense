@@ -20,10 +20,12 @@ Un contrôle historique nécessite l’archive privée de l’expérience 1 ; il
 
 Une capture réelle de Pixxle Help est utilisée localement pour les vérifications exploratoires. Elle n’est pas incluse dans la distribution communautaire. Ces tests de développement ne constituent pas une validation humaine indépendante.
 
-Le chat local a été vérifié dans le navigateur sur le corpus réel : procédure de création de compte, lecteur YouTube français et relance vers les deux boutiques. La parité entre extraction DOM et HTML a également été vérifiée. Le lecteur a chargé ; la lecture complète de la vidéo n’a pas été testée. Les 48 contrôles automatisés donnent 47 réussites et un contrôle historique ignoré.
+Le chat local a été vérifié dans le navigateur sur le corpus réel : procédure de création de compte, lecteur YouTube français et relance vers les deux boutiques. La parité entre extraction DOM et HTML a également été vérifiée. Le lecteur a chargé ; la lecture complète de la vidéo n’a pas été testée. Les 55 contrôles automatisés donnent 54 réussites et un contrôle historique ignoré.
 
 ## Vérifications distinctes
 
 Le build produit les modules web, le plugin WordPress, les ressources Worker et les sources des adaptateurs Swift/Kotlin/Capacitor. Les tests de Worker natif ne constituent pas une compilation native ni un essai sur appareil. Swift, Android, lecture complète des vidéos, CSP et caches doivent être vérifiés sur leurs cibles respectives. Cette candidate ne contient pas d’AAR précompilé nouvellement validé.
 
 Les tests sur Pixxle Help en production commenceront après mise à jour confirmée des modules et régénération de l’index. Les détails et limites d’extraction figurent dans [le guide bêta 2](BETA2.md).
+
+Le correctif a été testé localement avec l’index FR effectivement publié : demande de validation, sélection radio et réponse sourcée. Sept contrôles supplémentaires couvrent les cartes associées, les trois choix FR/EN/ES, la conservation des vraies contradictions et le changement de sujet. Le site en production doit encore recevoir ces fichiers corrigés.

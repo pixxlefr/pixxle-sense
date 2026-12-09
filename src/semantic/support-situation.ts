@@ -15,7 +15,7 @@ export type Elapsed = {precision:'exact'|'relative'|'approximate'; hours?:number
 export type SupportSituation = {
   origin:'user_report'; operation:Operation; targets:string[]; symptom:Symptom;
   location?:'map'; elapsed?:Elapsed; clock:'operation'|'validation';
-  awaiting?:'elapsed'|'validation'; validation?:'unconfirmed';
+  awaiting?:'elapsed'|'validation'; validation?:'unconfirmed'|'unknown';
 };
 export type SupportReasoning = {
   outcome:'within_bound'|'beyond_bound'|'uncertain_time'|'missing_elapsed'|'missing_condition'|'missing_rule'|'conflicting_rules'|'unsupported_rule';
@@ -23,7 +23,7 @@ export type SupportReasoning = {
 };
 export type SupportPassage = {title:string; evidence:EvidenceSpan; terms:string[]; titleTerms:string[]};
 type Rule = {passage:SupportPassage; operation?:Operation; maximumHours?:number; hasDuration:boolean; calendarUncertain:boolean; conditional:boolean; validationClock:boolean; validationRequired:boolean};
-export type SupportDecision = {status:'answered'|'ambiguous'|'not_found'; answer:string; passages:SupportPassage[]; reasoning:SupportReasoning};
+export type SupportDecision = {clarification?:{choices:Array<{label:string;question:string}>};status:'answered'|'ambiguous'|'not_found'; answer:string; passages:SupportPassage[]; reasoning:SupportReasoning};
 
 const numbers:Record<string,number>={un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,one:1,two:2,three:3,four:4,five:5,seven:7,eight:8,nine:9,ten:10,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10};
 const amount='(?:\\d+(?:[.,]\\d+)?|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|one|two|three|four|five|six|seven|eight|nine|ten|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)';
@@ -70,10 +70,11 @@ export function understandSupportSituation(text:string, previous:SupportSituatio
   }
   if(!previous)return;
   if(previous.awaiting==='validation'&&/^(?:non[, ]*)?(?:je n ai (?:recu aucune|pas recu de) confirmation|pas encore|no confirmation|i have not received (?:any )?confirmation|no he recibido confirmacion)[.!? ]*$/.test(n))return {...previous,validation:'unconfirmed'};
+  if(previous.awaiting==='validation'&&/^(?:je ne sais pas si la validation a ete confirmee|i do not know whether validation was confirmed|no se si la validacion fue confirmada)[.!? ]*$/.test(n))return {...previous,validation:'unknown'};
   // Only an explicit, bounded follow-up can borrow the previous situation.
   const validation=/^(?:oui[, ]+)?(?:(?:la validation|la confirmation) (?:a eu lieu|a ete effectuee|date de)|elle a ete validee|il a ete valide|it was approved|it has been approved|the approval (?:took place|was completed)|la validacion (?:tuvo lugar|se completo)|fue aprobado|fue aprobada)\b/.test(n);
   const temporal=/^(?:et |donc |and |so |y |entonces )?(?:depuis|apres|au bout de|cela fait|ca fait|il y a|after|it has been|it s been|since|hace|despues de|llevo)\b/.test(n);
-  if(validation){return {...previous,clock:'validation',elapsed:elapsedFrom(n),awaiting:undefined};}
+  if(validation){return {...previous,clock:'validation',elapsed:elapsedFrom(n),awaiting:undefined,validation:undefined};}
   if(temporal){
     // Don't inherit a topic into "after 2 days, how do I delete my account?".
     const residue=n.replace(new RegExp(`\\b${amount}\\s*${unit}`,'gu'),'').replace(/\b(?:et|donc|and|so|y|entonces|depuis|apres|au bout de|cela fait|ca fait|il y a|after|it has been|it s been|since|hace|despues de|llevo|hier|yesterday|ayer|toujours|encore|still|todavia|aun|c est normal|est ce normal|is that normal|is it normal|es normal|maintenant|now|ahora)\b/g,'').replace(/[\s?!.,:;]+/g,'');
@@ -136,12 +137,26 @@ export class SupportSituationReasoner {
       return situation.symptom==='not_visible'?/\b(?:carte|map|mapa|visib\w*|apparai\w*|affich\w*|aparec\w*|mostrar\w*)\b/.test(n):/\b(?:reception|recev\w*|recu|receive\w*|delivery|delivered|recibir\w*|recib\w*)\b/.test(n);
     });
     const unique=[...new Map(selected.map(r=>[r.passage.evidence.quote,r])).values()];
+    const validationChoices=()=>({choices:language==='en'?[
+      {label:'Yes, validation was confirmed',question:'It was approved.'},
+      {label:'No confirmation received',question:'I have not received any confirmation.'},
+      {label:'I do not know',question:'I do not know whether validation was confirmed.'},
+    ]:language==='es'?[
+      {label:'Sí, la validación fue confirmada',question:'La validación se completó.'},
+      {label:'No he recibido confirmación',question:'No he recibido confirmación.'},
+      {label:'No lo sé',question:'No sé si la validación fue confirmada.'},
+    ]:[
+      {label:'Oui, la validation a été confirmée',question:'La validation a été effectuée.'},
+      {label:'Je n’ai reçu aucune confirmation',question:'Je n’ai reçu aucune confirmation.'},
+      {label:'Je ne sais pas',question:'Je ne sais pas si la validation a été confirmée.'},
+    ]});
     const decision=(outcome:SupportReasoning['outcome'],status:SupportDecision['status'],message:string,rules:Rule[]=unique):SupportDecision=>({status,answer:message+(rules.length?`\n\n${m.source}\n${rules.map(r=>r.passage.evidence.quote).join('\n\n')}`:''),passages:rules.map(r=>r.passage),reasoning:{outcome}});
     if(!unique.length)return decision('missing_rule','not_found',m.missing);
     if(unique.length>1)return decision('conflicting_rules','ambiguous',m.conflict);
     const rule=unique[0];
     // A prerequisite with no numeric SLA can still explain why an action alone
     // doesn't prove publication, without inventing a time limit.
+    if(situation.validation==='unknown')return decision('missing_condition','answered',language==='en'?'Check whether you received validation confirmation. Without that information, this rule cannot establish whether the wait is normal.':language==='es'?'Compruebe si recibió confirmación de la validación. Sin esa información, esta regla no permite determinar si la espera es normal.':'Vérifiez si vous avez reçu une confirmation de validation. Sans cette information, cette règle ne permet pas de déterminer si cette attente est normale.');
     if(rule.validationRequired&&rule.maximumHours===undefined){
       if(situation.clock==='validation')return decision('unsupported_rule','answered',m.unsupported);
       situation.awaiting='validation';
@@ -150,11 +165,12 @@ export class SupportSituationReasoner {
         return decision('missing_condition','answered',message);
       }
       const message=language==='en'?'This passage requires validation before visibility. It gives no numeric delay here, so I cannot conclude whether the wait is normal. Have you received confirmation of validation?':language==='es'?'Este pasaje exige validación antes de la aparición. No indica aquí un plazo numérico, por lo que no puedo concluir si la espera es normal. ¿Ha recibido confirmación de la validación?':'Une validation est nécessaire avant l’apparition. La documentation ne précise pas le délai de publication. Avez-vous reçu une confirmation de validation ?';
-      return decision('missing_condition','ambiguous',message);
+      return {...decision('missing_condition','ambiguous',message),clarification:validationChoices()};
     }
+    if(situation.validation==='unconfirmed'&&rule.validationClock)return decision('missing_condition','answered',language==='en'?'You report no confirmation. The documented delay begins after validation, so it cannot be compared with the time since your original action.':language==='es'?'Indica que no ha recibido confirmación. El plazo documentado empieza después de la validación y no puede compararse con el tiempo desde la acción inicial.':'Vous indiquez ne pas avoir reçu de confirmation. Le délai documenté commence après validation : il ne peut pas être comparé au temps écoulé depuis votre ajout.');
     const titleConstraints=rule.passage.titleTerms.filter(t=>!situation.targets.includes(t)&&!scope.includes(t)&&!actions.has(t)&&!questionConcepts.has(t)&&!['map','published','validation'].includes(t)&&operationOf(t,'')!==situation.operation);
     if(titleConstraints.length)return decision('missing_condition','ambiguous',m.condition);
-    if(rule.validationClock&&situation.clock!=='validation'){situation.awaiting='validation';return decision('missing_condition','ambiguous',m.validation);}
+    if(rule.validationClock&&situation.clock!=='validation'){situation.awaiting='validation';return {...decision('missing_condition','ambiguous',m.validation),clarification:validationChoices()};}
     if(rule.conditional)return decision('missing_condition','ambiguous',m.condition);
     const n=normalizeText(rule.passage.evidence.quote);
     // An unrecognised clock, audience restriction or negative outcome cannot

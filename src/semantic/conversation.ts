@@ -3,6 +3,7 @@
  * Pixxle SAS - France
  * SPDX-License-Identifier: Apache-2.0
  */
+import {isRelatedSummary} from './related-content';
 import { resolveSourceUrl } from './media';
 import {conversationalQuery, correctQueryTypos, exclusionClauses} from './query-understanding';
 import {SupportSituationReasoner, understandSupportSituation} from './support-situation';
@@ -18,6 +19,7 @@ type Passage = {
 };
 export type ConversationEvidence = { fact: KnowledgeFact | Passage; score: number; matchedTerms: string[] };
 export type ConversationResult = {
+  clarification?: {choices:Array<{label:string;question:string}>};
   status: 'answered' | 'ambiguous' | 'not_found'; answer: string; evidence: ConversationEvidence[]; media: SourceMedia[]; links:SourceLink[];
   diagnostics: {
     engine: 'symbolic-context/1'; queryTerms: string[]; intent: Intent;
@@ -70,7 +72,7 @@ export class SemanticConversation {
       const resolved=article.url&&resolveSourceUrl(article.url);
       if(resolved){const url=new URL(resolved);url.hash='';this.documents.set(article.id,url.href);}
     }
-    this.passages = pack.articles.flatMap(article => {
+    this.passages = pack.articles.filter(a=>!isRelatedSummary(a)).flatMap(article => {
       const subject = article.text.match(/^# (.+)/m)?.[1] ?? article.id;
       return [...article.text.matchAll(/[^\n]+/g)].flatMap(match => {
         const raw = match[0];
@@ -148,7 +150,7 @@ export class SemanticConversation {
       diagnostics.resolution=decision.reasoning.outcome==='missing_condition'?'conditional':previousSituation?'follow_up':'explicit';
       const evidence:ConversationEvidence[]=decision.passages.map(p=>({fact:{subject:p.title,relation:'documented_passage',object:p.evidence.quote,evidence:p.evidence,extractor:'verbatim-passage/1'},score:1,matchedTerms:this.supportSituation!.targets}));
       if(evidence.length===1)this.active={source:evidence[0].fact.evidence.source,topics:this.supportSituation.targets,focus:this.supportSituation.targets,operation:this.supportSituation.operation};
-      return result(decision.status,decision.answer,evidence);
+      return {...result(decision.status,decision.answer,evidence),clarification:decision.clarification};
     }
     const requestedActions=contentTerms.filter(t=>actions.has(t)&&t!=='open');
     if(requestedActions.length>1&&/\b(?:et|and|y)\b/.test(normalizeText(retrievalQuestion))){

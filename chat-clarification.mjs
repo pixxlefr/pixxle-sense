@@ -5,7 +5,7 @@
  */
 /** Offer only alternatives actually returned by retrieval; never invent options. */
 export function clarificationChoices(result,articles=[],base){
- if(result.status!=='ambiguous'||!result.answer.includes('\n• '))return;
+ if(result.status!=='ambiguous'||(!result.clarification?.choices?.length&&!result.answer.includes('\n• ')))return;
  const subjects=[...new Set(result.evidence.map(e=>e.fact.subject))];
  const short=subjects.map(s=>s.split(' — ').at(-1).trim());
  const guides=new Map();
@@ -19,12 +19,12 @@ export function clarificationChoices(result,articles=[],base){
   if(fact.evidence.quote!==label&&!guide.excerpts.includes(fact.evidence.quote))guide.excerpts.push(fact.evidence.quote);
   guides.set(url.href,guide);
  }
- const choices=subjects.length<2?[]:subjects.map((subject,i)=>({
+ const choices=result.clarification?.choices??(subjects.length<2?[]:subjects.map((subject,i)=>({
   label:short.filter(s=>s===short[i]).length===1?short[i]:subject,
   question:short.filter(s=>s===short[i]).length===1?short[i]:subject,
- }));
+ })));
  if(!choices.length&&!guides.size)return;
- return {prompt:result.answer.split('\n• ')[0],choices,guides:[...guides.values()]};
+ return {prompt:result.clarification?result.answer:result.answer.split('\n• ')[0],choices,guides:[...guides.values()]};
 }
 
 /** Links remain available even when repeated headings cannot form useful radio choices. */
@@ -75,9 +75,9 @@ export const clarificationCss=`
 .sense-clarification{display:block;padding:0;margin:14px 0 0;border:0;white-space:normal}
 .sense-clarification-options{padding:0;margin:0 0 16px;border:0;min-width:0}
 .sense-clarification-options legend{font-weight:700;margin-bottom:12px}
-.sense-clarification-options label{display:flex;align-items:center;gap:12px;padding:12px;margin:8px 0;border:1px solid #313e55;border-radius:10px;background:#0c1019;cursor:pointer}
-.sense-clarification-options label:has(input:checked){border-color:#53ddae;background:#173532}
-.sense-clarification-options input{width:18px;height:18px;flex:0 0 18px;accent-color:#53ddae;margin:0}
+.sense-clarification-options label{display:flex;align-items:center;gap:12px;padding:12px;margin:8px 0;border:1px solid var(--sense-border,#313e55);border-radius:12px;background:var(--sense-panel,#151c29);color:var(--sense-text,#edf3ff);cursor:pointer}
+.sense-clarification-options label:has(input:checked){border-color:var(--sense-accent,#53ddae);background:color-mix(in srgb,var(--sense-accent,#53ddae) 12%,transparent)}
+.sense-clarification-options input{width:18px;height:18px;flex:0 0 18px;accent-color:var(--sense-accent,#53ddae);margin:0}
 .sense-clarification button{padding:11px 16px}
 .sense-clarification button:disabled{opacity:.5;cursor:default}
 .sense-clarification-options:disabled label{opacity:.65;cursor:default}

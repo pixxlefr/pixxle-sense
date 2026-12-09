@@ -5,6 +5,7 @@
  */
 import {SupportSituationReasoner,understandSupportSituation} from '../../src/semantic/support-situation.ts';
 import {analyzeText,defaultLanguageAdapters,normalizeText} from '../../src/semantic/languages.ts';
+import {isRelatedSummary} from '../../src/semantic/related-content.ts';
 import {compileContentCorpus} from '../../src/indexing/content-corpus.ts';
 
 const shortNegativeConfirmation=/^(?:non(?:[, ]+(?:(?:aucune|pas de) confirmation|pas encore))?|(?:aucune|pas de) confirmation)[.!? ]*$/;
@@ -17,7 +18,8 @@ export function normalizeValidationReply(question,previousResult){
 // never a parent heading's unrelated SLA. All returned claims retain exact spans.
 export function createPrerequisiteRecovery(pack,corpus=compileContentCorpus(pack.articles)){
  const fr=defaultLanguageAdapters.find(a=>a.id==='fr'),adapters=defaultLanguageAdapters;
- const entries=corpus.statements.filter(s=>s.prerequisite?.usable).map(s=>({title:s.title,evidence:s.evidence,terms:s.terms,titleTerms:[]}));
+ const related=new Set(pack.articles.filter(isRelatedSummary).map(a=>a.id));
+ const entries=corpus.statements.filter(s=>s.prerequisite?.usable&&!related.has(s.evidence.source)).map(s=>({title:s.title,evidence:s.evidence,terms:s.terms,titleTerms:[]}));
  let pending;
  return {
   reset(){pending=undefined;},
@@ -50,7 +52,7 @@ export function createPrerequisiteRecovery(pack,corpus=compileContentCorpus(pack
    if(decision.reasoning.outcome==='missing_rule')return result;
    pending=situation;
    const evidence=decision.passages.map(p=>({fact:{subject:candidates.find(e=>e.evidence===p.evidence).title,relation:'documented_passage',object:p.evidence.quote,evidence:p.evidence,extractor:'verbatim-passage/1'},score:1,matchedTerms:situation.targets}));
-   return {...result,status:decision.status,answer:decision.answer,evidence,media:[],links:[],diagnostics:{...result.diagnostics,situation:{...situation},reasoning:decision.reasoning,prerequisiteRecovery:'atomic-required-creation-validation/1'}};
+   return {...result,status:decision.status,answer:decision.answer,clarification:decision.clarification,evidence,media:[],links:[],diagnostics:{...result.diagnostics,situation:{...situation},reasoning:decision.reasoning,prerequisiteRecovery:'atomic-required-creation-validation/1'}};
   }
  };
 }

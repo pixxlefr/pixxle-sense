@@ -14,6 +14,12 @@ Candidate locale du 9 décembre 2026. La bêta 1 reste conservée ; cette candid
 - Relances commençant par « Et », « And » ou « Y » recentrées sur le document courant lorsque celui-ci répond à tous leurs termes. Un nouveau sujet explicite reste possible.
 - Vidéos explicitement dans une autre langue écartées des réponses. Les anciennes ressources sans langue restent compatibles : elles nécessitent une nouvelle indexation pour bénéficier du tri.
 
+## Correctif après les essais en production
+
+Les cartes « À lire aussi » sont conservées pour découvrir leurs liens, mais exclues des passages de réponse dans les régions HTML reconnues. Les anciens index restent utilisables grâce à un filtre sur leurs titres de navigation FR/EN/ES ; une nouvelle indexation applique aussi le correctif à l’extraction. Deux règles réellement distinctes restent signalées comme contradictoires.
+
+Une demande de confirmation de validation propose trois boutons radio : confirmation reçue, aucune confirmation ou « Je ne sais pas ». Le choix ne vérifie pas l’état du compte : il représente uniquement la déclaration de l’utilisateur. Aucun délai de publication n’est déduit d’un délai de revendication.
+
 ## Mettre à jour Pixxle Help
 
 1. Conservez une copie des fichiers `web/` et de l’index en production pour revenir à la bêta 1.

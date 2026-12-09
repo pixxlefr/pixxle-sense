@@ -20,10 +20,12 @@ One historical check requires the private experiment-1 archive; it is explicitly
 
 A real Pixxle Help capture is used locally for exploratory verification and is excluded from the community distribution. Development tests do not constitute independent human validation.
 
-The local chat was checked in the browser against the real corpus: account creation procedure, French YouTube player and follow-up with both store links. DOM and static HTML extraction parity was also checked. The player loaded; complete video playback was not tested. Of 48 automated checks, 47 pass and one historical check is skipped.
+The local chat was checked in the browser against the real corpus: account creation procedure, French YouTube player and follow-up with both store links. DOM and static HTML extraction parity was also checked. The player loaded; complete video playback was not tested. Of 55 automated checks, 54 pass and one historical check is skipped.
 
 ## Separate verification boundaries
 
 The build produces web modules, the WordPress plugin, Worker assets and Swift/Kotlin/Capacitor adapter sources. Native Worker tests are not native compilation or device tests. Swift, Android, complete video playback, CSP and caches require checks on their respective targets. This candidate does not include a newly validated precompiled AAR.
 
 Production Pixxle Help tests will start after confirmed module deployment and reindexing. See [the beta 2 guide](BETA2.md) for extraction scope and limitations.
+
+The fix was tested locally with the published FR index: validation prompt, radio selection and sourced reply. Seven additional checks cover related cards, all three choices in FR/EN/ES, genuine conflicting rules and topic changes. Production still needs these corrected files.

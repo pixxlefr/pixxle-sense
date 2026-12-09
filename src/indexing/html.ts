@@ -86,7 +86,9 @@ export function extractStaticHtml(html:string,pageUrl:string,options:{contentSel
     return found.length===1?found[0]:undefined;
   };
   function walk(n:Node,block?:Block,targetUrl?:string,inheritedLanguage=language,localCaption?:string){
-    if(hidden(n))return;
+    // Related cards are discovery links, not independent documentary rules.
+    // Links were already collected above, including those in skipped regions.
+    if(hidden(n)||/(?:^|\s)(?:related-(?:articles|posts|card|grid)|recommended-articles)(?:\s|$)/i.test(n.attrs.class??''))return;
     const ownLanguage=locale(n.attrs.lang??n.attrs['xml:lang']);
     const nodeLanguage=ownLanguage??inheritedLanguage;
     if(/^h[1-6]$/.test(n.tag)){

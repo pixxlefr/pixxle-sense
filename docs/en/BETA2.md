@@ -14,6 +14,12 @@ Local candidate prepared on 9 December 2026. Beta 1 is preserved; this candidate
 - Follow-ups starting with “Et”, “And” or “Y” stay in the current document when it supports every query term. An explicit new topic remains possible.
 - Videos explicitly in another language are excluded. Legacy resources without language metadata remain compatible and require reindexing to benefit from filtering.
 
+## Fix following production tests
+
+Recognised related-article HTML regions retain links for discovery but are excluded from answer passages. Existing indexes remain usable through a filter on FR/EN/ES navigation headings; reindexing also applies the extraction fix. Genuinely distinct rules still produce a conflict.
+
+Validation confirmation requests offer three radio choices: confirmed, no confirmation received, or “I do not know”. A selection represents the user’s report and does not verify account state. A claim-processing deadline is never inferred to be a publication deadline.
+
 ## Update Pixxle Help
 
 1. Back up the deployed `web/` directory and index so you can restore beta 1.
