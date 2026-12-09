@@ -66,7 +66,7 @@ Changer les attributs d’une balise réinitialise sa conversation. Les contrôl
 
 ## WordPress / Elementor
 
-Installer le ZIP `wordpress/sense-local-1.0.0-beta.1.zip`, puis utiliser un bloc ou widget **Code court** :
+Installer le ZIP `wordpress/sense-local-1.0.0-beta.2.zip`, puis utiliser un bloc ou widget **Code court** :
 
 ```text
 [sense_assistant title="Pixxle Help" subtitle="Votre assistant documentaire" logo="/wp-content/uploads/logo-pixxle.png" logo_alt="Pixxle Help" welcome="Bonjour ! Comment pouvons-nous vous aider ?" placeholder="Posez votre question sur Pixxle…" accent="#7c3aed" theme="light" brand="Pixxle Sense" brand_url="https://www.pixxle.io" index="/wp-content/uploads/sense/index.json"]

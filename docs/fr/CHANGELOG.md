@@ -1,3 +1,10 @@
+# Pixxle Sense 1.0.0-beta.2 — candidate
+
+- Extraction structurée partagée entre navigateur et indexeur : CMS, FAQ, listes, tableaux et hiérarchie des titres.
+- Procédures réunissant leurs paragraphes, ressources liées à leurs passages et vidéos triées par langue déclarée.
+- Relances contextuelles FR/EN/ES et contrôles de distribution reproductibles.
+- Une nouvelle indexation est nécessaire. [Migration et limites](BETA2.md).
+
 # Pixxle Sense 1.0.0-beta.1
 
 [Documentation](README.md) · [English](../en/CHANGELOG.md)

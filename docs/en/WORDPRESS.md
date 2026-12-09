@@ -1,12 +1,15 @@
 # WordPress and Elementor
 
+> Beta 2 candidate: use the prepared local archive or build it from source. It has not been published on GitHub yet. See [the beta 2 migration guide](BETA2.md).
+
+
 [Documentation](README.md) · [Français](../fr/WORDPRESS.md)
 
 Pixxle Sense runs on the visitor’s CPU in a Web Worker. WordPress serves its files; PHP does not compute answers. Declared prerequisites are WordPress 6.5+, PHP 7.4+ and a modern browser supporting ES2022 modules and Workers.
 
 ## Install the plugin
 
-1. Download `sense-local-1.0.0-beta.1.zip` from [the release](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.1), or find it under `wordpress/` in the complete archive.
+1. Use the candidate **`sense-local-1.0.0-beta.2.zip`** under `wordpress/` in the complete beta 2 archive. This candidate has not been published on GitHub yet.
 2. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**, choose that dedicated ZIP, install it and activate it. Do not upload the complete distribution ZIP as a plugin.
 3. Add a **Shortcode** block or Elementor **Shortcode** widget to a published page.
 

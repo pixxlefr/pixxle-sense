@@ -64,7 +64,7 @@ export function attachProcedureVideo(result,pack,corpus){
  const pages=new Set(cited.map(page).filter(Boolean));
  if(pages.size!==1||cited.some(a=>!page(a)))return result;
  const sections=corpus?corpus.sections.filter(s=>s.page===[...pages][0]):pack.articles.filter(a=>page(a)===[...pages][0]);
- const videos=sections.flatMap(a=>(a.media??[]).filter(m=>m.kind==='video').map(m=>({article:pack.articles.find(p=>p.id===a.id),media:m})));
+ const videos=sections.flatMap(a=>(a.media??[]).filter(m=>m.kind==='video'&&(!m.language||m.language.split('-')[0]===result.diagnostics.language)).map(m=>({article:pack.articles.find(p=>p.id===a.id),media:m})));
  if(!videos.length)return result;
  const extra=videos.map(({article,media})=>({fact:{subject:article.text.match(/^# (.+)/m)?.[1]??article.id,relation:'documented_passage',object:media.evidence.quote,evidence:media.evidence,extractor:'verbatim-passage/1'},score:1,matchedTerms:[]}));
  return {...result,media:[...new Map([...result.media,...videos.map(v=>v.media)].map(m=>[m.url,m])).values()],evidence:[...new Map([...result.evidence,...extra].map(e=>[JSON.stringify(e.fact.evidence),e])).values()],diagnostics:{...result.diagnostics,procedureVideo:'same-source-page/1'}};

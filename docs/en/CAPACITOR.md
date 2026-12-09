@@ -8,7 +8,7 @@ The JavaScript/TypeScript adapter needs no additional Capacitor plugin. It runs 
 
 From the complete release, copy the **entire `capacitor/` folder**, including `assets/` and `types/`, into your frontend, for example as `src/vendor/sense/`. Add your compiled JSON index to the frontend resources. Build the frontend and synchronize native resources using your normal Capacitor workflow.
 
-From source, run `npm ci` and `node release/build.mjs`, then use `releases/sense-1.0.0-beta.1/capacitor/`. No extra laboratory `build:adapters` command is needed.
+From source, run `npm ci` and `node release/build.mjs`, then use `releases/sense-1.0.0-beta.2/capacitor/`. No extra laboratory `build:adapters` command is needed.
 
 ```ts
 import { createCapacitorAssistant } from './vendor/sense/sense-capacitor.js';

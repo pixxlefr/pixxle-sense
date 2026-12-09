@@ -1,12 +1,15 @@
 # WordPress et Elementor — installation pas à pas
 
+> Candidate bêta 2 : utilisez l’archive locale préparée ou compilez les sources. Elle n’est pas encore publiée sur GitHub. Voir [la migration bêta 2](BETA2.md).
+
+
 [Documentation](README.md) · [English](../en/WORDPRESS.md)
 
 WordPress sert les fichiers du chat ; les réponses sont calculées dans le navigateur du visiteur. Prérequis déclarés : WordPress 6.5+, PHP 7.4+ et navigateur moderne compatible avec les modules ES2022 et Workers.
 
 ## 1. Installer l’extension
 
-1. Téléchargez **`sense-local-1.0.0-beta.1.zip`** depuis [la version publique](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.1). Ce ZIP se trouve aussi dans `wordpress/` de la distribution complète.
+1. Utilisez le ZIP candidat **`sense-local-1.0.0-beta.2.zip`** fourni dans `wordpress/` de l’archive complète bêta 2. La candidate n’est pas encore publiée sur GitHub.
 2. Dans WordPress, ouvrez **Extensions → Ajouter une extension → Téléverser une extension**.
 3. Choisissez ce ZIP, cliquez sur **Installer**, puis **Activer**. N’installez pas le ZIP général comme extension.
 4. Créez ou modifiez une page. Ajoutez un bloc **Code court** dans Gutenberg ou un widget **Code court / Shortcode** dans Elementor.

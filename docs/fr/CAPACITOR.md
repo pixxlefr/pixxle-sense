@@ -33,7 +33,7 @@ Utilisez un corpus français pour la question. L’import JSON doit être pris e
 
 ## Ressources et compatibilité
 
-Depuis les sources : `npm ci`, puis `node release/build.mjs`. Utilisez ensuite `releases/sense-1.0.0-beta.1/capacitor/`.
+Depuis les sources : `npm ci`, puis `node release/build.mjs`. Utilisez ensuite `releases/sense-1.0.0-beta.2/capacitor/`.
 
 La WebView doit prendre en charge les Workers, modules ES et fonctions JavaScript du moteur : ciblez iOS 16.4+ et vérifiez la WebView réellement installée sur Android. Autorisez `worker-src 'self'` dans la CSP. Les bundlers déplacent parfois les ressources : contrôlez la sortie compilée et utilisez `workerUrl` si un chemin local explicite est nécessaire.
 

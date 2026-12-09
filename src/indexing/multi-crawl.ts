@@ -34,7 +34,7 @@ export async function indexSites(starts:string[],options:CrawlOptions={}):Promis
     maxBytesPerPage:bounded(options.maxBytesPerPage,2000000,1024,10000000),maxTotalBytes:bounded(options.maxTotalBytes,20000000,1024,100000000),maxCharacters:bounded(options.maxCharacters,80000,100,500000)};
   const include=options.includePaths??['/'],exclude=options.excludePaths??[];
   for(const p of [...include,...exclude])if(!p.startsWith('/'))throw new Error('Path filters must start with /');
-  const configuration=sha(JSON.stringify({version:seeds.length===1?'static-html/6-hreflang':'static-html/6-multi-hreflang',start:seed.href,...(seeds.length>1?{starts:seeds}:{}),include,exclude,selector:options.contentSelector??null,limits,sitemap:options.sitemap!==false}));
+  const configuration=sha(JSON.stringify({version:seeds.length===1?'static-html/7-structured':'static-html/7-multi-structured',start:seed.href,...(seeds.length>1?{starts:seeds}:{}),include,exclude,selector:options.contentSelector??null,limits,sitemap:options.sitemap!==false}));
   const previous=options.previous?.configuration===configuration?options.previous:undefined;
   const oldArticles=new Map(previous?.pack.articles.map(a=>[a.id,a])??[]);
   const warnings:string[]=[],pages:IndexedPage[]=[],articles:SourceArticle[]=[];

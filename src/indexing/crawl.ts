@@ -28,7 +28,7 @@ export async function indexSite(start:string,options:CrawlOptions={}):Promise<Si
     maxBytesPerPage:bounded(options.maxBytesPerPage,2000000,1024,10000000),maxTotalBytes:bounded(options.maxTotalBytes,20000000,1024,100000000),maxCharacters:bounded(options.maxCharacters,80000,100,500000)};
   const include=options.includePaths??['/'],exclude=options.excludePaths??[];
   for(const p of [...include,...exclude])if(!p.startsWith('/'))throw new Error('Path filters must start with /');
-  const configuration=sha(JSON.stringify({version:'static-html/4',start:seed.href,include,exclude,selector:options.contentSelector??null,limits,sitemap:options.sitemap!==false}));
+  const configuration=sha(JSON.stringify({version:'static-html/7-structured',start:seed.href,include,exclude,selector:options.contentSelector??null,limits,sitemap:options.sitemap!==false}));
   const previous=options.previous?.configuration===configuration?options.previous:undefined;
   const oldArticles=new Map(previous?.pack.articles.map(a=>[a.id,a])??[]);
   const warnings:string[]=[],pages:IndexedPage[]=[],articles:SourceArticle[]=[];

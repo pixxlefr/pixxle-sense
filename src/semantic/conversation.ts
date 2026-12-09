@@ -23,6 +23,7 @@ export type ConversationResult = {
     engine: 'symbolic-context/1'; queryTerms: string[]; intent: Intent;
     language: string; supportedLanguages: string[]; contextSource?: string;
     inheritedTerms: string[]; resolution: 'explicit' | 'follow_up' | 'conditional' | 'confirmation' | 'clarification' | 'unsupported_language';
+    sectionExpansion?: 'source-heading/1';
     dialogue?: { anchor: string[]; focus: string[] };
     corrections?: Array<{from:string;to:string}>;
     normalizedQuestion?:string;
@@ -109,7 +110,7 @@ export class SemanticConversation {
     const result = (status:ConversationResult['status'],answer:string,evidence:ConversationEvidence[]=[]): ConversationResult => {
       if(this.active)diagnostics.dialogue={anchor:[...this.active.topics],focus:[...this.active.focus]};
       const media = status === 'answered' ? this.pack.articles.flatMap(article => (article.media ?? []).filter(item =>
-        evidence.some(({fact}) => fact.evidence.source === item.evidence.source
+        (!item.language || item.language.split('-')[0] === diagnostics.language) && evidence.some(({fact}) => fact.evidence.source === item.evidence.source
           && fact.evidence.start <= item.evidence.start && fact.evidence.end >= item.evidence.end))) : [];
       const links=status==='answered'?this.pack.articles.flatMap(article=>(article.links??[]).filter(item=>evidence.some(({fact})=>fact.evidence.source===item.evidence.source&&fact.evidence.start<=item.evidence.start&&fact.evidence.end>=item.evidence.end))):[];
       return {status,answer,evidence,links:[...new Map(links.map(item=>[item.url,item])).values()],media:[...new Map(media.map(item=>[item.url,item])).values()],diagnostics};
@@ -171,14 +172,15 @@ export class SemanticConversation {
       const documentUrl=(value:string|undefined)=>{const resolved=value&&resolveSourceUrl(value);if(!resolved)return;const url=new URL(resolved);url.hash='';return url.href;};
       const activeUrl=documentUrl(activeArticle?.url);
       const media=this.pack.articles.filter(a=>a.id===activeArticle?.id||(activeUrl&&documentUrl(a.url)===activeUrl))
-        .flatMap(a=>(a.media??[]).filter(m=>m.kind==='video').map(m=>({article:a,media:m})));
+        .flatMap(a=>(a.media??[]).filter(m=>m.kind==='video'&&(!m.language||m.language.split('-')[0]===language.id)).map(m=>({article:a,media:m})));
       if(!media.length)return result('not_found',language.messages.missing);
       const evidence:ConversationEvidence[]=[...new Map(media.map(({article,media})=>{
         const quote=media.evidence.quote;
         const fact:Passage={subject:article.text.match(/^# (.+)/m)?.[1]??article.id,relation:'documented_passage',object:quote,evidence:media.evidence,extractor:'verbatim-passage/1'};
         return [JSON.stringify(media.evidence),{fact,score:1,matchedTerms:queryTerms.filter(t=>mediaWords.has(t))}];
       })).values()];
-      return result('answered',[...new Set(evidence.map(e=>e.fact.evidence.quote))].join('\n\n'),evidence);
+      const response=result('answered',[...new Set(evidence.map(e=>e.fact.evidence.quote))].join('\n\n'),evidence);
+      return {...response,media:response.media.filter(m=>m.kind==='video')};
     }
 
     const pending=this.pending;
@@ -257,7 +259,15 @@ export class SemanticConversation {
     // the old action, while a pronoun may inherit the topic across languages.
     const explicitTopics=topicTerms(contentTerms);
     const dependent=contentTerms.length===0 && (analysis.referential || analysis.intent!=='lookup');
-    const contextSource=dependent ? this.active?.source : undefined;
+    // An explicitly continued question can introduce a new facet. Constrain it
+    // to the active document when that document actually supports every term.
+    // Corpus membership supplies the scope; no site or product names are encoded.
+    const continuation=/^(?:et|and|y)\b/.test(normalizeText(retrievalQuestion).replace(/^[¿?\s]+/u,''));
+    const activeDocument=this.active&&this.documents.get(this.active.source);
+    const localFacet=Boolean(continuation&&activeDocument&&contentTerms.length&&this.passages.some(p=>
+      this.documents.get(p.fact.evidence.source)===activeDocument&&supportsIntent(p,analysis.intent)
+      &&contentTerms.every(t=>p.terms.includes(t)||p.titleTerms.includes(t))));
+    const contextSource=dependent||localFacet ? this.active?.source : undefined;
     // Possessives can introduce a new facet without introducing a new owner:
     // "its hours" keeps the restaurant, while "the workshop's hours" is explicit.
     // These finite forms do not claim arbitrary coreference resolution.
@@ -284,7 +294,7 @@ export class SemanticConversation {
         // A sibling section may answer a property of the current operation, but
         // a different operation in the same document must not provide its delay.
         const headingActions=analyzeText(passage.fact.subject.split(' — ').at(-1)!,this.adapters,passage.language).concepts.filter(t=>actions.has(t));
-        if(headingActions.length&&this.active?.operation&&!headingActions.includes(this.active.operation))return [];
+        if(!localFacet&&headingActions.length&&this.active?.operation&&!headingActions.includes(this.active.operation))return [];
       }
       if (!supportsIntent(passage,analysis.intent)) return [];
       if(exclusions.some(clause=>!words(passage.fact.evidence.quote).join(' ').includes(clause)))return [];
@@ -294,6 +304,7 @@ export class SemanticConversation {
       if (matchedTerms.length!==terms.length) return [];
       const bodyMatches=terms.filter(t=>passage.terms.includes(t)).length;
       return [{passage,fact:passage.fact,score:1+bodyMatches*.1+
+        (localFacet ? terms.filter(t=>analyzeText(passage.fact.subject.split(' — ').at(-1)!,this.adapters,passage.language).concepts.includes(t)).reduce((score,t)=>score+.3/Math.log(2+(this.postings.get(t)?.size??0)),0) : 0)+
         (analysis.intent==='procedure' ? terms.filter(t=>actions.has(t)&&analyzeText(passage.fact.subject.split(' — ').at(-1)!,this.adapters,passage.language).concepts.includes(t)).length*.3 : 0)+terms.filter(t=>passage.titleTerms.includes(t)).length*.05
         +(analysis.intent==='reason'&&/pourquoi|\bwhy\b|por que/.test(normalizeText(passage.fact.subject.split(' — ').at(-1)!))?.4:0)
         +(analysis.intent==='procedure' && /(?:^|\s)1\.\s*\p{L}.*(?:\s)2\.\s*\p{L}/u.test(passage.fact.evidence.quote) ? .02 : 0),matchedTerms}];
@@ -303,7 +314,14 @@ export class SemanticConversation {
       if (explicitTopics.length || requestedActions.length) this.active=undefined;
       return result('not_found',analysis.intent==='reason'?language.messages.reasonMissing:language.messages.missing);
     }
-    const best=ranked.filter(e=>Math.abs(e.score-ranked[0].score)<.01);
+    let best=ranked.filter(e=>Math.abs(e.score-ranked[0].score)<.01);
+    const sourceArticle=this.pack.articles.find(a=>a.id===best[0].fact.evidence.source);
+    const localHeading=sourceArticle?.headingPath?.at(-1);
+    const proceduralSection=analysis.intent==='procedure'&&localHeading&&sourceArticle!.text.length<=12000
+      &&analyzeText(localHeading,this.adapters,language).concepts.some(t=>requestedActions.includes(t));
+    // Several matching paragraphs in one explicitly scoped procedure are parts
+    // of that procedure, rather than alternative user situations.
+    if(proceduralSection&&best.every(e=>e.fact.evidence.source===sourceArticle!.id))best=best.slice(0,1);
     const evidence=best.slice(0,3).map(({fact,score,matchedTerms})=>({fact,score,matchedTerms}));
     if (best.length>1) {
       this.active=undefined;
@@ -323,6 +341,11 @@ export class SemanticConversation {
     }
     this.active={source:selected.fact.evidence.source,topics,focus,operation:requestedActions[0]??(contextSource?this.active?.operation:undefined)};
     diagnostics.dialogue={anchor:[...topics],focus:[...focus]};
+    if(proceduralSection){
+      const section=this.passages.filter(p=>p.fact.evidence.source===selected.fact.evidence.source);
+      diagnostics.sectionExpansion='source-heading/1';
+      return result('answered',section.map(render).join('\n\n'),section.map(p=>({fact:p.fact,score:selected.score,matchedTerms:terms.filter(t=>p.terms.includes(t)||p.titleTerms.includes(t))})));
+    }
     return result('answered',render(selected.passage),evidence);
   }
 }

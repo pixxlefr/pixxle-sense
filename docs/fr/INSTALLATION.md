@@ -1,4 +1,7 @@
-# Installation et démarrage — Pixxle Sense 1.0.0-beta.1
+# Installation et démarrage — Pixxle Sense 1.0.0-beta.2
+
+> Candidate bêta 2 : utilisez l’archive locale préparée ou compilez les sources. Elle n’est pas encore publiée sur GitHub. Voir [la migration bêta 2](BETA2.md).
+
 
 [Documentation](README.md) · [English](../en/INSTALLATION.md)
 
@@ -13,8 +16,8 @@ Il n’y a pas de compte Pixxle Sense, de clé API ou de serveur de réponses à
 
 ## 2. Télécharger la bonne archive
 
-1. Ouvrez [la version 1.0.0-beta.1](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.1).
-2. Dans **Assets**, téléchargez **`sense-1.0.0-beta.1.zip`**, la distribution complète. Les liens automatiques « Source code » correspondent au dépôt à compiler, pas à la distribution prête à intégrer.
+1. Obtenez l’archive candidate bêta 2 fournie par le mainteneur, ou compilez les sources (dernière section de ce guide). Les versions publiées sont sur [GitHub Releases](https://github.com/pixxlefr/pixxle-sense/releases).
+2. Utilisez **`sense-1.0.0-beta.2.zip`**, la distribution complète candidate. Les liens automatiques « Source code » correspondent au dépôt à compiler, pas à la distribution prête à intégrer.
 3. Décompressez le ZIP et ouvrez le dossier qui contient directement `index.html`, `web/`, `indexer/` et `core/`.
 4. Ouvrez un terminal **dans ce dossier**. Toutes les commandes suivantes, sauf indication contraire, partent de là. Si nécessaire, tapez `cd `, puis faites glisser le dossier dans le terminal et validez.
 
@@ -209,7 +212,7 @@ npm run build
 npm test
 ```
 
-La distribution est produite dans `releases/sense-1.0.0-beta.1/`, avec son ZIP à côté. Reprenez l’étape 3 depuis ce dossier. Pour reconstruire depuis les sources incluses dans le ZIP complet, placez-vous dans son dossier `source/` et exécutez `npm ci`, puis `node release/build.mjs`.
+La distribution est produite dans `releases/sense-1.0.0-beta.2/`, avec son ZIP à côté. Reprenez l’étape 3 depuis ce dossier. Pour reconstruire depuis les sources incluses dans le ZIP complet, placez-vous dans son dossier `source/` et exécutez `npm ci`, puis `node release/build.mjs`.
 
 Le mode `node release/build.mjs --native` requiert aussi macOS, les outils Swift, JDK 17 et Android SDK 35 (`ANDROID_HOME` configuré). Sans ce mode, l’AAR Android n’est pas construit.
 

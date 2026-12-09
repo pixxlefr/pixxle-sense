@@ -47,6 +47,7 @@ export function videoPlayerUrl(value: string): string | undefined {
 
 export function validMedia(media: SourceMedia, article: SourceArticle): boolean {
   return Boolean(media && ['image','video'].includes(media.kind) && typeof media.title === 'string'
+    && (media.language === undefined || (typeof media.language === 'string' && /^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/.test(media.language)))
     && (media.playback === undefined || media.playback === 'native' || (media.kind === 'video' && media.playback === 'external'))
     && (media.targetUrl===undefined || resolveSourceUrl(media.targetUrl)===media.targetUrl)
     && resolveSourceUrl(media.url) === media.url && media.evidence

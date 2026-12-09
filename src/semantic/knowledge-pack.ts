@@ -8,6 +8,8 @@ import { SemanticReader } from './reader';
 import type { KnowledgePack, SourceArticle } from './types';
 import { markdownMedia, validMedia } from './media';
 
+const validHeadingPath=(article:SourceArticle)=>article.headingPath===undefined||(Array.isArray(article.headingPath)&&article.headingPath.length>0&&article.headingPath.length<=7&&article.headingPath.every(h=>typeof h==='string'&&h.length>0&&h.length<=500)&&article.text.startsWith(`# ${article.headingPath.join(' — ')}\n`));
+
 /** Compile ordinary articles into a portable corpus artifact. No runtime, DOM or network dependency. */
 export function compileKnowledgePack(articles: SourceArticle[], language = 'fr'): KnowledgePack {
   const reader = new SemanticReader();
@@ -17,6 +19,7 @@ export function compileKnowledgePack(articles: SourceArticle[], language = 'fr')
     format: 'sense-knowledge-pack/1',
     language,
     articles: articles.map(article => {
+      if(!validHeadingPath(article))throw new Error(`Invalid section headings: ${article.id}`);
       for(const link of article.links??[])if(!validLink(link,article))throw new Error(`Invalid link evidence: ${article.id}`);
       const media = [...(article.media ?? []),...markdownMedia(article)];
       for (const item of media) if (!validMedia(item,article)) throw new Error(`Invalid media evidence: ${article.id}`);
@@ -39,6 +42,7 @@ export function loadKnowledgePack(value: unknown): KnowledgePack {
   for(const article of pack.articles){
     if(!article||typeof article.id!=='string'||!article.id||typeof article.text!=='string'||ids.has(article.id)
       ||(article.media!==undefined&&!Array.isArray(article.media))||(article.links!==undefined&&!Array.isArray(article.links)))throw new Error('Invalid or duplicate source article.');
+    if(!validHeadingPath(article))throw new Error(`Invalid section headings: ${article.id}`);
     ids.add(article.id);
   }
   const articleIds = new Set(pack.articles.map(article => article.id));

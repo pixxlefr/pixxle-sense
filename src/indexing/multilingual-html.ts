@@ -6,7 +6,7 @@
 import {extractStaticHtml,decodeEntities} from './html';
 import {resolveSourceUrl} from '../semantic/media';
 const locale=(value:string)=>value.trim().toLowerCase().match(/^([a-z]{2,3})(?:-[a-z0-9]{2,8})*$/)?.[1];
-/** Metadata-only extension; the historical content extractor remains unchanged. */
+/** Language discovery extends the shared structured content extractor. */
 export function extractMultilingualHtml(html:string,pageUrl:string,options:{contentSelector?:string;maxCharacters?:number}={}){
  const result=extractStaticHtml(html,pageUrl,options);
  const clean=html.replace(/<!--[\s\S]*?(?:-->|$)/g,'').replace(/<(script|style|textarea|noscript|template)\b[^>]*>[\s\S]*?(?:<\/\1\s*>|$)/gi,'');

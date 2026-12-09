@@ -1,5 +1,8 @@
 # Pixxle Sense
 
+> Beta 2 candidate, not published yet. [Migration and validation](docs/en/BETA2.md) · [Migration et vérification](docs/fr/BETA2.md). Build from source or use the prepared local archive.
+
+
 <img src="release/sense-logo.png" width="96" height="96" alt="Pixxle Sense">
 
 [English documentation](docs/en/README.md) · [Documentation française](docs/fr/README.md)
@@ -14,7 +17,7 @@ Pixxle Sense indexes public documentation and provides source-backed answers, pr
 
 ## Try the beta
 
-Download the complete **1.0.0-beta.1** archive from [GitHub Releases](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.1), extract it, then serve its folder:
+Use the prepared **1.0.0-beta.2** candidate archive, or run `npm ci` and `npm run build` from source to create it. Extract the archive, then serve its folder:
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1
@@ -79,7 +82,7 @@ npm run build
 npm test
 ```
 
-The release is generated in `releases/sense-1.0.0-beta.1/`, with a complete ZIP beside it. Build tools are development dependencies; they are not required by the visitor’s browser. For native compilation, see [the installation guide](docs/en/INSTALLATION.md).
+The release is generated in `releases/sense-1.0.0-beta.2/`, with a complete ZIP beside it. Build tools are development dependencies; they are not required by the visitor’s browser. For native compilation, see [the installation guide](docs/en/INSTALLATION.md).
 
 CI builds the web, portable core, standalone indexer and Worker bundles, then runs synthetic control cases for multilingual indexing, conversation, imports and widget configuration. These tests are not independent human validation. Historical research captures, reserved test annotations and private development archives are not included.
 

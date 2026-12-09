@@ -1,4 +1,4 @@
-# Langues et contenus traduits — 1.0.0-beta.1
+# Langues et contenus traduits — 1.0.0-beta.2
 
 [Documentation](README.md) · [English](../en/MULTILINGUAL.md)
 

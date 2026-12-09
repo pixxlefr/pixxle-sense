@@ -1,43 +1,29 @@
-# Vérifications et limites — 1.0.0-beta.1
+# Vérifications et limites — 1.0.0-beta.2
 
 [Documentation](README.md) · [English](../en/VERIFICATION.md)
 
-Cette première bêta publique a été préparée le **27 novembre 2026**. Les contrôles décrivent des comportements précis ; ils ne garantissent pas toutes les réponses ni toutes les intégrations.
+Candidate locale préparée le 9 décembre 2026. Aucune publication GitHub ni mise à jour de Pixxle Help n’est incluse dans cette préparation.
 
-## Contrôles reproductibles du dépôt public
-
-Depuis un clone, avec Node.js 22 ou supérieur :
+## Contrôles reproductibles
 
 ```sh
 npm ci
+npm run check:headers
 npm run typecheck
 npm run build
 npm test
 ```
 
-La commande de test exécute **23 contrôles** : 14 sur les langues, l’indexation et la conversation ; 9 sur le widget, la signature, la configuration et l’animation. GitHub Actions construit le widget, le cœur portable, l’indexeur et les Workers, puis exécute ces contrôles synthétiques. Ils ne constituent pas une validation humaine indépendante.
+La suite couvre l’indexation multi-entrée et `hreflang`, les partitions FR/EN/ES, la provenance exacte, les imports, les Workers web et natifs, le cœur portable, les archives et leurs empreintes, les liens de clarification et les options du widget. Douze régressions supplémentaires couvrent l’extraction CMS, les FAQ, tableaux et titres, les paragraphes de procédure, les ressources locales et les relances FR/EN/ES.
 
-Les archives complètes, le ZIP WordPress et leurs empreintes SHA-256 sont publiés dans [la version](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.1). Les empreintes des assets GitHub ont été comparées aux fichiers locaux.
+Un contrôle historique nécessite l’archive privée de l’expérience 1 ; il est explicitement ignoré quand cette archive est absente. Aucun résultat de cette expérience n’a été modifié. Les réponses attendues du test final réservé n’ont pas été consultées.
 
-## Contrôles complémentaires réalisés pour la bêta
+Une capture réelle de Pixxle Help est utilisée localement pour les vérifications exploratoires. Elle n’est pas incluse dans la distribution communautaire. Ces tests de développement ne constituent pas une validation humaine indépendante.
 
-- Indexation réelle de Pixxle Help : 33 pages, 198 sections, 98 médias et 307 liens structurés, sans avertissement. Création de compte avec vidéo et ajout d’établissement retrouvés. Cette capture ne fournissait que du français.
-- Vérification du CLI, du cœur et des Workers sur des corpus synthétiques FR/EN/ES, avec preuves exactes, plusieurs entrées, budgets partagés, déduplication, `hreflang`, variantes régionales, règles robots et même origine.
-- Imports de contenu, rejet des traductions périmées, sélection de langue et réinitialisation de la conversation contrôlés.
-- Syntaxe PHP et 40 contrôles de shortcode dans un environnement WordPress simulé.
-- Deux tests Swift sur macOS ; compilation de l’AAR Android avec SDK 35. Un avertissement Kotlin d’API dépréciée subsistait.
-- Contrôles navigateur de l’interface, des thèmes, de la signature, du passage français/anglais et du chargement d’un lecteur YouTube.
+Le chat local a été vérifié dans le navigateur sur le corpus réel : procédure de création de compte, lecteur YouTube français et relance vers les deux boutiques. La parité entre extraction DOM et HTML a également été vérifiée. Le lecteur a chargé ; la lecture complète de la vidéo n’a pas été testée. Les 48 contrôles automatisés donnent 47 réussites et un contrôle historique ignoré.
 
-Les vérifications locales dépendant de captures privées ne sont pas toutes reproductibles depuis le dépôt public ; ces captures ne sont pas distribuées.
+## Vérifications distinctes
 
-## Limites connues
+Le build produit les modules web, le plugin WordPress, les ressources Worker et les sources des adaptateurs Swift/Kotlin/Capacitor. Les tests de Worker natif ne constituent pas une compilation native ni un essai sur appareil. Swift, Android, lecture complète des vidéos, CSP et caches doivent être vérifiés sur leurs cibles respectives. Cette candidate ne contient pas d’AAR précompilé nouvellement validé.
 
-L’analyse relationnelle enrichie concerne actuellement le français. Anglais et espagnol utilisent des vocabulaires symboliques limités. Les cas synthétiques ne mesurent pas une compréhension générale ni une qualité validée par des utilisateurs indépendants.
-
-La relance réelle **« Tu as une vidéo pour me guider ? »** n’a pas été résolue, bien que la réponse de création de compte joigne déjà sa vidéo. Toutes les formulations conversationnelles ne sont pas couvertes.
-
-Le moteur ne traduit pas automatiquement, n’effectue pas d’opérations sur les comptes et ne consulte pas leur état réel. Une empreinte de traduction protège la capture utilisée, mais ne détecte pas un changement du site sans nouvelle indexation.
-
-Une activation de l’extension sur un WordPress réel, l’exécution du pont Android sur appareil, un essai sur téléphone physique et la lecture complète des vidéos ne sont pas établis par ces contrôles. Validez votre thème, Elementor, les caches, la CSP, les lecteurs et les appareils cibles avant production.
-
-Le corpus réel Pixxle Help et les annotations réservées restent exclus de la distribution communautaire.
+Les tests sur Pixxle Help en production commenceront après mise à jour confirmée des modules et régénération de l’index. Les détails et limites d’extraction figurent dans [le guide bêta 2](BETA2.md).

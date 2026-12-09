@@ -36,7 +36,7 @@ const pageOf=(s:string|undefined)=>{try{const u=new URL(s!);if(!['http:','https:
 // Drift checksum, not a signature or a security boundary. Bind resources as well
 // as text so a media-only update cannot silently reuse an old corpus.
 export function corpusFingerprint(articles:SourceArticle[]):string{
- const data=JSON.stringify(articles.map(a=>({id:a.id,text:a.text,url:a.url,language:a.language,media:a.media??[],links:a.links??[]})));
+ const data=JSON.stringify(articles.map(a=>({id:a.id,text:a.text,url:a.url,language:a.language,...(a.headingPath?{headingPath:a.headingPath}:{}),media:a.media??[],links:a.links??[]})));
  let a=2166136261,b=5381;for(let i=0;i<data.length;i++){a=Math.imul(a^data.charCodeAt(i),16777619);b=Math.imul(b,33)^data.charCodeAt(i);}
  return `drift-v1:${data.length}:${(a>>>0).toString(16)}:${(b>>>0).toString(16)}`;
 }

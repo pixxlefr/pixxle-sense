@@ -8,7 +8,7 @@ SenseKit is a local Swift package without external Swift package dependencies. M
 
 Download and extract the complete release. In Xcode, add its `swift/` directory as a **local package**, then select the `SenseKit` product for the application target. Add your JSON corpus to application resources. Engine scripts are already bundled; no laboratory `build:adapters` command is needed.
 
-For a source build, run `npm ci` and `node release/build.mjs` from the repository root first, then use `releases/sense-1.0.0-beta.1/swift/`.
+For a source build, run `npm ci` and `node release/build.mjs` from the repository root first, then use `releases/sense-1.0.0-beta.2/swift/`.
 
 ```swift
 import SenseKit

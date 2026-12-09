@@ -9,7 +9,8 @@ import {mkdir,cp,copyFile,readFile,writeFile,rm,readdir} from 'node:fs/promises'
 import {resolve,relative,dirname} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-const version='1.0.0-beta.1',root=resolve(`releases/sense-${version}`);
+const {version}=JSON.parse(await readFile('package.json','utf8'));
+const root=resolve(`releases/sense-${version}`);
 const runtime=name=>resolve(`release/runtime/${name}.mjs`);
 const aliases=[{find:/^\.\/engine-session$/,replacement:runtime('engine')},{find:/^\.\/protocol$/,replacement:runtime('bridge')}];
 const widgetPlugin=()=>({name:'sense-beta-runtime',enforce:'pre',

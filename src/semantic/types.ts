@@ -15,6 +15,8 @@ export type EvidenceSpan = {
 /** Each medium illustrates an exact documented passage. */
 export type SourceMedia = {
   kind: 'image' | 'video'; url: string; title: string; alt?: string;
+  /** Explicit resource/caption language, falling back to the containing page. */
+  language?: string;
   playback?: 'native' | 'external';
   targetUrl?: string;
   evidence: EvidenceSpan;
@@ -31,7 +33,7 @@ export type KnowledgeFact = {
   extractor: 'symbolic-fr-0.1';
   confidence: 'explicit' | 'inferred';
 };
-export type SourceArticle = { id: string; text: string; language?: string; url?: string; media?: SourceMedia[]; links?: SourceLink[] };
+export type SourceArticle = { id: string; text: string; language?: string; url?: string; headingPath?: string[]; media?: SourceMedia[]; links?: SourceLink[] };
 export type KnowledgePack = {
   format: 'sense-knowledge-pack/1';
   language: string;
