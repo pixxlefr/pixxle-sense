@@ -1,5 +1,6 @@
-# Pixxle Sense 1.0.0-beta.2 — candidate
+# Pixxle Sense 1.0.0-beta.2
 
+- Clarification de validation avec trois choix radio et filtrage des résumés d’articles associés pour éviter les faux conflits de règles.
 - Extraction structurée partagée entre navigateur et indexeur : CMS, FAQ, listes, tableaux et hiérarchie des titres.
 - Procédures réunissant leurs paragraphes, ressources liées à leurs passages et vidéos triées par langue déclarée.
 - Relances contextuelles FR/EN/ES et contrôles de distribution reproductibles.

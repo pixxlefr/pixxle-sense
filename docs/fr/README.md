@@ -1,6 +1,6 @@
 # Documentation Pixxle Sense
 
-> Candidate bêta 2 : utilisez l’archive locale préparée ou compilez les sources. Elle n’est pas encore publiée sur GitHub. Voir [la migration bêta 2](BETA2.md).
+> Bêta 2 : [télécharger la distribution](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.2). Voir [la migration bêta 2](BETA2.md).
 
 
 **Français** · [English](../en/README.md) · [Présentation du projet](../../README.md)

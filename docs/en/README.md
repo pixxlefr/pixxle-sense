@@ -1,6 +1,6 @@
 # Pixxle Sense documentation
 
-> Beta 2 candidate: use the prepared local archive or build it from source. It has not been published on GitHub yet. See [the beta 2 migration guide](BETA2.md).
+> Beta 2: [download the release](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.2). See [the beta 2 migration guide](BETA2.md).
 
 
 **English** · [Français](../fr/README.md)

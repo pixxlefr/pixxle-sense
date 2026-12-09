@@ -1,6 +1,6 @@
 # Pixxle Sense
 
-> Beta 2 candidate, not published yet. [Migration and validation](docs/en/BETA2.md) · [Migration et vérification](docs/fr/BETA2.md). Build from source or use the prepared local archive.
+> Public beta 2. [Migration and validation](docs/en/BETA2.md) · [Migration et vérification](docs/fr/BETA2.md). [Download the release](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.2).
 
 
 <img src="release/sense-logo.png" width="96" height="96" alt="Pixxle Sense">
@@ -17,7 +17,7 @@ Pixxle Sense indexes public documentation and provides source-backed answers, pr
 
 ## Try the beta
 
-Use the prepared **1.0.0-beta.2** candidate archive, or run `npm ci` and `npm run build` from source to create it. Extract the archive, then serve its folder:
+Download **sense-1.0.0-beta.2.zip** from the [beta 2 release](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.2), or run `npm ci` and `npm run build` from source to create it. Extract the archive, then serve its folder:
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1

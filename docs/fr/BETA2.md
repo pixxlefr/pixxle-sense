@@ -2,7 +2,7 @@
 
 [Documentation](README.md) · [English](../en/BETA2.md)
 
-Candidate locale du 9 décembre 2026. La bêta 1 reste conservée ; cette candidate n’est pas encore publiée sur GitHub.
+Bêta 2 publique, préparée le 9 décembre 2026. La bêta 1 reste disponible. [Télécharger la bêta 2](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.2).
 
 ## Améliorations
 
@@ -34,7 +34,7 @@ node indexer/sense-index.mjs https://help.pixxle.io/ --url https://help.pixxle.i
 5. Si le site charge directement les modules, remplacez **tout** le dossier `web/`, y compris `assets/` et les Workers. Si vous utilisez réellement l’extension WordPress, remplacez l’extension avec `wordpress/sense-local-1.0.0-beta.2.zip` à la place. Ne combinez pas des fichiers de versions différentes.
 6. Transférez tout le dossier `sense-index/` à l’emplacement existant, avec `languages.json`, `fr/`, `en/` et les autres langues générées. Gardez l’attribut `index` actuel si son URL ne change pas.
 7. Purgez les caches des modules, Workers et JSON, y compris le CDN et un éventuel service worker. Rechargez la page dans une nouvelle session.
-8. Confirmez que la mise à jour est terminée : les essais sur le site en production pourront alors commencer. Aucun déploiement sur Pixxle Help n’a été effectué pendant la préparation locale.
+8. Testez le déploiement mis à jour avec la liste de vérification. Remplacer les fichiers locaux ne les déploie pas sur votre site.
 
 ## Limites
 

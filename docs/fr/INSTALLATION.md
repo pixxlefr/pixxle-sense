@@ -1,6 +1,6 @@
 # Installation et démarrage — Pixxle Sense 1.0.0-beta.2
 
-> Candidate bêta 2 : utilisez l’archive locale préparée ou compilez les sources. Elle n’est pas encore publiée sur GitHub. Voir [la migration bêta 2](BETA2.md).
+> Bêta 2 : [télécharger la distribution](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.2). Voir [la migration bêta 2](BETA2.md).
 
 
 [Documentation](README.md) · [English](../en/INSTALLATION.md)
@@ -16,8 +16,8 @@ Il n’y a pas de compte Pixxle Sense, de clé API ou de serveur de réponses à
 
 ## 2. Télécharger la bonne archive
 
-1. Obtenez l’archive candidate bêta 2 fournie par le mainteneur, ou compilez les sources (dernière section de ce guide). Les versions publiées sont sur [GitHub Releases](https://github.com/pixxlefr/pixxle-sense/releases).
-2. Utilisez **`sense-1.0.0-beta.2.zip`**, la distribution complète candidate. Les liens automatiques « Source code » correspondent au dépôt à compiler, pas à la distribution prête à intégrer.
+1. Ouvrez la [release bêta 2](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.2) et téléchargez l’archive dans **Assets**, ou compilez les sources (dernière section de ce guide).
+2. Utilisez **`sense-1.0.0-beta.2.zip`**, la distribution complète. Les liens automatiques « Source code » correspondent au dépôt à compiler, pas à la distribution prête à intégrer.
 3. Décompressez le ZIP et ouvrez le dossier qui contient directement `index.html`, `web/`, `indexer/` et `core/`.
 4. Ouvrez un terminal **dans ce dossier**. Toutes les commandes suivantes, sauf indication contraire, partent de là. Si nécessaire, tapez `cd `, puis faites glisser le dossier dans le terminal et validez.
 

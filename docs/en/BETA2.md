@@ -2,7 +2,7 @@
 
 [Documentation](README.md) · [Français](../fr/BETA2.md)
 
-Local candidate prepared on 9 December 2026. Beta 1 is preserved; this candidate has not been published on GitHub yet.
+Public beta 2, prepared on 9 December 2026. Beta 1 remains available. [Download beta 2](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.2).
 
 ## Improvements
 
@@ -34,7 +34,7 @@ node indexer/sense-index.mjs https://help.pixxle.io/ --url https://help.pixxle.i
 5. For direct module integration, replace the **entire** `web/` directory, including `assets/` and Workers. If the site actually uses the WordPress plugin, replace that plugin with `wordpress/sense-local-1.0.0-beta.2.zip` instead. Do not mix versions.
 6. Upload the entire `sense-index/` output to the existing index location, preserving `languages.json`, `fr/`, `en/` and any other generated language directories. Keep the existing `index` attribute if its URL is unchanged.
 7. Purge module, Worker and JSON caches, including CDN and any service worker. Reload in a fresh session.
-8. Confirm completion so production tests can begin. Preparation of this local candidate has not deployed anything to Pixxle Help.
+8. Test the updated deployment using the verification checklist. Replacing local files does not deploy them to your website.
 
 ## Limits
 

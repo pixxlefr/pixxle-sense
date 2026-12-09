@@ -1,5 +1,6 @@
-# Pixxle Sense 1.0.0-beta.2 — candidate
+# Pixxle Sense 1.0.0-beta.2
 
+- Validation clarification with three radio choices and filtering of related-article summaries to avoid false rule conflicts.
 - Shared structured extraction for browser and indexer: CMS content, FAQ, lists, tables and heading hierarchy.
 - Complete procedure sections, passage-scoped resources and videos filtered by declared language.
 - Contextual FR/EN/ES follow-ups and reproducible distribution checks.

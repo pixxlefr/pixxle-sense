@@ -2,7 +2,7 @@
 
 [Documentation](README.md) · [English](../en/VERIFICATION.md)
 
-Candidate locale préparée le 9 décembre 2026. Aucune publication GitHub ni mise à jour de Pixxle Help n’est incluse dans cette préparation.
+Bêta 2 préparée le 9 décembre 2026. Les vérifications et leurs limites sont détaillées ci-dessous.
 
 ## Contrôles reproductibles
 
@@ -24,8 +24,8 @@ Le chat local a été vérifié dans le navigateur sur le corpus réel : procéd
 
 ## Vérifications distinctes
 
-Le build produit les modules web, le plugin WordPress, les ressources Worker et les sources des adaptateurs Swift/Kotlin/Capacitor. Les tests de Worker natif ne constituent pas une compilation native ni un essai sur appareil. Swift, Android, lecture complète des vidéos, CSP et caches doivent être vérifiés sur leurs cibles respectives. Cette candidate ne contient pas d’AAR précompilé nouvellement validé.
+Le build produit les modules web, le plugin WordPress, les ressources Worker et les sources des adaptateurs Swift/Kotlin/Capacitor. Les tests de Worker natif ne constituent pas une compilation native ni un essai sur appareil. Swift, Android, lecture complète des vidéos, CSP et caches doivent être vérifiés sur leurs cibles respectives. Cette version ne contient pas d’AAR précompilé nouvellement validé.
 
-Les tests sur Pixxle Help en production commenceront après mise à jour confirmée des modules et régénération de l’index. Les détails et limites d’extraction figurent dans [le guide bêta 2](BETA2.md).
+Pixxle Help en production a été retesté le 9 décembre 2026 avec les modules corrigés (151 pages FR, 104 pages EN). Les parcours FR/EN testés passent : choix de validation, relances, changement de sujet, procédures de compte, lecteurs vidéo dans la bonne langue, liens des boutiques et refus hors domaine. L’espagnol n’était pas disponible dans le sélecteur de production. Certains libellés configurés et la légende vidéo restent français en mode anglais. La lecture complète et l’affichage mobile n’ont pas été vérifiés. Les détails et limites d’extraction figurent dans [le guide bêta 2](BETA2.md).
 
-Le correctif a été testé localement avec l’index FR effectivement publié : demande de validation, sélection radio et réponse sourcée. Sept contrôles supplémentaires couvrent les cartes associées, les trois choix FR/EN/ES, la conservation des vraies contradictions et le changement de sujet. Le site en production doit encore recevoir ces fichiers corrigés.
+Le correctif a été testé localement avec l’index FR effectivement publié : demande de validation, sélection radio et réponse sourcée. Sept contrôles supplémentaires couvrent les cartes associées, les trois choix FR/EN/ES, la conservation des vraies contradictions et le changement de sujet. Ces fichiers corrigés ont ensuite été vérifiés en production.
