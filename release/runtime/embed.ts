@@ -7,7 +7,7 @@ import {appendPublisherSignature} from './publisher.mjs';
 import {startWordReveal} from './word-reveal.mjs';
 import {normalizeBranding,brandingCss,designCss} from './branding.mjs';
 import {conversationLayoutCss} from './conversation-layout.mjs';
-import {clarificationChoices,appendClarification,disableClarifications,clarificationCss} from '../../chat-clarification.mjs';
+import {clarificationChoices,appendClarification,appendClarificationGuides,disableClarifications,clarificationCss} from '../../chat-clarification.mjs';
 import { collectSiteContext } from '../../src/web/site-context';
 import type { SiteContextOptions } from '../../src/web/site-context';
 import {createWorkerConversation} from './client.mjs';
@@ -178,12 +178,15 @@ export async function mountSiteAssistant(options:SiteAssistantOptions={}) {
     try{const {value:result}=await bot.ask(question);if(destroyed||current!==revision)return;let answer=result.answer;
     const fact=context.pack.facts.find(f=>f.evidence.quote===answer&&result.evidence.some(e=>e.fact.evidence.source===f.evidence.source&&e.fact.evidence.start===f.evidence.start));
     if(result.status==='answered'&&result.diagnostics.language==='fr'&&fact){try{answer=realizeProcedure({fact,context:'first_contact'}).answer;}catch{/* Preserve unsupported source wording. */}}
-    const clarification=clarificationChoices(result);
+    const clarification=clarificationChoices(result,context.pack.articles,doc.URL);
     const message=post('');
     if(clarification){
       appendAnswerLayout(message,clarification.prompt);
-      appendClarification(message,clarification,(choice:string)=>void submitQuestion(choice));
-      message.querySelector('legend')!.textContent=ui.choose;message.querySelector('button')!.textContent=ui.show;
+      if(clarification.choices.length){
+        appendClarification(message,clarification,(choice:string)=>void submitQuestion(choice));
+        message.querySelector('legend')!.textContent=ui.choose;message.querySelector('button')!.textContent=ui.show;
+      }
+      appendClarificationGuides(message,clarification.guides,host.lang,!clarification.choices.length);
       thread.scrollTop=message.offsetTop-16;return;
     }
     const answerNodes=appendAnswerLayout(message,answer,answerTitle({...result,evidence:result.diagnostics.procedureVideo?result.evidence.filter(e=>!result.media.some(m=>JSON.stringify(m.evidence)===JSON.stringify(e.fact.evidence))):result.evidence}));

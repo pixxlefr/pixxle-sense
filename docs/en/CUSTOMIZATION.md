@@ -181,3 +181,7 @@ WordPress:
 JavaScript: pass `fontFamily: 'Nunito, sans-serif'` to `mountSiteAssistant`.
 
 The site must already load Nunito through its stylesheet or a page-level `@font-face` declaration. SENSE never downloads fonts automatically. If Nunito is unavailable, the browser falls back to `sans-serif`. You can host the font files on your own server; no external service is required. The setting applies to responses, headings, fields and buttons; it does not change text inside images or external video players.
+
+## Clarification requests
+
+When a response asks for clarification, radio choices remain available for distinct topics. Source pages are also directly accessible. If several passages share the same heading, SENSE displays deduplicated links to the matching pages, with their paths to distinguish them. A broad request may still need a more specific written question.

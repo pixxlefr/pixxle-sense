@@ -206,3 +206,7 @@ WordPress :
 JavaScript : `fontFamily: 'Nunito, sans-serif'` dans les options de `mountSiteAssistant`.
 
 Nunito doit déjà être chargée par le site via sa feuille de style ou une déclaration `@font-face` au niveau de la page. SENSE ne télécharge aucune police automatiquement. Si elle est absente, le navigateur utilise `sans-serif`. Vous pouvez héberger vos fichiers de police sur votre propre serveur ; aucun service externe n’est nécessaire. Le réglage s’applique aux réponses, titres, champs et boutons ; il ne modifie pas les textes intégrés aux images et lecteurs vidéo externes.
+
+## Demandes de précision
+
+Lorsqu’une réponse demande de préciser la situation, les choix radio restent disponibles si les sujets sont distincts. Les pages sources sont aussi accessibles directement. Si plusieurs passages portent le même titre, SENSE affiche les liens des pages correspondantes sans doublons, avec leur chemin pour les distinguer. Une demande trop générale peut toujours nécessiter une précision écrite.
