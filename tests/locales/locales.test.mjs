@@ -56,7 +56,7 @@ test('English session responds from English evidence and keeps English fallback 
  const next=session({id:3,type:'ask',question:'?'}).value;assert.equal(next.diagnostics.language,'en');assert.equal(next.diagnostics.relational.graph,null);
 });
 test('shipped CLI creates an English-only assistance corpus from a French capture and preserves the previous output on invalid import',async()=>{
- const dir=await mkdtemp(join(tmpdir(),'sense-locales-'));const cli=resolve('releases/sense-1.0.0-beta.4/indexer/sense-index.mjs');
+ const dir=await mkdtemp(join(tmpdir(),'sense-locales-'));const cli=resolve('releases/sense-1.0.0-beta.5/indexer/sense-index.mjs');
  try{
   const source=join(dir,'source.json'),out=join(dir,'out');await writeFile(source,JSON.stringify(fixture()));
   execFileSync(process.execPath,[cli,'--from-index',source,'--out',out,'--translation-template','en']);
@@ -70,7 +70,7 @@ test('shipped CLI creates an English-only assistance corpus from a French captur
 });
 
 test('shipped portable conversation uses English evidence and language',async()=>{
- const core=await import('../../releases/sense-1.0.0-beta.4/core/sense-core.js');
+ const core=await import('../../releases/sense-1.0.0-beta.5/core/sense-core.js');
  const pack=core.compileKnowledgePack([{...en,language:'en'}],'en');
  const chat=core.createConversation(pack,{contentCorpus:core.compileContentCorpus(pack.articles)});
  const answer=chat.ask('How do I create an account?');assert.equal(answer.status,'answered');assert.equal(answer.diagnostics.language,'en');assert.ok(answer.evidence.every(e=>e.fact.evidence.source===en.id));assert.match(answer.answer,/Create account/);

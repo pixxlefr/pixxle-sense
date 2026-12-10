@@ -1,5 +1,11 @@
 # Pixxle Sense 1.0.0-beta.4
 
+## 1.0.0-beta.5 — 2026-12-10
+
+- Improve action/object ranking and download follow-ups without discarding explicit site/product terms.
+- Add optional chat bubbles, message colors, radius, spacing and width for HTML, JavaScript and WordPress.
+- Preserve existing indexes, themes, rich responses and cross-section access.
+
 - General multilingual index with URL branches and content-link relationships.
 - Automatic current-page preference for equally relevant answers; cross-section sources remain searchable.
 - Compatible legacy indexes, explicit scopes, media, links, clarification choices and existing adapters.

@@ -1,6 +1,6 @@
-# Installation and getting started — Pixxle Sense 1.0.0-beta.4
+# Installation and getting started — Pixxle Sense 1.0.0-beta.5
 
-> Beta 4: [download the release](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.4). See [the beta 4 migration guide](BETA4.md).
+> Beta 5: [download the release](https://github.com/pixxlefr/pixxle-sense/releases). See [the beta 5 migration guide](BETA5.md).
 
 
 [Documentation](README.md) · [Français](../fr/INSTALLATION.md)
@@ -14,8 +14,8 @@ No Pixxle Sense account, API key or answer server is required. This beta does no
 
 ## 2. Download the correct archive
 
-1. Open the [beta 4 release](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.4) and download the archive under **Assets**, or build from source (last section of this guide).
-2. Use **`sense-1.0.0-beta.4.zip`**, the complete distribution. The automatic “Source code” links contain sources to build, rather than ready-to-embed bundles.
+1. Open the [beta 5 release](https://github.com/pixxlefr/pixxle-sense/releases) and download the archive under **Assets**, or build from source (last section of this guide).
+2. Use **`sense-1.0.0-beta.5.zip`**, the complete distribution. The automatic “Source code” links contain sources to build, rather than ready-to-embed bundles.
 3. Extract the ZIP. Open the folder containing `index.html`, `web/`, `indexer/` and `core/` directly.
 4. Open a terminal **in that folder**. All commands below start there unless stated otherwise. To change directories, type `cd ` followed by the folder’s path; quote paths containing spaces.
 
@@ -210,7 +210,7 @@ npm run build
 npm test
 ```
 
-The result is `releases/sense-1.0.0-beta.4/` and its ZIP. Continue at step 3 from that generated directory. For the rebuildable source included in the complete release, enter `source/`, run `npm ci`, then `node release/build.mjs`.
+The result is `releases/sense-1.0.0-beta.5/` and its ZIP. Continue at step 3 from that generated directory. For the rebuildable source included in the complete release, enter `source/`, run `npm ci`, then `node release/build.mjs`.
 
 `node release/build.mjs --native` additionally requires macOS, Swift tools, JDK 17 and Android SDK 35 with `ANDROID_HOME` configured. Without it, the Android AAR is not built.
 
@@ -224,4 +224,4 @@ This is a recommendation, not an additional Apache 2.0 licence condition. Hiding
 
 ## Category indexes and crawl errors
 
-Use the general `/sense-index/languages.json` on every page for automatic section preference without restricting access to other documents. Explicit `--scope` remains available for restricted indexes. See [beta 4 migration](BETA4.md).
+Use the general `/sense-index/languages.json` on every page for automatic section preference without restricting access to other documents. Explicit `--scope` remains available for restricted indexes. See [beta 5 migration](BETA5.md).

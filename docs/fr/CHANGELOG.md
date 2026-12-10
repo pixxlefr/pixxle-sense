@@ -1,5 +1,11 @@
 # Pixxle Sense 1.0.0-beta.4
 
+## 1.0.0-beta.5 — 10 décembre 2026
+
+- Amélioration du classement action/objet et des relances de téléchargement.
+- Bulles, couleurs, arrondi, espacement et largeur configurables en HTML, JavaScript et WordPress.
+- Compatibilité des index, thèmes, réponses riches et accès inter-rubriques conservée.
+
 - Index général multilingue conservant les branches d’URL et les relations entre liens de contenu.
 - Préférence automatique pour la page courante entre réponses aussi pertinentes ; les sources transversales restent accessibles.
 - Compatibilité des anciens index, scopes explicites, médias, liens, choix de clarification et adaptateurs conservés.

@@ -45,7 +45,7 @@ test('shipped CLI writes root and scoped manifests, reports HTTP errors and pres
  if(!['/fr/help','/en/help'].includes(req.url)){res.writeHead(404);res.end();return;}
  const lang=req.url.startsWith('/en')?'en':'fr';res.writeHead(200,{'content-type':'text/html'});res.end(`<html lang="${lang}"><main><h1>${lang==='fr'?'Créer un compte':'Create an account'}</h1><p>${lang==='fr'?'Ouvrez le compte.':'Open the account.'}</p><a href="/missing">Broken link</a></main></html>`);
  });await new Promise(r=>server.listen(0,'127.0.0.1',r));const root=`http://127.0.0.1:${server.address().port}`;
- const execute=args=>new Promise(resolve=>{const c=spawn(process.execPath,['releases/sense-1.0.0-beta.4/indexer/sense-index.mjs',...args]);let text='';c.stdout.on('data',b=>text+=b);c.stderr.on('data',b=>text+=b);c.on('close',code=>resolve({code,text}));});
+ const execute=args=>new Promise(resolve=>{const c=spawn(process.execPath,['releases/sense-1.0.0-beta.5/indexer/sense-index.mjs',...args]);let text='';c.stdout.on('data',b=>text+=b);c.stderr.on('data',b=>text+=b);c.on('close',code=>resolve({code,text}));});
  try{
  const result=await execute([root+'/fr/help','--url',root+'/en/help','--scope','catalog=/fr/help','--scope','catalog=/en/help','--no-sitemap','--delay-ms','0','--out',dir]);assert.equal(result.code,0,result.text);
  for(const path of ['languages.json','apps/catalog/languages.json']){const m=JSON.parse(await readFile(join(dir,path),'utf8'));for(const target of Object.values(m.indexes))assert.ok(JSON.parse(await readFile(resolve(dir,path,'..',target),'utf8')).pack.articles.length);}

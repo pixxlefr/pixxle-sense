@@ -13,7 +13,7 @@ import {join,resolve} from 'node:path';
 import {spawn} from 'node:child_process';
 import {extractMultilingualHtml} from '../../src/indexing/multilingual-html.ts';
 import {interfaceMessages} from '../../release/runtime/messages.mjs';
-const root=resolve(process.env.SENSE_RELEASE_ROOT||'releases/sense-1.0.0-beta.4');
+const root=resolve(process.env.SENSE_RELEASE_ROOT||'releases/sense-1.0.0-beta.5');
 const execute=args=>new Promise(resolve=>{const p=spawn(process.execPath,[join(root,'indexer/sense-index.mjs'),...args]);let text='';p.stdout.on('data',b=>text+=b);p.stderr.on('data',b=>text+=b);p.on('close',code=>resolve({code,text}));});
 const rows={fr:{title:'Créer un compte',body:'Pour créer un compte, ouvrez l’application et cliquez sur Créer un compte.',question:'Comment créer un compte ?',follow:'Et pour créer le compte ?',word:'Créer un compte',clarify:'Sur quel sujet'},en:{title:'Create an account',body:'To create an account, open the application and select Create account.',question:'How do I create an account?',follow:'And how do I create the account?',word:'Create account',clarify:'What would'},es:{title:'Crear una cuenta',body:'Para crear una cuenta, abra la aplicación y pulse Crear cuenta.',question:'¿Cómo crear una cuenta?',follow:'¿Y cómo crear la cuenta?',word:'Crear cuenta',clarify:'¿Sobre qué'}};
 async function worker(path){

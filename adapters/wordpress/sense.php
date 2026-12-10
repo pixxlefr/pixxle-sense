@@ -58,7 +58,7 @@ function pixxle_sense_brand_url($value) {
 function pixxle_sense_shortcode($attributes = array()) {
     if (is_admin() || is_feed()) { return ''; }
     $provided = $attributes;
-    $attributes = shortcode_atts(array('lang' => 'auto', 'title' => 'Pixxle Sense · Aide', 'subject' => '', 'index' => '', 'root' => '', 'logo' => '', 'logo_alt' => '', 'subtitle' => '', 'welcome' => 'Posez une question sur le contenu de ce site.', 'placeholder' => 'Posez votre question…', 'brand' => 'Pixxle Sense', 'brand_url' => '', 'branding' => 'true', 'font_family' => '', 'accent' => '#53ddae', 'theme' => 'dark', 'design' => 'modern', 'background' => '', 'color' => '', 'presentation' => 'chat', 'display' => 'inline', 'appearance' => '', 'button_label' => 'Demander à Pixxle Sense', 'response_mode' => 'instant'), $attributes, 'sense_assistant');
+    $attributes = shortcode_atts(array('lang' => 'auto', 'title' => 'Pixxle Sense · Aide', 'subject' => '', 'index' => '', 'root' => '', 'logo' => '', 'logo_alt' => '', 'subtitle' => '', 'welcome' => 'Posez une question sur le contenu de ce site.', 'placeholder' => 'Posez votre question…', 'brand' => 'Pixxle Sense', 'brand_url' => '', 'branding' => 'true', 'chat_style' => 'auto', 'bubble_radius' => '22', 'message_gap' => '16', 'conversation_width' => '800', 'user_bubble_color' => '', 'user_text_color' => '', 'answer_bubble_color' => '', 'answer_text_color' => '', 'font_family' => '', 'accent' => '#53ddae', 'theme' => 'dark', 'design' => 'modern', 'background' => '', 'color' => '', 'presentation' => 'chat', 'display' => 'inline', 'appearance' => '', 'button_label' => 'Demander à Pixxle Sense', 'response_mode' => 'instant'), $attributes, 'sense_assistant');
     $index = pixxle_sense_index_url($attributes['index']);
     if ($index === false) {
         return '<p role="status">' . esc_html__('Pixxle Sense : utilisez une URL d’index HTTP(S) sur le même domaine que ce site.', 'sense-local') . '</p>';
@@ -75,6 +75,14 @@ function pixxle_sense_shortcode($attributes = array()) {
         'brandingText' => sanitize_text_field($attributes['brand']),
         'brandingUrl' => pixxle_sense_brand_url($attributes['brand_url']),
         'showBranding' => !in_array(strtolower(trim((string) $attributes['branding'])), array('false', '0', 'off', 'no'), true),
+        'chatStyle' => sanitize_text_field($attributes['chat_style']),
+        'bubbleRadius' => sanitize_text_field($attributes['bubble_radius']),
+        'messageGap' => sanitize_text_field($attributes['message_gap']),
+        'conversationWidth' => sanitize_text_field($attributes['conversation_width']),
+        'userBubbleColor' => sanitize_text_field($attributes['user_bubble_color']),
+        'userTextColor' => sanitize_text_field($attributes['user_text_color']),
+        'answerBubbleColor' => sanitize_text_field($attributes['answer_bubble_color']),
+        'answerTextColor' => sanitize_text_field($attributes['answer_text_color']),
         'fontFamily' => sanitize_text_field($attributes['font_family']),
         'accentColor' => preg_match('/^#[0-9a-f]{3}([0-9a-f]{3})?$/i', $attributes['accent']) ? $attributes['accent'] : '#53ddae',
         'theme' => $attributes['theme'] === 'light' ? 'light' : 'dark',

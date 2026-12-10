@@ -1,3 +1,13 @@
+# Verification — 1.0.0-beta.5
+
+10 December 2026: complete distribution build, TypeScript, attribution headers and PHP syntax passed. 75 automated tests passed, zero failed, one historical test skipped. Sixteen regression cases passed against unchanged copies of the live Pixxle Help FR/EN indexes. Spanish uses synthetic controls; no Spanish production index was available.
+
+Browser checks: search with radio clarification, English account creation followed by download/store links, modern/glass bubbles and word-by-word display were tested locally with real indexes. On help.pixxle.io, bubbles, colors, 800 px width, Nunito and the explicitly requested Business Manager login procedure were verified. A general question may offer clarification across applications: the chat retains access to all documentation.
+
+No new complete crawl or native compilation was run for this update. Native resources were rebuilt; physical devices and actual video playback require separate checks. Regression and synthetic controls are not independent human validation or evidence of general comprehension. Existing indexes remain compatible.
+
+## Previous verification
+
 # Verification and known limits — 1.0.0-beta.4
 
 [Documentation](README.md) · [Français](../fr/VERIFICATION.md)

@@ -185,3 +185,34 @@ The site must already load Nunito through its stylesheet or a page-level `@font-
 ## Clarification requests
 
 When a response asks for clarification, radio choices remain available for distinct topics. Source pages are also directly accessible. If several passages share the same heading, SENSE displays deduplicated links to the matching pages, with their paths to distinguish them. A broad request may still need a more specific written question.
+
+## Chat bubbles and layout (beta 5)
+
+These options complement light/dark themes and the `modern`/`glass` designs. Omit `chat-style` to preserve the previous appearance.
+
+```html
+<sense-assistant
+  index="/sense-index/languages.json"
+  appearance="search" theme="light" design="modern"
+  font-family="Nunito, sans-serif"
+  chat-style="bubbles" bubble-radius="22" message-gap="16"
+  conversation-width="800"
+  user-bubble-color="#ede9fe" user-text-color="#452475"
+  answer-bubble-color="#ffffff" answer-text-color="#172131"
+  response-mode="word">
+</sense-assistant>
+```
+
+- `chat-style`: `auto` (compatibility), `bubbles`, or `plain` (no message background).
+- `bubble-radius`: bubble corner radius, 0–40 pixels.
+- `message-gap`: vertical message margin, 8–40 pixels.
+- `conversation-width`: maximum width, 480–1200 pixels; small screens remain fluid.
+- All four colors accept `#RGB` or `#RRGGBB`. Choose sufficient text/background contrast. An explicit color is opaque, including with the glass design; omit it to retain the theme palette.
+
+WordPress:
+
+```text
+[sense_assistant index="/sense-index/languages.json" appearance="search" theme="light" chat_style="bubbles" bubble_radius="22" message_gap="16" conversation_width="800" user_bubble_color="#ede9fe" user_text_color="#452475" answer_bubble_color="#ffffff" answer_text_color="#172131"]
+```
+
+JavaScript API: pass the camelCase equivalents (`chatStyle`, `bubbleRadius`, `messageGap`, `conversationWidth`, `userBubbleColor`, `userTextColor`, `answerBubbleColor`, `answerTextColor`) to `mountSiteAssistant`. The site must already load the chosen font. Styles remain isolated in Shadow DOM. Indexing and answers are independent of presentation.

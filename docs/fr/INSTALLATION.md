@@ -1,6 +1,6 @@
-# Installation et démarrage — Pixxle Sense 1.0.0-beta.4
+# Installation et démarrage — Pixxle Sense 1.0.0-beta.5
 
-> Bêta 4 : [télécharger la distribution](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.4). Voir [la migration bêta 4](BETA4.md).
+> Bêta 5 : [télécharger la distribution](https://github.com/pixxlefr/pixxle-sense/releases). Voir [la migration bêta 5](BETA5.md).
 
 
 [Documentation](README.md) · [English](../en/INSTALLATION.md)
@@ -16,8 +16,8 @@ Il n’y a pas de compte Pixxle Sense, de clé API ou de serveur de réponses à
 
 ## 2. Télécharger la bonne archive
 
-1. Ouvrez la [release bêta 4](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.4) et téléchargez l’archive dans **Assets**, ou compilez les sources (dernière section de ce guide).
-2. Utilisez **`sense-1.0.0-beta.4.zip`**, la distribution complète. Les liens automatiques « Source code » correspondent au dépôt à compiler, pas à la distribution prête à intégrer.
+1. Ouvrez la [release bêta 5](https://github.com/pixxlefr/pixxle-sense/releases) et téléchargez l’archive dans **Assets**, ou compilez les sources (dernière section de ce guide).
+2. Utilisez **`sense-1.0.0-beta.5.zip`**, la distribution complète. Les liens automatiques « Source code » correspondent au dépôt à compiler, pas à la distribution prête à intégrer.
 3. Décompressez le ZIP et ouvrez le dossier qui contient directement `index.html`, `web/`, `indexer/` et `core/`.
 4. Ouvrez un terminal **dans ce dossier**. Toutes les commandes suivantes, sauf indication contraire, partent de là. Si nécessaire, tapez `cd `, puis faites glisser le dossier dans le terminal et validez.
 
@@ -212,7 +212,7 @@ npm run build
 npm test
 ```
 
-La distribution est produite dans `releases/sense-1.0.0-beta.4/`, avec son ZIP à côté. Reprenez l’étape 3 depuis ce dossier. Pour reconstruire depuis les sources incluses dans le ZIP complet, placez-vous dans son dossier `source/` et exécutez `npm ci`, puis `node release/build.mjs`.
+La distribution est produite dans `releases/sense-1.0.0-beta.5/`, avec son ZIP à côté. Reprenez l’étape 3 depuis ce dossier. Pour reconstruire depuis les sources incluses dans le ZIP complet, placez-vous dans son dossier `source/` et exécutez `npm ci`, puis `node release/build.mjs`.
 
 Le mode `node release/build.mjs --native` requiert aussi macOS, les outils Swift, JDK 17 et Android SDK 35 (`ANDROID_HOME` configuré). Sans ce mode, l’AAR Android n’est pas construit.
 
@@ -226,4 +226,4 @@ Il s’agit d’une recommandation, pas d’une condition supplémentaire à Apa
 
 ## Index par rubrique et erreurs de crawl
 
-Utilisez l’index général `/sense-index/languages.json` sur toutes les pages : la rubrique courante est privilégiée sans exclure les autres documents. `--scope` reste disponible pour les index restreints. Voir [la migration bêta 4](BETA4.md).
+Utilisez l’index général `/sense-index/languages.json` sur toutes les pages : la rubrique courante est privilégiée sans exclure les autres documents. `--scope` reste disponible pour les index restreints. Voir [la migration bêta 5](BETA5.md).

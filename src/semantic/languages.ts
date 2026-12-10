@@ -60,6 +60,15 @@ const es: LanguageAdapter = {
 };
 export const defaultLanguageAdapters: readonly LanguageAdapter[] = [fr,en,es];
 
+
+/** Conversation-only vocabulary evolves independently of persisted corpus terms.
+ * Existing published indexes keep their strict derived-data validation. */
+export const conversationLanguageAdapters:readonly LanguageAdapter[]=defaultLanguageAdapters.map(a=>({...a,
+ stop:a.stop+(a.id==='en'?' where':a.id==='es'?' donde':''),
+ reference:a.id==='en'?/\b(and|then|it|its|them|there|this|that|those)\b/:a.id==='fr'?/\b(et|donc|dessus|cela|ceci|cet|cette|le|la|les|l|en|y)\b/:/\b(y|entonces|lo|la|los|las|eso|ahi|esta|este)\b/,
+ concepts:{...a.concepts,download:a.id==='fr'?['telecharger','telechargement','installer','installation','installez']:a.id==='en'?['download','downloading','install','installing','installation']:['descargar','descarga','descargue','instalar','instalacion','instale']}
+}));
+
 export function languageOf(text: string, adapters: readonly LanguageAdapter[], fallback = 'fr'): LanguageAdapter {
   const input = words(text);
   const raw = new Set(text.normalize('NFC').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []);
@@ -91,5 +100,5 @@ export function analyzeText(text: string, adapters: readonly LanguageAdapter[], 
     ?? (concepts.includes('reason') ? 'reason' : concepts.includes('overview') ? 'overview' : concepts.includes('delay') ? 'delay' : concepts.includes('price') ? 'cost' : concepts.includes('quantity') ? 'quantity' : concepts.some(c=>actions.has(c)) ? 'procedure' : 'lookup');
   return { concepts, intent, referential: language.reference.test(n), confirm:language.confirmation.test(n), deny:language.denial.test(n) };
 }
-export const actions = new Set(['export','add','find','edit','delete','invite','open','cancel','login']);
+export const actions = new Set(['download','export','add','find','edit','delete','invite','open','cancel','login']);
 export const questionConcepts = new Set(['delay','quantity','price','overview','reason']);

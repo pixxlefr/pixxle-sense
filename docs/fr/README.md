@@ -1,13 +1,13 @@
 # Documentation Pixxle Sense
 
-> Bêta 4 : [télécharger la distribution](https://github.com/pixxlefr/pixxle-sense/releases/tag/v1.0.0-beta.4). Voir [la migration bêta 4](BETA4.md).
+> Bêta 5 publique. Voir [la migration bêta 5](BETA5.md).
 
 
 **Français** · [English](../en/README.md) · [Présentation du projet](../../README.md)
 
 Pixxle présente **SENSE**, un projet de l’équipe **Pixxle Developer** destiné aux développeurs qui souhaitent intégrer une assistance conversationnelle locale dans leurs sites et applications, à partir de leurs propres contenus, sans LLM ni API de réponse externe.
 
-Ces guides concernent **1.0.0-beta.4** :
+Ces guides concernent **1.0.0-beta.5** :
 
 - [Installation et démarrage pas à pas](INSTALLATION.md) : essayer la démonstration, créer un index, installer le chat et vérifier le résultat.
 - [Personnalisation](CUSTOMIZATION.md) : barre de recherche, bouton, modal, mot à mot, thèmes, couleurs et identité.
@@ -31,4 +31,4 @@ Nous vous conseillons de conserver la signature **Pixxle Sense [logo Pixxle] —
 
 Il s’agit d’une recommandation, pas d’une condition supplémentaire à Apache 2.0. Le masquage du pied de page reste possible ; les obligations de conservation des mentions légales prévues par la licence restent applicables.
 
-[Bêta 4 : améliorations et mise à jour](BETA4.md)
+[Bêta 5 : améliorations et mise à jour](BETA5.md)

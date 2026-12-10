@@ -12,7 +12,7 @@ import {SupportSituationReasoner, understandSupportSituation} from './support-si
 import type {SupportSituation, SupportReasoning} from './support-situation';
 import { definitionRequest, definitionSentence, requirementReason } from './definitions';
 import type { KnowledgeFact, KnowledgePack, SourceLink, SourceMedia } from './types';
-import { actions, analyzeText, defaultLanguageAdapters, languageOf, normalizeText, questionConcepts, words } from './languages';
+import { actions, analyzeText, conversationLanguageAdapters, languageOf, normalizeText, questionConcepts, words } from './languages';
 import type { Intent, LanguageAdapter } from './languages';
 
 type Passage = {
@@ -47,6 +47,7 @@ const supportsIntent = (passage: IndexedPassage, intent: Intent) => {
   if (intent === 'delay') return has('minute','hour','day','delay');
   if (intent === 'cost') return has('free','price','cost');
   if (intent === 'quantity') return has('quantity') || /chaque|each|cada|moins de|less than|menos de|\d/.test(normalizeText(passage.fact.evidence.quote));
+  if (intent === 'procedure' && passage.titleTerms.includes('download')) return true;
   if (intent === 'procedure') return /(?:^|\s)1\.\s*\p{L}.*(?:\s)2\.\s*\p{L}/u.test(passage.fact.evidence.quote) || has('must','then','open') || /il faut|you need|hay que|reduisez/.test(normalizeText(passage.fact.evidence.quote));
   return true;
 };
@@ -70,7 +71,7 @@ export class SemanticConversation {
   private supportSituation?:SupportSituation;
   private readonly supportReasoner:SupportSituationReasoner;
   constructor(private readonly pack: KnowledgePack, private readonly options: ConversationOptions = {}) {
-    this.adapters = options.languageAdapters ?? defaultLanguageAdapters;
+    this.adapters = options.languageAdapters ?? conversationLanguageAdapters;
     if (!this.adapters.length) throw new Error('SENSE requires at least one language adapter.');
     this.lastLanguage = this.adapters.find(a=>a.id===pack.language)?.id ?? this.adapters[0].id;
     this.knownWords=new Set(pack.articles.flatMap(a=>words(a.text)));
@@ -157,7 +158,7 @@ export class SemanticConversation {
       .replace(/\s+(?:apres|après|ensuite|afterwards|later|despues|después)\s*[?!.]*$/iu,'');
     const analysis=analyzeText(retrievalQuestion,this.adapters,language);
     const scope=analyzeText(this.options.subject ?? '',this.adapters,language).concepts;
-    const queryTerms=analysis.concepts.filter(t=>!scope.includes(t));
+    const queryTerms=analysis.intent==='overview'?analysis.concepts.filter(t=>!scope.includes(t)):analysis.concepts;
     let contentTerms=queryTerms.filter(t=>!questionConcepts.has(t));
     diagnostics.queryTerms=queryTerms; diagnostics.intent=analysis.intent;
     const render = (passage:IndexedPassage) => passage.language.id===language.id
@@ -296,7 +297,8 @@ export class SemanticConversation {
     const localFacet=Boolean(continuation&&activeDocument&&contentTerms.length&&this.passages.some(p=>
       this.documents.get(p.fact.evidence.source)===activeDocument&&supportsIntent(p,analysis.intent)
       &&contentTerms.every(t=>p.terms.includes(t)||p.titleTerms.includes(t))));
-    const contextSource=dependent||localFacet ? this.active?.source : undefined;
+    const referentialApplication=Boolean(this.active&&analysis.referential&&requestedActions.length&&explicitTopics.length&&explicitTopics.every(t=>t==='application'));
+    const contextSource=dependent||localFacet||referentialApplication ? this.active?.source : undefined;
     // Possessives can introduce a new facet without introducing a new owner:
     // "its hours" keeps the restaurant, while "the workshop's hours" is explicit.
     // These finite forms do not claim arbitrary coreference resolution.
@@ -323,7 +325,7 @@ export class SemanticConversation {
         // A sibling section may answer a property of the current operation, but
         // a different operation in the same document must not provide its delay.
         const headingActions=analyzeText(passage.fact.subject.split(' — ').at(-1)!,this.adapters,passage.language).concepts.filter(t=>actions.has(t));
-        if(!localFacet&&headingActions.length&&this.active?.operation&&!headingActions.includes(this.active.operation))return [];
+        if(!localFacet&&!referentialApplication&&headingActions.length&&this.active?.operation&&!headingActions.includes(this.active.operation))return [];
       }
       if (!supportsIntent(passage,analysis.intent)) return [];
       if(exclusions.some(clause=>!words(passage.fact.evidence.quote).join(' ').includes(clause)))return [];
@@ -333,7 +335,17 @@ export class SemanticConversation {
       // Preserve every unknown term, including Unicode words and technical names.
       if (matchedTerms.length!==terms.length) return [];
       const bodyMatches=terms.filter(t=>passage.terms.includes(t)).length;
-      return [{passage,fact:passage.fact,score:1+bodyMatches*.1+(rootAction?2:0)+
+      // Match the object immediately governed by the requested action in the
+      // section heading. A search for a business must outrank a search for a
+      // dish located inside a business. Product names and answers are not rules.
+      const heading=analyzeText(passage.fact.subject.split(' — ').at(-1)!,this.adapters,passage.language).concepts;
+      const objectMatches=requestedActions.some(action=>{
+        return [heading,passage.rootTerms].some(title=>{
+          const at=title.indexOf(action),object=title[at+1];
+          return at>=0&&object&&!actions.has(object)&&topicTerms(contentTerms).includes(object);
+        });
+      });
+      return [{passage,fact:passage.fact,score:1+bodyMatches*.1+(rootAction?2:0)+(objectMatches?3:0)+
         (localFacet ? terms.filter(t=>analyzeText(passage.fact.subject.split(' — ').at(-1)!,this.adapters,passage.language).concepts.includes(t)).reduce((score,t)=>score+.3/Math.log(2+(this.postings.get(t)?.size??0)),0) : 0)+
         (analysis.intent==='procedure' ? terms.filter(t=>actions.has(t)&&analyzeText(passage.fact.subject.split(' — ').at(-1)!,this.adapters,passage.language).concepts.includes(t)).length*.3 : 0)+terms.filter(t=>passage.titleTerms.includes(t)).length*.05
         +(analysis.intent==='reason'&&/pourquoi|\bwhy\b|por que/.test(normalizeText(passage.fact.subject.split(' — ').at(-1)!))?.4:0)

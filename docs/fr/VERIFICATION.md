@@ -1,3 +1,13 @@
+# Vérification — 1.0.0-beta.5
+
+10 décembre 2026 : construction complète, TypeScript, contrôle des en-têtes et syntaxe PHP réussis. 75 tests automatisés réussis, zéro échec, un test historique ignoré. Seize cas de régression passent sur les copies non modifiées des index réels FR/EN de Pixxle Help. L’espagnol est vérifié sur un corpus synthétique, sans index espagnol de production.
+
+Dans le navigateur : recherche avec choix radio, création de compte en anglais suivie du téléchargement avec liens des stores, bulles moderne/verre et animation mot à mot vérifiées localement avec les index réels. Sur help.pixxle.io, les bulles, couleurs, largeur de 800 px, Nunito et la procédure de connexion Business Manager explicitement demandée ont été vérifiées. Une question générale peut proposer une clarification entre applications : le chat donne accès à toute la documentation.
+
+Aucun nouveau crawl complet ni compilation native n’a été réalisé pour cette mise à jour. Les ressources natives sont reconstruites ; les appareils physiques et la lecture effective des vidéos nécessitent leurs propres contrôles. Ces essais de régression et données synthétiques ne constituent pas une validation humaine indépendante ni une preuve de compréhension générale. Les index existants restent compatibles.
+
+## Vérification précédente
+
 # Vérifications et limites — 1.0.0-beta.4
 
 [Documentation](README.md) · [English](../en/VERIFICATION.md)
